@@ -23,3 +23,9 @@ Why: it is a business parameter, not a model judgment. Discarded: hard-coding it
 
 **2026-12-03. Pricing is a fixed floor ($110k) plus an outcome bonus (up to $30k).**
 Why: procurement gets a ceiling and the board gets a link to results. The floor alone sits below the revenue-per-engineer band, which is accepted as a land deal.
+
+**2026-12-12. The door to the client systems is one MCP server.**
+Why: every tool call passes one place where identity, per-user scope, idempotent writes and audit are enforced in code, which the model can't talk its way past. Any MCP-speaking agent can use the same tools without new wrappers. Discarded: agents calling the systems directly (access logic scattered, the LLM becomes the boundary) and a plain REST service (works, but every agent needs its own wrappers).
+
+**2026-12-12. Models are OpenAI via the Agents SDK; Bedrock is the flip option.**
+Why: the client's standard names an OpenAI key, and Bedrock model access is not enabled in the engagement account. Switching is one line (`LitellmModel`). Revisit when Bedrock access is granted.

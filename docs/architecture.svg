@@ -20,7 +20,7 @@
 <text x="232" y="86" class="zt" fill="#2F855A">HUMAN</text><text x="290" y="86" class="zs">accountable for every outcome</text>
 <rect x="690" y="66" width="500" height="128" rx="12" fill="#F2F2F2" stroke="#718096" stroke-width="1.4"/>
 <text x="704" y="86" class="zt" fill="#718096">CLIENT SYSTEMS</text>
-<text x="704" y="102" class="zs">synthetic stand-ins, reached only via the boundary service</text>
+<text x="704" y="102" class="zs">synthetic stand-ins, reached only through the MCP door</text>
 <rect x="20" y="208" width="1660" height="318" rx="12" fill="#EBF4FF" stroke="#2B6CB0" stroke-width="1.4"/>
 <text x="34" y="228" class="zt" fill="#2B6CB0"></text>
 <text x="905" y="438" class="zt" fill="#2B6CB0">DETERMINISTIC CODE</text>
@@ -95,8 +95,8 @@
 <text x="560.0" y="359" class="bs" text-anchor="middle">repair/ACV ratio · history count</text>
 <text x="560.0" y="372" class="bs" text-anchor="middle">doc completeness · contradictions</text>
 <rect x="700" y="232" width="480" height="58" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="2.4"/>
-<text x="940.0" y="250" class="bt" text-anchor="middle">Data-access boundary service</text>
-<text x="940.0" y="265" class="bs" text-anchor="middle">service auth · typed contracts · claim-scoped routes · Idempotency-Key store</text>
+<text x="940.0" y="250" class="bt" text-anchor="middle">ClaimSense MCP server: the one governed door</text>
+<text x="940.0" y="265" class="bs" text-anchor="middle">MCP tools · per-user RBAC · claim-scoped · Idempotency-Key · append-only audit</text>
 <rect x="680" y="410" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
 <text x="780.0" y="428" class="bt" text-anchor="middle">search_clauses wrapper</text>
 <text x="780.0" y="443" class="bs" text-anchor="middle">binds claim_id, policy_form,</text>
@@ -256,13 +256,13 @@
 <text x="40" y="997.5" class="lgb" fill="#1A202C">F6</text>
 <text x="78" y="997.5" class="lg">build dossier(claim_id, as_of)</text>
 <text x="40" y="1017.0" class="lgb" fill="#1A202C">F7</text>
-<text x="78" y="1017.0" class="lg">typed reads: claim, history, policy, documents, OCR text</text>
+<text x="78" y="1017.0" class="lg">MCP read tools: get_claim, history, policy, documents, text</text>
 <text x="40" y="1036.5" class="lgb" fill="#1A202C">F8a</text>
-<text x="78" y="1036.5" class="lg">CMS reads + idempotent writes (recommendation, decision)</text>
+<text x="78" y="1036.5" class="lg">door → claims system: reads + idempotent writes</text>
 <text x="40" y="1056.0" class="lgb" fill="#1A202C">F8b</text>
-<text x="78" y="1056.0" class="lg">PAS reads: policy for claim, clause search</text>
+<text x="78" y="1056.0" class="lg">door → policy system: policy for claim, clause search</text>
 <text x="40" y="1075.5" class="lgb" fill="#1A202C">F8c</text>
-<text x="78" y="1075.5" class="lg">DMS reads + draft document requests (idempotent)</text>
+<text x="78" y="1075.5" class="lg">door → document store: reads + draft doc requests</text>
 <text x="590" y="900.0" class="lgb" fill="#C0392B">F9</text>
 <text x="628" y="900.0" class="lg">sealed dossier: facts read-only, doc text quoted untrusted</text>
 <text x="590" y="919.5" class="lgb" fill="#1A202C">F10</text>
@@ -270,7 +270,7 @@
 <text x="590" y="939.0" class="lgb" fill="#C0392B">F11</text>
 <text x="628" y="939.0" class="lg">tool call search_clauses(query, coverage_line)</text>
 <text x="590" y="958.5" class="lgb" fill="#1A202C">F12</text>
-<text x="628" y="958.5" class="lg">bound clause search ⇄ hits (form, date, claim set in code)</text>
+<text x="628" y="958.5" class="lg">MCP tool search_clauses ⇄ hits (form, date bound in code)</text>
 <text x="590" y="978.0" class="lgb" fill="#C0392B">F13</text>
 <text x="628" y="978.0" class="lg">ClauseHit[] + retrieved_ids back to the agent</text>
 <text x="590" y="997.5" class="lgb" fill="#1A202C">F14</text>
@@ -282,13 +282,13 @@
 <text x="590" y="1056.0" class="lgb" fill="#1A202C">F17</text>
 <text x="628" y="1056.0" class="lg">valid → payout; invalid twice → deterministic fallback</text>
 <text x="590" y="1075.5" class="lgb" fill="#1A202C">F18</text>
-<text x="628" y="1075.5" class="lg">PUT recommendation, Idempotency-Key rec-{claim}-{run}</text>
+<text x="628" y="1075.5" class="lg">MCP tool submit_recommendation, key rec-{claim}-{run}</text>
 <text x="1140" y="900.0" class="lgb" fill="#1A202C">F19</text>
 <text x="1178" y="900.0" class="lg">Recommendation (facts + judgments + payout)</text>
 <text x="1140" y="919.5" class="lgb" fill="#1A202C">F20</text>
 <text x="1178" y="919.5" class="lg">response: decision, reasoning, citations, provenance tags</text>
 <text x="1140" y="939.0" class="lgb" fill="#1A202C">F21</text>
-<text x="1178" y="939.0" class="lg">adjuster confirm|override, Idempotency-Key dec-{rec_id}</text>
+<text x="1178" y="939.0" class="lg">adjuster confirm|override → record_adjuster_decision</text>
 <text x="1140" y="958.5" class="lgb" fill="#1A202C">F22</text>
 <text x="1178" y="958.5" class="lg">container image, only when the eval gate passes</text>
 <text x="1140" y="978.0" class="lgb" fill="#1A202C">F23</text>

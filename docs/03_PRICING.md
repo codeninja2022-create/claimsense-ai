@@ -31,7 +31,7 @@ M4 has the highest risk factor because it is where controls review happens. M3 i
 **Estimated cost (low / expected / high): $45,000 / $73,650 / $87,600.** The expected case uses 49 of the 50 available days, so the schedule has no slack. That is why the buffer below is priced separately and not hidden in the estimate.
 
 ## 2. Access-politics buffer
-Assume **5 business days** of delay waiting on the AWS account, OpenAI key approval, and the client's controls review of the data-access boundary design. During the wait the team continues on fixtures, eval cases and contract mocks at about 50% productivity. The result is 2 people × 5 days × 50% lost × $1,500 = **$7,500**. Beyond 5 days, change control applies (SoW §7).
+Assume **5 business days** of delay waiting on the AWS account, OpenAI key approval, and the client's controls review of the MCP server (the governed door) design. During the wait the team continues on fixtures, eval cases and contract mocks at about 50% productivity. The result is 2 people × 5 days × 50% lost × $1,500 = **$7,500**. Beyond 5 days, change control applies (SoW §7).
 
 ## 3. The three pricing models
 

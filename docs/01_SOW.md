@@ -1,6 +1,6 @@
 # Statement of Work: ClaimSense AI claims adjudication co-pilot (pilot)
 
-**Parties:** VENDOR, a forward-deployed engineering firm ("Vendor"), and CLIENT, a Texas motor insurer ("Client"). **Term:** five engagement weeks from signature. **Version:** 1.0, Week 2.
+**Parties:** the forward-deployed engineer building ClaimSense ("Vendor") and one Texas motor insurer ("Client"). **Term:** five engagement weeks from signature. **Version:** 1.0, Week 2.
 
 ## 1. Purpose
 Adjusters work every claim by hand across three systems, with inconsistent and unrecorded reasoning. Vendor will build a co-pilot that returns a draft first decision for one claim within minutes, with its reasoning and cited evidence, for a licensed adjuster to confirm or override.
@@ -8,7 +8,7 @@ Adjusters work every claim by hand across three systems, with inconsistent and u
 ## 2. Scope
 **In scope.**
 
-1. A Vendor-owned, authenticated data-access boundary to the claims (CMS), policy and wording (PAS) and document (DMS) systems, under typed contracts (`docs/05_CONTRACTS.md`).
+1. One Vendor-owned **MCP server**, the single governed door to the Client's three systems (claims, policy and wording, documents). It enforces authentication, per-user scope, idempotent writes and audit; agents never reach a system directly (`docs/05_CONTRACTS.md`).
 2. A deterministic spine in code covering identity, entitlement, policy-term dates, coverage carried, deductibles, ACV ratios, claim history, document completeness and payout arithmetic.
 3. Four agents on the OpenAI Agents SDK with strict typed output: File Reader, Coverage (citing retrieved clauses), Risk Assessor and Decision Drafter. The four outcomes are APPROVE, FLAG, ROUTE and DENY.
 4. Idempotent writes for draft recommendations and adjuster confirm/override (CMS), and draft document requests (DMS, optional).

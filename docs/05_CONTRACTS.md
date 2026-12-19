@@ -1,5 +1,7 @@
 # Typed contracts for the three client systems
 
+**How they are exposed:** every operation below is a tool on the one ClaimSense **MCP server** (the governed door, `docs/02_ARCHITECTURE.md` §2). The tool name equals the operation name. Each tool's input and output schema is the Pydantic model listed here. Agents get only `search_clauses`; every other tool is called by code.
+
 The Pydantic v2 models in `contracts/` are the source of truth. JSON Schema is exported to `schemas/` by `python -m scripts.export_schemas` (37 schemas, committed, and diffed in CI so contract changes are visible in review). Every model inherits `Strict`: `extra="forbid"` and frozen.
 
 ## Operation inventory

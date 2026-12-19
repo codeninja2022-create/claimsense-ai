@@ -72,7 +72,7 @@ out.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" wid
 # ---------------- zones ----------------
 zone(20, 66, 450, 128, "human", "", "")
 out.append('<text x="232" y="86" class="zt" fill="#2F855A">HUMAN</text><text x="290" y="86" class="zs">accountable for every outcome</text>')
-zone(690, 66, 500, 128, "client", "CLIENT SYSTEMS", "synthetic stand-ins, reached only via the boundary service")
+zone(690, 66, 500, 128, "client", "CLIENT SYSTEMS", "synthetic stand-ins, reached only through the MCP door")
 zone(20, 208, 1660, 318, "det", "", "")
 out.append('<text x="905" y="438" class="zt" fill="#2B6CB0">DETERMINISTIC CODE</text>')
 for i, t in enumerate(["identity · access control ·", "policy dates · money · validation", "Python 3.12 · FastAPI · ECS Fargate", "unit-tested · makes no model calls"]):
@@ -111,7 +111,7 @@ box(40, 440, 175, 64, "det", "Audit writer", ["append-only DynamoDB", "every cal
 box(255, 330, 170, 78, "det", "Pipeline orchestrator", ["fixed agent order", "timeouts · 1 retry", "binds run_id to user"])
 box(460, 300, 200, 108, "det", "Dossier builder", ["in force? (dates, inclusive)", "lines carried · deductibles",
                                                   "repair/ACV ratio · history count", "doc completeness · contradictions"])
-box(700, 232, 480, 58, "det", "Data-access boundary service", ["service auth · typed contracts · claim-scoped routes · Idempotency-Key store"], strong=True)
+box(700, 232, 480, 58, "det", "ClaimSense MCP server: the one governed door", ["MCP tools · per-user RBAC · claim-scoped · Idempotency-Key · append-only audit"], strong=True)
 box(680, 410, 200, 92, "det", "search_clauses wrapper", ["binds claim_id, policy_form,", "as_of in code; records", "retrieved_ids for the run"])
 box(1180, 410, 200, 100, "det", "Post-validator", ["strict schema · quotes verbatim", "cited clauses ⊆ retrieved_ids",
                                                    "R1 no APPROVE out of term", "R2 no APPROVE line not carried"], strong=True)
@@ -178,23 +178,23 @@ key = [
  ("F4", "refusal: 403 REFUSED, identical body, no claim data"),
  ("F5", "granted context + new run_id"),
  ("F6", "build dossier(claim_id, as_of)"),
- ("F7", "typed reads: claim, history, policy, documents, OCR text"),
- ("F8a", "CMS reads + idempotent writes (recommendation, decision)"),
- ("F8b", "PAS reads: policy for claim, clause search"),
- ("F8c", "DMS reads + draft document requests (idempotent)"),
+ ("F7", "MCP read tools: get_claim, history, policy, documents, text"),
+ ("F8a", "door → claims system: reads + idempotent writes"),
+ ("F8b", "door → policy system: policy for claim, clause search"),
+ ("F8c", "door → document store: reads + draft doc requests"),
  ("F9", "sealed dossier: facts read-only, doc text quoted untrusted"),
  ("F10", "FileFindings (typed, cited)"),
  ("F11", "tool call search_clauses(query, coverage_line)"),
- ("F12", "bound clause search ⇄ hits (form, date, claim set in code)"),
+ ("F12", "MCP tool search_clauses ⇄ hits (form, date bound in code)"),
  ("F13", "ClauseHit[] + retrieved_ids back to the agent"),
  ("F14", "CoverageAssessment (responding / excluding clause_ids)"),
  ("F15", "RiskAssessment (fraud, total loss, injury findings)"),
  ("F16", "DraftDecision JSON: outcome, judgments, citations"),
  ("F17", "valid → payout; invalid twice → deterministic fallback"),
- ("F18", "PUT recommendation, Idempotency-Key rec-{claim}-{run}"),
+ ("F18", "MCP tool submit_recommendation, key rec-{claim}-{run}"),
  ("F19", "Recommendation (facts + judgments + payout)"),
  ("F20", "response: decision, reasoning, citations, provenance tags"),
- ("F21", "adjuster confirm|override, Idempotency-Key dec-{rec_id}"),
+ ("F21", "adjuster confirm|override → record_adjuster_decision"),
  ("F22", "container image, only when the eval gate passes"),
  ("F23", "deploy new task definition"),
  ("F24", "logs, metrics, traces from every task"),
