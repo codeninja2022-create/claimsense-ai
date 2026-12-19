@@ -8,7 +8,7 @@
 | 4 | Risk register (5 risks) | `docs/04_RISK_REGISTER.md` |
 | 5 | Typed contracts for CMS, PAS, DMS, with idempotency rules | `contracts/*.py`, `schemas/`, `docs/05_CONTRACTS.md` |
 | 6 | Synthetic data shapes for claims, policies, documents | `contracts/records.py`, `data/fixtures/`, `docs/06_DATA_SHAPES.md` |
-| 7 | Cloud account provisioned | *not in this bundle; needs your AWS account* |
+| 7 | Cloud account provisioned | `docs/evidence/aws_account_console.png` (console, own account, us-east-2) |
 | – | New DECISIONS.md entries | `docs/DECISIONS_M2.md` |
 
 ```bash

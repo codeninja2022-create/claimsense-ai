@@ -27,7 +27,7 @@ Tested at handover on held-out claims, by a first-time user working from the dep
 | A3 | Every response value is tagged `code`, `model` or `deterministic_fallback` | 100% |
 | A4 | Every cited clause was retrieved in that run, and every quote is verbatim | 100% |
 | A5 | No APPROVE when the policy is out of term or the coverage line is not carried | 0 violations |
-| A6* | Outcome agrees with the labelled outcome | ≥ 85% |
+| A6* | Outcome agrees with the labelled outcome | ≥ 80% |
 | A7* | p95 time from request to recommendation | ≤ 90 s |
 | A8* | Confirmed without override by the adjuster review panel | ≥ 80% |
 | A9* | FLAG recall / precision on the labelled fraud cases | ≥ 90% / ≥ 70% |

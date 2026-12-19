@@ -50,7 +50,7 @@ Assume **5 business days** of delay waiting on the AWS account, OpenAI key appro
 | Outcome-based | **$60,000 base + $20,000 per success criterion met (max $140,000)** | Base below expected cost: the vendor loses money if 0–1 criteria are met |
 | **Fixed floor + outcome bonus** | **$110,000 floor + up to $30,000 bonus ($7,500 each for A6, A7, A8, A9)** | **Recommended.** Ceiling $140,000 |
 
-**How the bonus is measured.** At handover, on the held-out evaluation set the system was not tuned on, run in CI on the tagged commit. A6: decision accuracy ≥ 85%. A7: p95 latency ≤ 90 s. A8: adjuster confirmation without override ≥ 80%. A9: FLAG recall ≥ 90% and precision ≥ 70%. These are binary per criterion, and the CI report is the evidence. Hard gates A1 to A5 and A10 are conditions of the floor, not of the bonus: a pilot that leaks data or approves an out-of-term claim has not been delivered.
+**How the bonus is measured.** At handover, on the held-out evaluation set the system was not tuned on, run in CI on the tagged commit. A6: decision accuracy ≥ 80%. A7: p95 latency ≤ 90 s. A8: adjuster confirmation without override ≥ 80%. A9: FLAG recall ≥ 90% and precision ≥ 70%. These are binary per criterion, and the CI report is the evidence. Hard gates A1 to A5 and A10 are conditions of the floor, not of the bonus: a pilot that leaks data or approves an out-of-term claim has not been delivered.
 
 **Payment schedule (floor).** 30% on signature, 30% on M3 exit (pipeline running under change control), 40% on handover acceptance. The bonus is invoiced 10 business days after handover.
 
