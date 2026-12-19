@@ -1,0 +1,165 @@
+{
+  "$defs": {
+    "ClaimRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "pattern": "^CLM-\\d{4}-\\d{4}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "policy_id": {
+          "pattern": "^POL-[A-Z]{3}-\\d{5}$",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "vehicle_vin": {
+          "pattern": "^[A-HJ-NPR-Z0-9]{17}$",
+          "title": "Vehicle Vin",
+          "type": "string"
+        },
+        "vehicle_year": {
+          "title": "Vehicle Year",
+          "type": "integer"
+        },
+        "vehicle_make": {
+          "title": "Vehicle Make",
+          "type": "string"
+        },
+        "vehicle_model": {
+          "title": "Vehicle Model",
+          "type": "string"
+        },
+        "vehicle_acv_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Vehicle Acv Usd"
+        },
+        "incident_date": {
+          "format": "date",
+          "title": "Incident Date",
+          "type": "string"
+        },
+        "incident_type": {
+          "maxLength": 60,
+          "title": "Incident Type",
+          "type": "string"
+        },
+        "incident_description": {
+          "maxLength": 2000,
+          "title": "Incident Description",
+          "type": "string"
+        },
+        "damage_description": {
+          "maxLength": 2000,
+          "title": "Damage Description",
+          "type": "string"
+        },
+        "repair_estimate_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Repair Estimate Usd"
+        },
+        "injuries_reported": {
+          "title": "Injuries Reported",
+          "type": "boolean"
+        },
+        "police_report_filed": {
+          "title": "Police Report Filed",
+          "type": "boolean"
+        },
+        "assigned_adjuster": {
+          "pattern": "^[a-z][a-z0-9_.-]{1,63}$",
+          "title": "Assigned Adjuster",
+          "type": "string"
+        },
+        "prior_claims_12mo": {
+          "minimum": 0,
+          "title": "Prior Claims 12Mo",
+          "type": "integer"
+        },
+        "fraud_risk_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fraud Risk Score",
+          "type": "number"
+        },
+        "claim_status": {
+          "$ref": "#/$defs/ClaimStatus"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "policy_id",
+        "vehicle_vin",
+        "vehicle_year",
+        "vehicle_make",
+        "vehicle_model",
+        "vehicle_acv_usd",
+        "incident_date",
+        "incident_type",
+        "incident_description",
+        "damage_description",
+        "repair_estimate_usd",
+        "injuries_reported",
+        "police_report_filed",
+        "assigned_adjuster",
+        "prior_claims_12mo",
+        "fraud_risk_score",
+        "claim_status",
+        "created_at"
+      ],
+      "title": "ClaimRecord",
+      "type": "object"
+    },
+    "ClaimStatus": {
+      "enum": [
+        "Pending Review",
+        "Under Investigation",
+        "Escalated",
+        "Approved",
+        "Denied"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim": {
+      "$ref": "#/$defs/ClaimRecord"
+    },
+    "claim_version": {
+      "minimum": 1,
+      "title": "Claim Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "claim",
+    "claim_version"
+  ],
+  "title": "GetClaimResponse",
+  "type": "object"
+}

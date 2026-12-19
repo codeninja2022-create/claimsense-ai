@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "CoverageType": {
+      "enum": [
+        "Full Coverage",
+        "Liability Only"
+      ],
+      "title": "CoverageType",
+      "type": "string"
+    },
+    "PolicyRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "pattern": "^POL-[A-Z]{3}-\\d{5}$",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "holder_first": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Holder First",
+          "type": "string"
+        },
+        "holder_last": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Holder Last",
+          "type": "string"
+        },
+        "vehicle_vin": {
+          "pattern": "^[A-HJ-NPR-Z0-9]{17}$",
+          "title": "Vehicle Vin",
+          "type": "string"
+        },
+        "vehicle_year": {
+          "maximum": 2030,
+          "minimum": 1990,
+          "title": "Vehicle Year",
+          "type": "integer"
+        },
+        "vehicle_make": {
+          "title": "Vehicle Make",
+          "type": "string"
+        },
+        "vehicle_model": {
+          "title": "Vehicle Model",
+          "type": "string"
+        },
+        "vehicle_acv_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Vehicle Acv Usd"
+        },
+        "coverage_type": {
+          "$ref": "#/$defs/CoverageType"
+        },
+        "collision_coverage": {
+          "title": "Collision Coverage",
+          "type": "boolean"
+        },
+        "comprehensive_coverage": {
+          "title": "Comprehensive Coverage",
+          "type": "boolean"
+        },
+        "collision_deductible_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Collision Deductible Usd"
+        },
+        "comprehensive_deductible_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Comprehensive Deductible Usd"
+        },
+        "liability_limit": {
+          "pattern": "^\\d+/\\d+$",
+          "title": "Liability Limit",
+          "type": "string"
+        },
+        "medpay_limit_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Medpay Limit Usd"
+        },
+        "policy_status": {
+          "$ref": "#/$defs/PolicyStatus"
+        },
+        "policy_start": {
+          "format": "date",
+          "title": "Policy Start",
+          "type": "string"
+        },
+        "policy_end": {
+          "format": "date",
+          "title": "Policy End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy_id",
+        "holder_first",
+        "holder_last",
+        "vehicle_vin",
+        "vehicle_year",
+        "vehicle_make",
+        "vehicle_model",
+        "vehicle_acv_usd",
+        "coverage_type",
+        "collision_coverage",
+        "comprehensive_coverage",
+        "collision_deductible_usd",
+        "comprehensive_deductible_usd",
+        "liability_limit",
+        "medpay_limit_usd",
+        "policy_status",
+        "policy_start",
+        "policy_end"
+      ],
+      "title": "PolicyRecord",
+      "type": "object"
+    },
+    "PolicyStatus": {
+      "enum": [
+        "Active",
+        "Expired",
+        "Cancelled"
+      ],
+      "title": "PolicyStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "policy": {
+      "$ref": "#/$defs/PolicyRecord"
+    },
+    "policy_form": {
+      "pattern": "^TXA-PAP-\\d{2}$",
+      "title": "Policy Form",
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy",
+    "policy_form"
+  ],
+  "title": "GetPolicyForClaimResponse",
+  "type": "object"
+}

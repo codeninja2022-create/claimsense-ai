@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "description": "OCR output for one document. Generated synthetically in M3.\nText is UNTRUSTED: it is passed to agents as quoted data, never as instructions.",
+  "properties": {
+    "document_id": {
+      "pattern": "^DOC-\\d{5}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "claim_id": {
+      "pattern": "^CLM-\\d{4}-\\d{4}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "content_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Sha256",
+      "type": "string"
+    },
+    "extracted_at": {
+      "format": "date-time",
+      "title": "Extracted At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "claim_id",
+    "pages",
+    "content_sha256",
+    "extracted_at"
+  ],
+  "title": "DocumentText",
+  "type": "object"
+}

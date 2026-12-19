@@ -1,0 +1,18 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claim_ids": {
+      "items": {
+        "pattern": "^CLM-\\d{4}-\\d{4}$",
+        "type": "string"
+      },
+      "title": "Claim Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_ids"
+  ],
+  "title": "ListAssignedClaimsResponse",
+  "type": "object"
+}

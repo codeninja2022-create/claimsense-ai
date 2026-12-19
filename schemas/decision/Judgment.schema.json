@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "clause",
+            "document",
+            "claim_field",
+            "computed_fact"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        }
+      },
+      "required": [
+        "source",
+        "ref"
+      ],
+      "title": "Citation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "provenance": {
+      "const": "model",
+      "default": "model",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "topic": {
+      "enum": [
+        "coverage",
+        "fraud",
+        "total_loss",
+        "injury",
+        "documents",
+        "narrative_consistency"
+      ],
+      "title": "Topic",
+      "type": "string"
+    },
+    "finding": {
+      "maxLength": 600,
+      "title": "Finding",
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "minItems": 1,
+      "title": "Citations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "topic",
+    "finding",
+    "confidence",
+    "citations"
+  ],
+  "title": "Judgment",
+  "type": "object"
+}

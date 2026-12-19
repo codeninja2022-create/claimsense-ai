@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "ClaimStatus": {
+      "enum": [
+        "Pending Review",
+        "Under Investigation",
+        "Escalated",
+        "Approved",
+        "Denied"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    },
+    "WriteReceipt": {
+      "additionalProperties": false,
+      "description": "Returned by every write on every system. A replay returns the original receipt.",
+      "properties": {
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9_-]{16,128}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "resource_id": {
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "resource_version": {
+          "minimum": 1,
+          "title": "Resource Version",
+          "type": "integer"
+        },
+        "replayed": {
+          "title": "Replayed",
+          "type": "boolean"
+        },
+        "first_seen_at": {
+          "format": "date-time",
+          "title": "First Seen At",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "created",
+            "updated",
+            "unchanged"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "idempotency_key",
+        "resource_id",
+        "resource_version",
+        "replayed",
+        "first_seen_at",
+        "status"
+      ],
+      "title": "WriteReceipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "receipt": {
+      "$ref": "#/$defs/WriteReceipt"
+    },
+    "decision_id": {
+      "format": "uuid",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "new_claim_status": {
+      "$ref": "#/$defs/ClaimStatus"
+    }
+  },
+  "required": [
+    "receipt",
+    "decision_id",
+    "new_claim_status"
+  ],
+  "title": "RecordAdjusterDecisionResponse",
+  "type": "object"
+}

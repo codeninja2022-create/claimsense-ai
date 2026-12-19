@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "provenance": {
+      "const": "code",
+      "default": "code",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "basis": {
+      "enum": [
+        "repair",
+        "acv_total_loss",
+        "none"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "gross_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+          "type": "string"
+        }
+      ],
+      "title": "Gross Usd"
+    },
+    "deductible_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+          "type": "string"
+        }
+      ],
+      "title": "Deductible Usd"
+    },
+    "net_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+          "type": "string"
+        }
+      ],
+      "title": "Net Usd"
+    }
+  },
+  "required": [
+    "basis",
+    "gross_usd",
+    "deductible_usd",
+    "net_usd"
+  ],
+  "title": "PayoutComputation",
+  "type": "object"
+}

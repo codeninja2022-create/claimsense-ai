@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "enum": [
+        "clause",
+        "document",
+        "claim_field",
+        "computed_fact"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "ref": {
+      "title": "Ref",
+      "type": "string"
+    },
+    "quote": {
+      "anyOf": [
+        {
+          "maxLength": 300,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quote"
+    }
+  },
+  "required": [
+    "source",
+    "ref"
+  ],
+  "title": "Citation",
+  "type": "object"
+}

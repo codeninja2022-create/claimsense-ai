@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "Outcome": {
+      "enum": [
+        "APPROVE",
+        "FLAG",
+        "ROUTE",
+        "DENY"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "RouteTarget": {
+      "enum": [
+        "total_loss_desk",
+        "bodily_injury_desk",
+        "liability_desk",
+        "documents_outstanding",
+        "manual_review"
+      ],
+      "title": "RouteTarget",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9_-]{16,128}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "claim_id": {
+      "pattern": "^CLM-\\d{4}-\\d{4}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "recommendation_id": {
+      "format": "uuid",
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "adjuster_id": {
+      "pattern": "^[a-z][a-z0-9_.-]{1,63}$",
+      "title": "Adjuster Id",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "confirm",
+        "override"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "final_outcome": {
+      "$ref": "#/$defs/Outcome"
+    },
+    "route_target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RouteTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reason": {
+      "maxLength": 1500,
+      "minLength": 10,
+      "title": "Reason",
+      "type": "string"
+    },
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key",
+    "claim_id",
+    "recommendation_id",
+    "adjuster_id",
+    "action",
+    "final_outcome",
+    "reason",
+    "decided_at"
+  ],
+  "title": "RecordAdjusterDecisionRequest",
+  "type": "object"
+}

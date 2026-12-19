@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "pattern": "^CLM-\\d{4}-\\d{4}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^DOC-\\d{5}$",
+      "title": "Document Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim_id",
+    "document_id"
+  ],
+  "title": "GetDocumentTextRequest",
+  "type": "object"
+}

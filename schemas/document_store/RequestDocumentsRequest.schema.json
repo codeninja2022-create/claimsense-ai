@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "DocumentType": {
+      "enum": [
+        "FNOL_FORM",
+        "POLICE_REPORT",
+        "MEDICAL_REPORT",
+        "WITNESS_STATEMENT",
+        "DAMAGE_PHOTOS",
+        "REPAIR_ESTIMATE",
+        "RENTAL_RECEIPT"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "idempotency_key": {
+      "pattern": "^[A-Za-z0-9_-]{16,128}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "claim_id": {
+      "pattern": "^CLM-\\d{4}-\\d{4}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "document_types": {
+      "items": {
+        "$ref": "#/$defs/DocumentType"
+      },
+      "maxItems": 7,
+      "minItems": 1,
+      "title": "Document Types",
+      "type": "array"
+    },
+    "due_by": {
+      "format": "date",
+      "title": "Due By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotency_key",
+    "claim_id",
+    "run_id",
+    "document_types",
+    "due_by"
+  ],
+  "title": "RequestDocumentsRequest",
+  "type": "object"
+}

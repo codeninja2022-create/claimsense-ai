@@ -1,0 +1,206 @@
+{
+  "$defs": {
+    "DocumentType": {
+      "enum": [
+        "FNOL_FORM",
+        "POLICE_REPORT",
+        "MEDICAL_REPORT",
+        "WITNESS_STATEMENT",
+        "DAMAGE_PHOTOS",
+        "REPAIR_ESTIMATE",
+        "RENTAL_RECEIPT"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "provenance": {
+      "const": "code",
+      "default": "code",
+      "title": "Provenance",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "in_force_on_incident_date": {
+      "title": "In Force On Incident Date",
+      "type": "boolean"
+    },
+    "days_outside_term": {
+      "title": "Days Outside Term",
+      "type": "integer"
+    },
+    "stored_status_disagrees": {
+      "title": "Stored Status Disagrees",
+      "type": "boolean"
+    },
+    "collision_carried": {
+      "title": "Collision Carried",
+      "type": "boolean"
+    },
+    "comprehensive_carried": {
+      "title": "Comprehensive Carried",
+      "type": "boolean"
+    },
+    "collision_deductible_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Collision Deductible Usd"
+    },
+    "comprehensive_deductible_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Comprehensive Deductible Usd"
+    },
+    "vehicle_acv_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+          "type": "string"
+        }
+      ],
+      "title": "Vehicle Acv Usd"
+    },
+    "repair_estimate_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+          "type": "string"
+        }
+      ],
+      "title": "Repair Estimate Usd"
+    },
+    "repair_to_acv_ratio": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,2}|(?=[\\d.]{1,7}0*$)\\d{0,2}\\.\\d{0,4}0*$)",
+          "type": "string"
+        }
+      ],
+      "title": "Repair To Acv Ratio"
+    },
+    "total_loss_threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,1}|(?=[\\d.]{1,5}0*$)\\d{0,1}\\.\\d{0,3}0*$)",
+          "type": "string"
+        }
+      ],
+      "title": "Total Loss Threshold"
+    },
+    "exceeds_total_loss_threshold": {
+      "title": "Exceeds Total Loss Threshold",
+      "type": "boolean"
+    },
+    "prior_claims_12mo_computed": {
+      "title": "Prior Claims 12Mo Computed",
+      "type": "integer"
+    },
+    "prior_claims_12mo_legacy": {
+      "title": "Prior Claims 12Mo Legacy",
+      "type": "integer"
+    },
+    "sibling_claims": {
+      "items": {
+        "pattern": "^CLM-\\d{4}-\\d{4}$",
+        "type": "string"
+      },
+      "title": "Sibling Claims",
+      "type": "array"
+    },
+    "documents_expected": {
+      "items": {
+        "$ref": "#/$defs/DocumentType"
+      },
+      "title": "Documents Expected",
+      "type": "array"
+    },
+    "documents_missing": {
+      "items": {
+        "$ref": "#/$defs/DocumentType"
+      },
+      "title": "Documents Missing",
+      "type": "array"
+    },
+    "documents_ocr_pending": {
+      "items": {
+        "pattern": "^DOC-\\d{5}$",
+        "type": "string"
+      },
+      "title": "Documents Ocr Pending",
+      "type": "array"
+    },
+    "structured_contradictions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Structured Contradictions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "as_of",
+    "in_force_on_incident_date",
+    "days_outside_term",
+    "stored_status_disagrees",
+    "collision_carried",
+    "comprehensive_carried",
+    "collision_deductible_usd",
+    "comprehensive_deductible_usd",
+    "vehicle_acv_usd",
+    "repair_estimate_usd",
+    "repair_to_acv_ratio",
+    "total_loss_threshold",
+    "exceeds_total_loss_threshold",
+    "prior_claims_12mo_computed",
+    "prior_claims_12mo_legacy",
+    "sibling_claims",
+    "documents_expected",
+    "documents_missing",
+    "documents_ocr_pending",
+    "structured_contradictions"
+  ],
+  "title": "ComputedFacts",
+  "type": "object"
+}

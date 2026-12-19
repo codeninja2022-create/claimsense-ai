@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "ClauseHit": {
+      "additionalProperties": false,
+      "properties": {
+        "clause": {
+          "$ref": "#/$defs/PolicyClause"
+        },
+        "score": {
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "clause",
+        "score",
+        "rank"
+      ],
+      "title": "ClauseHit",
+      "type": "object"
+    },
+    "PolicyClause": {
+      "additionalProperties": false,
+      "description": "One retrievable unit of policy wording. Coverage output may cite only these IDs.",
+      "properties": {
+        "clause_id": {
+          "pattern": "^CLS-[A-Z]{3}-\\d{3}$",
+          "title": "Clause Id",
+          "type": "string"
+        },
+        "policy_form": {
+          "pattern": "^TXA-PAP-\\d{2}$",
+          "title": "Policy Form",
+          "type": "string"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "pattern": "^(insuring_agreement|exclusion|condition|definition|limit)$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "coverage_lines": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Coverage Lines",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 40,
+          "title": "Text",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "superseded_by": {
+          "anyOf": [
+            {
+              "pattern": "^CLS-[A-Z]{3}-\\d{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Superseded By"
+        }
+      },
+      "required": [
+        "clause_id",
+        "policy_form",
+        "section",
+        "title",
+        "kind",
+        "coverage_lines",
+        "text",
+        "effective_from"
+      ],
+      "title": "PolicyClause",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "corpus_version": {
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "hits": {
+      "items": {
+        "$ref": "#/$defs/ClauseHit"
+      },
+      "title": "Hits",
+      "type": "array"
+    },
+    "retrieved_ids": {
+      "items": {
+        "pattern": "^CLS-[A-Z]{3}-\\d{3}$",
+        "type": "string"
+      },
+      "title": "Retrieved Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "corpus_version",
+    "hits",
+    "retrieved_ids"
+  ],
+  "title": "SearchClausesResponse",
+  "type": "object"
+}

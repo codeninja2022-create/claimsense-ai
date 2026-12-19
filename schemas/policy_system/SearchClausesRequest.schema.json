@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "description": "Issued by the Coverage agent as a tool call. policy_form and as_of are NOT agent inputs:\nthe tool wrapper fills them in code from the dossier, so the agent can't search another\nform or another date's wording.",
+  "properties": {
+    "query": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Query",
+      "type": "string"
+    },
+    "coverage_line": {
+      "default": "all",
+      "enum": [
+        "collision",
+        "comprehensive",
+        "liability",
+        "medpay",
+        "all"
+      ],
+      "title": "Coverage Line",
+      "type": "string"
+    },
+    "k": {
+      "default": 6,
+      "maximum": 12,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "title": "SearchClausesRequest",
+  "type": "object"
+}

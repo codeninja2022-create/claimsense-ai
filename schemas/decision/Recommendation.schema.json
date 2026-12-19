@@ -1,0 +1,496 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "clause",
+            "document",
+            "claim_field",
+            "computed_fact"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        }
+      },
+      "required": [
+        "source",
+        "ref"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ComputedFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "const": "code",
+          "default": "code",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "in_force_on_incident_date": {
+          "title": "In Force On Incident Date",
+          "type": "boolean"
+        },
+        "days_outside_term": {
+          "title": "Days Outside Term",
+          "type": "integer"
+        },
+        "stored_status_disagrees": {
+          "title": "Stored Status Disagrees",
+          "type": "boolean"
+        },
+        "collision_carried": {
+          "title": "Collision Carried",
+          "type": "boolean"
+        },
+        "comprehensive_carried": {
+          "title": "Comprehensive Carried",
+          "type": "boolean"
+        },
+        "collision_deductible_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Collision Deductible Usd"
+        },
+        "comprehensive_deductible_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Comprehensive Deductible Usd"
+        },
+        "vehicle_acv_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Vehicle Acv Usd"
+        },
+        "repair_estimate_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Repair Estimate Usd"
+        },
+        "repair_to_acv_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,2}|(?=[\\d.]{1,7}0*$)\\d{0,2}\\.\\d{0,4}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Repair To Acv Ratio"
+        },
+        "total_loss_threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,1}|(?=[\\d.]{1,5}0*$)\\d{0,1}\\.\\d{0,3}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Total Loss Threshold"
+        },
+        "exceeds_total_loss_threshold": {
+          "title": "Exceeds Total Loss Threshold",
+          "type": "boolean"
+        },
+        "prior_claims_12mo_computed": {
+          "title": "Prior Claims 12Mo Computed",
+          "type": "integer"
+        },
+        "prior_claims_12mo_legacy": {
+          "title": "Prior Claims 12Mo Legacy",
+          "type": "integer"
+        },
+        "sibling_claims": {
+          "items": {
+            "pattern": "^CLM-\\d{4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Sibling Claims",
+          "type": "array"
+        },
+        "documents_expected": {
+          "items": {
+            "$ref": "#/$defs/DocumentType"
+          },
+          "title": "Documents Expected",
+          "type": "array"
+        },
+        "documents_missing": {
+          "items": {
+            "$ref": "#/$defs/DocumentType"
+          },
+          "title": "Documents Missing",
+          "type": "array"
+        },
+        "documents_ocr_pending": {
+          "items": {
+            "pattern": "^DOC-\\d{5}$",
+            "type": "string"
+          },
+          "title": "Documents Ocr Pending",
+          "type": "array"
+        },
+        "structured_contradictions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Structured Contradictions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "as_of",
+        "in_force_on_incident_date",
+        "days_outside_term",
+        "stored_status_disagrees",
+        "collision_carried",
+        "comprehensive_carried",
+        "collision_deductible_usd",
+        "comprehensive_deductible_usd",
+        "vehicle_acv_usd",
+        "repair_estimate_usd",
+        "repair_to_acv_ratio",
+        "total_loss_threshold",
+        "exceeds_total_loss_threshold",
+        "prior_claims_12mo_computed",
+        "prior_claims_12mo_legacy",
+        "sibling_claims",
+        "documents_expected",
+        "documents_missing",
+        "documents_ocr_pending",
+        "structured_contradictions"
+      ],
+      "title": "ComputedFacts",
+      "type": "object"
+    },
+    "DocumentType": {
+      "enum": [
+        "FNOL_FORM",
+        "POLICE_REPORT",
+        "MEDICAL_REPORT",
+        "WITNESS_STATEMENT",
+        "DAMAGE_PHOTOS",
+        "REPAIR_ESTIMATE",
+        "RENTAL_RECEIPT"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    },
+    "Judgment": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "const": "model",
+          "default": "model",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "topic": {
+          "enum": [
+            "coverage",
+            "fraud",
+            "total_loss",
+            "injury",
+            "documents",
+            "narrative_consistency"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "finding": {
+          "maxLength": 600,
+          "title": "Finding",
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "topic",
+        "finding",
+        "confidence",
+        "citations"
+      ],
+      "title": "Judgment",
+      "type": "object"
+    },
+    "Outcome": {
+      "enum": [
+        "APPROVE",
+        "FLAG",
+        "ROUTE",
+        "DENY"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "PayoutComputation": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "const": "code",
+          "default": "code",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "repair",
+            "acv_total_loss",
+            "none"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "gross_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Gross Usd"
+        },
+        "deductible_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Deductible Usd"
+        },
+        "net_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Net Usd"
+        }
+      },
+      "required": [
+        "basis",
+        "gross_usd",
+        "deductible_usd",
+        "net_usd"
+      ],
+      "title": "PayoutComputation",
+      "type": "object"
+    },
+    "RouteTarget": {
+      "enum": [
+        "total_loss_desk",
+        "bodily_injury_desk",
+        "liability_desk",
+        "documents_outstanding",
+        "manual_review"
+      ],
+      "title": "RouteTarget",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "pattern": "^CLM-\\d{4}-\\d{4}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "generated_by": {
+      "enum": [
+        "model",
+        "deterministic_fallback"
+      ],
+      "title": "Generated By",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/Outcome"
+    },
+    "route_target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RouteTarget"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage_line": {
+      "anyOf": [
+        {
+          "enum": [
+            "collision",
+            "comprehensive"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Coverage Line"
+    },
+    "facts": {
+      "$ref": "#/$defs/ComputedFacts"
+    },
+    "judgments": {
+      "items": {
+        "$ref": "#/$defs/Judgment"
+      },
+      "title": "Judgments",
+      "type": "array"
+    },
+    "responding_clauses": {
+      "items": {
+        "pattern": "^CLS-[A-Z]{3}-\\d{3}$",
+        "type": "string"
+      },
+      "title": "Responding Clauses",
+      "type": "array"
+    },
+    "reasoning": {
+      "title": "Reasoning",
+      "type": "string"
+    },
+    "payout": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PayoutComputation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validator_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Validator Notes",
+      "type": "array"
+    },
+    "requires_adjuster_confirmation": {
+      "const": true,
+      "default": true,
+      "title": "Requires Adjuster Confirmation",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "claim_id",
+    "run_id",
+    "generated_by",
+    "outcome",
+    "route_target",
+    "coverage_line",
+    "facts",
+    "judgments",
+    "responding_clauses",
+    "reasoning",
+    "payout",
+    "validator_notes"
+  ],
+  "title": "Recommendation",
+  "type": "object"
+}

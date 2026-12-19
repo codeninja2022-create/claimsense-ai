@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "DocumentRequestItem": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "document_type": {
+          "$ref": "#/$defs/DocumentType"
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "released",
+            "fulfilled",
+            "cancelled"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "created",
+            "unchanged"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "document_type",
+        "state",
+        "status"
+      ],
+      "title": "DocumentRequestItem",
+      "type": "object"
+    },
+    "DocumentType": {
+      "enum": [
+        "FNOL_FORM",
+        "POLICE_REPORT",
+        "MEDICAL_REPORT",
+        "WITNESS_STATEMENT",
+        "DAMAGE_PHOTOS",
+        "REPAIR_ESTIMATE",
+        "RENTAL_RECEIPT"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    },
+    "WriteReceipt": {
+      "additionalProperties": false,
+      "description": "Returned by every write on every system. A replay returns the original receipt.",
+      "properties": {
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9_-]{16,128}$",
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "resource_id": {
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "resource_version": {
+          "minimum": 1,
+          "title": "Resource Version",
+          "type": "integer"
+        },
+        "replayed": {
+          "title": "Replayed",
+          "type": "boolean"
+        },
+        "first_seen_at": {
+          "format": "date-time",
+          "title": "First Seen At",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "created",
+            "updated",
+            "unchanged"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "idempotency_key",
+        "resource_id",
+        "resource_version",
+        "replayed",
+        "first_seen_at",
+        "status"
+      ],
+      "title": "WriteReceipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "receipt": {
+      "$ref": "#/$defs/WriteReceipt"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/DocumentRequestItem"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "receipt",
+    "items"
+  ],
+  "title": "RequestDocumentsResponse",
+  "type": "object"
+}

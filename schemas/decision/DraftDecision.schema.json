@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "clause",
+            "document",
+            "claim_field",
+            "computed_fact"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "ref": {
+          "title": "Ref",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        }
+      },
+      "required": [
+        "source",
+        "ref"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Judgment": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "const": "model",
+          "default": "model",
+          "title": "Provenance",
+          "type": "string"
+        },
+        "topic": {
+          "enum": [
+            "coverage",
+            "fraud",
+            "total_loss",
+            "injury",
+            "documents",
+            "narrative_consistency"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "finding": {
+          "maxLength": 600,
+          "title": "Finding",
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "topic",
+        "finding",
+        "confidence",
+        "citations"
+      ],
+      "title": "Judgment",
+      "type": "object"
+    },
+    "Outcome": {
+      "enum": [
+        "APPROVE",
+        "FLAG",
+        "ROUTE",
+        "DENY"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "RouteTarget": {
+      "enum": [
+        "total_loss_desk",
+        "bodily_injury_desk",
+        "liability_desk",
+        "documents_outstanding",
+        "manual_review"
+      ],
+      "title": "RouteTarget",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the Decision Drafter agent returns (strict structured output). It contains NO money\nfields: payout is computed afterwards by code, so a model cannot state an amount.",
+  "properties": {
+    "claim_id": {
+      "pattern": "^CLM-\\d{4}-\\d{4}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/Outcome"
+    },
+    "route_target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RouteTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "coverage_line": {
+      "anyOf": [
+        {
+          "enum": [
+            "collision",
+            "comprehensive"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Coverage Line"
+    },
+    "responding_clauses": {
+      "items": {
+        "pattern": "^CLS-[A-Z]{3}-\\d{3}$",
+        "type": "string"
+      },
+      "title": "Responding Clauses",
+      "type": "array"
+    },
+    "judgments": {
+      "items": {
+        "$ref": "#/$defs/Judgment"
+      },
+      "minItems": 1,
+      "title": "Judgments",
+      "type": "array"
+    },
+    "reasoning": {
+      "maxLength": 2500,
+      "minLength": 40,
+      "title": "Reasoning",
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim_id",
+    "outcome",
+    "responding_clauses",
+    "judgments",
+    "reasoning"
+  ],
+  "title": "DraftDecision",
+  "type": "object"
+}

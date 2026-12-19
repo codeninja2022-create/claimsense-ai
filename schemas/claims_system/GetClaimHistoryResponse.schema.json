@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "ClaimHistoryItem": {
+      "additionalProperties": false,
+      "description": "Minimal projection of a sibling claim. Deliberately excludes narrative and holder fields\nso the history feed can't leak one record's content into another's reasoning.",
+      "properties": {
+        "claim_id": {
+          "pattern": "^CLM-\\d{4}-\\d{4}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "incident_date": {
+          "format": "date",
+          "title": "Incident Date",
+          "type": "string"
+        },
+        "incident_type": {
+          "title": "Incident Type",
+          "type": "string"
+        },
+        "damage_summary": {
+          "maxLength": 200,
+          "title": "Damage Summary",
+          "type": "string"
+        },
+        "repair_estimate_usd": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,10}|(?=[\\d.]{1,13}0*$)\\d{0,10}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Repair Estimate Usd"
+        }
+      },
+      "required": [
+        "claim_id",
+        "incident_date",
+        "incident_type",
+        "damage_summary",
+        "repair_estimate_usd"
+      ],
+      "title": "ClaimHistoryItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "pattern": "^CLM-\\d{4}-\\d{4}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "same_policy": {
+      "items": {
+        "$ref": "#/$defs/ClaimHistoryItem"
+      },
+      "title": "Same Policy",
+      "type": "array"
+    },
+    "same_vin_other_policy": {
+      "items": {
+        "$ref": "#/$defs/ClaimHistoryItem"
+      },
+      "title": "Same Vin Other Policy",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_id",
+    "same_policy",
+    "same_vin_other_policy"
+  ],
+  "title": "GetClaimHistoryResponse",
+  "type": "object"
+}

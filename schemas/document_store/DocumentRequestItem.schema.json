@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "DocumentType": {
+      "enum": [
+        "FNOL_FORM",
+        "POLICE_REPORT",
+        "MEDICAL_REPORT",
+        "WITNESS_STATEMENT",
+        "DAMAGE_PHOTOS",
+        "REPAIR_ESTIMATE",
+        "RENTAL_RECEIPT"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "document_type": {
+      "$ref": "#/$defs/DocumentType"
+    },
+    "state": {
+      "enum": [
+        "draft",
+        "released",
+        "fulfilled",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "created",
+        "unchanged"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "document_type",
+    "state",
+    "status"
+  ],
+  "title": "DocumentRequestItem",
+  "type": "object"
+}

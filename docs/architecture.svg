@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1110" width="1700" height="1110" font-family="Inter, DejaVu Sans, sans-serif">
+<defs>
+ <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/></marker>
+ <marker id="ags" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#4A5568"/></marker>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+ <marker id="ars" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#C0392B"/></marker>
+</defs>
+<style>
+ .zt{font-size:13px;font-weight:700;letter-spacing:.3px} .zs{font-size:10.5px;fill:#4A5568}
+ .bt{font-size:12px;font-weight:700;fill:#1A202C} .bs{font-size:10px;fill:#4A5568}
+ .bd{font-size:9.5px;font-weight:700;fill:#fff} .lg{font-size:10.5px;fill:#1A202C} .lgb{font-size:10.5px;font-weight:700}
+ .t1{font-size:18px;font-weight:700;fill:#1A202C} .t2{font-size:11.5px;fill:#4A5568}
+</style>
+<rect width="1700" height="1110" fill="#FFFFFF"/>
+<text x="20" y="28" class="t1">ClaimSense AI: runtime architecture, data flows and the code/model boundary</text>
+<text x="20" y="46" class="t2">Each arrow is a numbered data flow (key below). Red arrows cross the boundary between deterministic code and model judgment.</text>
+
+<rect x="20" y="66" width="450" height="128" rx="12" fill="#EAF7EE" stroke="#2F855A" stroke-width="1.4"/>
+<text x="34" y="86" class="zt" fill="#2F855A"></text>
+<text x="232" y="86" class="zt" fill="#2F855A">HUMAN</text><text x="290" y="86" class="zs">accountable for every outcome</text>
+<rect x="690" y="66" width="500" height="128" rx="12" fill="#F2F2F2" stroke="#718096" stroke-width="1.4"/>
+<text x="704" y="86" class="zt" fill="#718096">CLIENT SYSTEMS</text>
+<text x="704" y="102" class="zs">synthetic stand-ins, reached only via the boundary service</text>
+<rect x="20" y="208" width="1660" height="318" rx="12" fill="#EBF4FF" stroke="#2B6CB0" stroke-width="1.4"/>
+<text x="34" y="228" class="zt" fill="#2B6CB0"></text>
+<text x="905" y="438" class="zt" fill="#2B6CB0">DETERMINISTIC CODE</text>
+<text x="905" y="456" class="zs">identity · access control ·</text>
+<text x="905" y="470" class="zs">policy dates · money · validation</text>
+<text x="905" y="484" class="zs">Python 3.12 · FastAPI · ECS Fargate</text>
+<text x="905" y="498" class="zs">unit-tested · makes no model calls</text>
+<rect x="20" y="560" width="1660" height="150" rx="12" fill="#FFF8E6" stroke="#C0392B" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="34" y="580" class="zt" fill="#B7791F">MODEL JUDGMENT</text>
+<text x="34" y="600" class="zs">OpenAI Agents SDK, strict structured</text>
+<text x="34" y="614" class="zs">output. Every judgment cites the</text>
+<text x="34" y="628" class="zs">clause, document or field it relied on.</text>
+<text x="34" y="642" class="zs">Agents never see tokens, pick IDs,</text>
+<text x="34" y="656" class="zs">compute money, write, or decide access.</text>
+<rect x="20" y="728" width="1660" height="120" rx="12" fill="#F7F7F7" stroke="#A0AEC0" stroke-width="1.4"/>
+<text x="34" y="748" class="zt" fill="#A0AEC0">CHANGE CONTROL AND PLATFORM (AWS)</text>
+<text x="1215" y="88" class="lgb" fill="#1A202C">Key</text>
+<rect x="1215" y="98" width="16" height="12" rx="3" fill="#EBF4FF" stroke="#2B6CB0"/>
+<text x="1239" y="108" class="lg">deterministic code (ours)</text>
+<rect x="1215" y="118" width="16" height="12" rx="3" fill="#FFF8E6" stroke="#B7791F"/>
+<text x="1239" y="128" class="lg">model judgment (ours)</text>
+<rect x="1215" y="138" width="16" height="12" rx="3" fill="#EAF7EE" stroke="#2F855A"/>
+<text x="1239" y="148" class="lg">human decision</text>
+<rect x="1215" y="158" width="16" height="12" rx="3" fill="#F2F2F2" stroke="#718096"/>
+<text x="1239" y="168" class="lg">client system of record</text>
+<line x1="1445" y1="104" x2="1485" y2="104" stroke="#C0392B" stroke-width="2.4"/>
+<text x="1493" y="108" class="lg">crosses the boundary</text>
+<line x1="1445" y1="124" x2="1485" y2="124" stroke="#4A5568" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="1493" y="128" class="lg">refusal / review path</text>
+<text x="1445" y="148" class="lg">thick border = control point</text>
+<rect x="40" y="102" width="175" height="74" rx="8" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.3"/>
+<text x="127.5" y="120" class="bt" text-anchor="middle">Adjuster web UI</text>
+<text x="127.5" y="135" class="bs" text-anchor="middle">SPA on S3 + CloudFront</text>
+<text x="127.5" y="148" class="bs" text-anchor="middle">shows provenance per value</text>
+<rect x="260" y="102" width="195" height="74" rx="8" fill="#FFFFFF" stroke="#2F855A" stroke-width="1.3"/>
+<text x="357.5" y="120" class="bt" text-anchor="middle">Licensed adjuster</text>
+<text x="357.5" y="135" class="bs" text-anchor="middle">confirms or overrides;</text>
+<text x="357.5" y="148" class="bs" text-anchor="middle">only path to claim_status</text>
+<rect x="705" y="112" width="150" height="62" rx="8" fill="#FFFFFF" stroke="#718096" stroke-width="1.3"/>
+<text x="780.0" y="130" class="bt" text-anchor="middle">CMS</text>
+<text x="780.0" y="145" class="bs" text-anchor="middle">claims, recs, decisions</text>
+<text x="780.0" y="158" class="bs" text-anchor="middle">RDS Postgres</text>
+<rect x="865" y="112" width="150" height="62" rx="8" fill="#FFFFFF" stroke="#718096" stroke-width="1.3"/>
+<text x="940.0" y="130" class="bt" text-anchor="middle">PAS</text>
+<text x="940.0" y="145" class="bs" text-anchor="middle">policies + clause corpus</text>
+<text x="940.0" y="158" class="bs" text-anchor="middle">RDS + pgvector</text>
+<rect x="1025" y="112" width="150" height="62" rx="8" fill="#FFFFFF" stroke="#718096" stroke-width="1.3"/>
+<text x="1100.0" y="130" class="bt" text-anchor="middle">DMS</text>
+<text x="1100.0" y="145" class="bs" text-anchor="middle">documents + OCR text</text>
+<text x="1100.0" y="158" class="bs" text-anchor="middle">S3 + metadata</text>
+<rect x="40" y="248" width="175" height="56" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="127.5" y="266" class="bt" text-anchor="middle">API + AuthN</text>
+<text x="127.5" y="281" class="bs" text-anchor="middle">verify Cognito JWT</text>
+<rect x="40" y="330" width="175" height="78" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="2.4"/>
+<text x="127.5" y="348" class="bt" text-anchor="middle">Authorisation</text>
+<text x="127.5" y="363" class="bs" text-anchor="middle">RBAC + assignment AZ-01..05</text>
+<text x="127.5" y="376" class="bs" text-anchor="middle">runs BEFORE any data read</text>
+<text x="127.5" y="389" class="bs" text-anchor="middle">or agent call</text>
+<rect x="40" y="440" width="175" height="64" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="127.5" y="458" class="bt" text-anchor="middle">Audit writer</text>
+<text x="127.5" y="473" class="bs" text-anchor="middle">append-only DynamoDB</text>
+<text x="127.5" y="486" class="bs" text-anchor="middle">every call, granted or denied</text>
+<rect x="255" y="330" width="170" height="78" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="340.0" y="348" class="bt" text-anchor="middle">Pipeline orchestrator</text>
+<text x="340.0" y="363" class="bs" text-anchor="middle">fixed agent order</text>
+<text x="340.0" y="376" class="bs" text-anchor="middle">timeouts · 1 retry</text>
+<text x="340.0" y="389" class="bs" text-anchor="middle">binds run_id to user</text>
+<rect x="460" y="300" width="200" height="108" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="560.0" y="318" class="bt" text-anchor="middle">Dossier builder</text>
+<text x="560.0" y="333" class="bs" text-anchor="middle">in force? (dates, inclusive)</text>
+<text x="560.0" y="346" class="bs" text-anchor="middle">lines carried · deductibles</text>
+<text x="560.0" y="359" class="bs" text-anchor="middle">repair/ACV ratio · history count</text>
+<text x="560.0" y="372" class="bs" text-anchor="middle">doc completeness · contradictions</text>
+<rect x="700" y="232" width="480" height="58" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="2.4"/>
+<text x="940.0" y="250" class="bt" text-anchor="middle">Data-access boundary service</text>
+<text x="940.0" y="265" class="bs" text-anchor="middle">service auth · typed contracts · claim-scoped routes · Idempotency-Key store</text>
+<rect x="680" y="410" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="780.0" y="428" class="bt" text-anchor="middle">search_clauses wrapper</text>
+<text x="780.0" y="443" class="bs" text-anchor="middle">binds claim_id, policy_form,</text>
+<text x="780.0" y="456" class="bs" text-anchor="middle">as_of in code; records</text>
+<text x="780.0" y="469" class="bs" text-anchor="middle">retrieved_ids for the run</text>
+<rect x="1180" y="410" width="200" height="100" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="2.4"/>
+<text x="1280.0" y="428" class="bt" text-anchor="middle">Post-validator</text>
+<text x="1280.0" y="443" class="bs" text-anchor="middle">strict schema · quotes verbatim</text>
+<text x="1280.0" y="456" class="bs" text-anchor="middle">cited clauses ⊆ retrieved_ids</text>
+<text x="1280.0" y="469" class="bs" text-anchor="middle">R1 no APPROVE out of term</text>
+<text x="1280.0" y="482" class="bs" text-anchor="middle">R2 no APPROVE line not carried</text>
+<rect x="1420" y="410" width="210" height="100" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="1525.0" y="428" class="bt" text-anchor="middle">Payout + fallback</text>
+<text x="1525.0" y="443" class="bs" text-anchor="middle">min(repair, ACV) − deductible</text>
+<text x="1525.0" y="456" class="bs" text-anchor="middle">Decimal, APPROVE only</text>
+<text x="1525.0" y="469" class="bs" text-anchor="middle">invalid/timeout → ROUTE</text>
+<text x="1525.0" y="482" class="bs" text-anchor="middle">manual_review (fallback tag)</text>
+<rect x="1420" y="232" width="210" height="58" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="1525.0" y="250" class="bt" text-anchor="middle">Response assembler</text>
+<text x="1525.0" y="265" class="bs" text-anchor="middle">tags code | model | fallback</text>
+<rect x="440" y="592" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.3"/>
+<text x="540.0" y="610" class="bt" text-anchor="middle">1. File Reader</text>
+<text x="540.0" y="625" class="bs" text-anchor="middle">narrative vs documents</text>
+<text x="540.0" y="638" class="bs" text-anchor="middle">vs history → FileFindings</text>
+<rect x="685" y="592" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.3"/>
+<text x="785.0" y="610" class="bt" text-anchor="middle">2. Coverage</text>
+<text x="785.0" y="625" class="bs" text-anchor="middle">which clause responds or</text>
+<text x="785.0" y="638" class="bs" text-anchor="middle">excludes → clause_ids</text>
+<rect x="930" y="592" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.3"/>
+<text x="1030.0" y="610" class="bt" text-anchor="middle">3. Risk Assessor</text>
+<text x="1030.0" y="625" class="bs" text-anchor="middle">fraud · total loss · injury</text>
+<text x="1030.0" y="638" class="bs" text-anchor="middle">→ RiskAssessment</text>
+<rect x="1175" y="592" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.3"/>
+<text x="1275.0" y="610" class="bt" text-anchor="middle">4. Decision Drafter</text>
+<text x="1275.0" y="625" class="bs" text-anchor="middle">APPROVE|FLAG|ROUTE|DENY</text>
+<text x="1275.0" y="638" class="bs" text-anchor="middle">no money fields</text>
+<line x1="20" y1="543" x2="1680" y2="543" stroke="#C0392B" stroke-width="3" stroke-dasharray="12 6"/>
+<rect x="830" y="528" width="330" height="31" rx="15" fill="#FFFFFF" stroke="#C0392B" stroke-width="2"/>
+<text x="995" y="541" text-anchor="middle" style="font-size:11px;font-weight:700" fill="#C0392B">DETERMINISTIC ↔ MODEL BOUNDARY</text>
+<text x="995" y="554" text-anchor="middle" style="font-size:9.5px" fill="#C0392B">in: sealed dossier · out: typed JSON, validated in code</text>
+<path d="M110,176 L110,246" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="110.0" cy="211.0" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="110.0" y="214.5" class="bd" text-anchor="middle">F1</text>
+<path d="M127,304 L127,328" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="150" cy="316" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="150" y="319.5" class="bd" text-anchor="middle">F2</text>
+<path d="M127,408 L127,438" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="150" cy="423" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="150" y="426.5" class="bd" text-anchor="middle">F3</text>
+<path d="M40,369 L28,369 L28,139 L38,139" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)" stroke-dasharray="5 4"/>
+<circle cx="28" cy="250" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="28" y="253.5" class="bd" text-anchor="middle">F4</text>
+<path d="M215,369 L253,369" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="234" cy="352" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="234" y="355.5" class="bd" text-anchor="middle">F5</text>
+<path d="M425,369 L458,369" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="441" cy="352" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="441" y="355.5" class="bd" text-anchor="middle">F6</text>
+<path d="M560,300 L560,261 L698,261" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="630" cy="261" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="630" y="264.5" class="bd" text-anchor="middle">F7</text>
+<path d="M780,232 L780,176" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)" marker-start="url(#ags)"/>
+<circle cx="780" cy="204" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="780" y="207.5" class="bd" text-anchor="middle">F8a</text>
+<path d="M940,232 L940,176" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)" marker-start="url(#ags)"/>
+<circle cx="940" cy="204" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="940" y="207.5" class="bd" text-anchor="middle">F8b</text>
+<path d="M1100,232 L1100,176" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)" marker-start="url(#ags)"/>
+<circle cx="1100" cy="204" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="1100" y="207.5" class="bd" text-anchor="middle">F8c</text>
+<path d="M540,408 L540,590" fill="none" stroke="#C0392B" stroke-width="2.4" marker-end="url(#ar)"/>
+<circle cx="540" cy="470" r="13" fill="#C0392B" stroke="#fff" stroke-width="1.5"/>
+<text x="540" y="473.5" class="bd" text-anchor="middle">F9</text>
+<path d="M640,638 L683,638" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="661" cy="622" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="661" y="625.5" class="bd" text-anchor="middle">F10</text>
+<path d="M760,590 L760,504" fill="none" stroke="#C0392B" stroke-width="2.4" marker-end="url(#ar)"/>
+<circle cx="745" cy="570" r="13" fill="#C0392B" stroke="#fff" stroke-width="1.5"/>
+<text x="745" y="573.5" class="bd" text-anchor="middle">F11</text>
+<path d="M800,504 L800,590" fill="none" stroke="#C0392B" stroke-width="2.4" marker-end="url(#ar)"/>
+<circle cx="815" cy="570" r="13" fill="#C0392B" stroke="#fff" stroke-width="1.5"/>
+<text x="815" y="573.5" class="bd" text-anchor="middle">F13</text>
+<path d="M780,410 L780,292" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)" marker-start="url(#ags)"/>
+<circle cx="780" cy="350" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="780" y="353.5" class="bd" text-anchor="middle">F12</text>
+<path d="M885,638 L928,638" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="906" cy="622" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="906" y="625.5" class="bd" text-anchor="middle">F14</text>
+<path d="M1130,638 L1173,638" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="1151" cy="622" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="1151" y="625.5" class="bd" text-anchor="middle">F15</text>
+<path d="M1280,592 L1280,512" fill="none" stroke="#C0392B" stroke-width="2.4" marker-end="url(#ar)"/>
+<circle cx="1280" cy="570" r="13" fill="#C0392B" stroke="#fff" stroke-width="1.5"/>
+<text x="1280" y="573.5" class="bd" text-anchor="middle">F16</text>
+<path d="M1380,460 L1418,460" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="1399" cy="444" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="1399" y="447.5" class="bd" text-anchor="middle">F17</text>
+<path d="M1450,410 L1450,316 L1150,316 L1150,292" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="1300" cy="316" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="1300" y="319.5" class="bd" text-anchor="middle">F18</text>
+<path d="M1600,410 L1600,292" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="1600" cy="350" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="1600" y="353.5" class="bd" text-anchor="middle">F19</text>
+<path d="M1630,261 L1662,261 L1662,58 L127,58 L127,100" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="900" cy="58" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="900" y="61.5" class="bd" text-anchor="middle">F20</text>
+<path d="M357,176 L357,276 L217,276" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="357" cy="230" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="357" y="233.5" class="bd" text-anchor="middle">F21</text>
+<path d="M215,139 L258,139" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)" stroke-dasharray="5 4"/>
+<circle cx="236" cy="139" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="236" y="142.5" class="bd" text-anchor="middle">F26</text>
+<rect x="40" y="762" width="230" height="70" rx="8" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="1.3"/>
+<text x="155.0" y="780" class="bt" text-anchor="middle">GitHub Actions</text>
+<text x="155.0" y="795" class="bs" text-anchor="middle">unit + contract tests →</text>
+<text x="155.0" y="808" class="bs" text-anchor="middle">eval gate (150 cases)</text>
+<rect x="330" y="762" width="230" height="70" rx="8" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="1.3"/>
+<text x="445.0" y="780" class="bt" text-anchor="middle">ECR</text>
+<text x="445.0" y="795" class="bs" text-anchor="middle">push only if</text>
+<text x="445.0" y="808" class="bs" text-anchor="middle">gate is green</text>
+<rect x="590" y="762" width="230" height="70" rx="8" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="1.3"/>
+<text x="705.0" y="780" class="bt" text-anchor="middle">ECS Fargate</text>
+<text x="705.0" y="795" class="bs" text-anchor="middle">rolling deploy; previous</text>
+<text x="705.0" y="808" class="bs" text-anchor="middle">task def kept for rollback</text>
+<rect x="880" y="762" width="230" height="70" rx="8" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="1.3"/>
+<text x="995.0" y="780" class="bt" text-anchor="middle">CloudWatch</text>
+<text x="995.0" y="795" class="bs" text-anchor="middle">logs · error rate · volume</text>
+<text x="995.0" y="808" class="bs" text-anchor="middle">p95 latency · alarm → SNS</text>
+<rect x="1170" y="762" width="260" height="70" rx="8" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="1.3"/>
+<text x="1300.0" y="780" class="bt" text-anchor="middle">Secrets Manager · KMS · IAM</text>
+<text x="1300.0" y="795" class="bs" text-anchor="middle">OpenAI key, DB creds</text>
+<text x="1300.0" y="808" class="bs" text-anchor="middle">least-privilege task roles</text>
+<path d="M270,797 L328,797" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="299" cy="797" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="299" y="800.5" class="bd" text-anchor="middle">F22</text>
+<path d="M560,797 L588,797" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="574" cy="780" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="574" y="783.5" class="bd" text-anchor="middle">F23</text>
+<path d="M820,797 L878,797" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="849" cy="797" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="849" y="800.5" class="bd" text-anchor="middle">F24</text>
+<path d="M1168,797 L1112,797" fill="none" stroke="#4A5568" stroke-width="1.4" marker-end="url(#ag)"/>
+<circle cx="1140" cy="797" r="13" fill="#4A5568" stroke="#fff" stroke-width="1.5"/>
+<text x="1140" y="800.5" class="bd" text-anchor="middle">F25</text>
+<rect x="20" y="862" width="1660" height="236" rx="12" fill="#F7F7F7" stroke="#A0AEC0" stroke-width="1.4"/>
+<text x="34" y="882" class="zt" fill="#A0AEC0">DATA FLOW KEY</text>
+<text x="40" y="900.0" class="lgb" fill="#1A202C">F1</text>
+<text x="78" y="900.0" class="lg">UI → API: POST /claims/{id}/first-pass with bearer JWT</text>
+<text x="40" y="919.5" class="lgb" fill="#1A202C">F2</text>
+<text x="78" y="919.5" class="lg">verified identity: user_id, roles, licensed flag</text>
+<text x="40" y="939.0" class="lgb" fill="#1A202C">F3</text>
+<text x="78" y="939.0" class="lg">audit event (user, action, resource, granted|denied)</text>
+<text x="40" y="958.5" class="lgb" fill="#1A202C">F4</text>
+<text x="78" y="958.5" class="lg">refusal: 403 REFUSED, identical body, no claim data</text>
+<text x="40" y="978.0" class="lgb" fill="#1A202C">F5</text>
+<text x="78" y="978.0" class="lg">granted context + new run_id</text>
+<text x="40" y="997.5" class="lgb" fill="#1A202C">F6</text>
+<text x="78" y="997.5" class="lg">build dossier(claim_id, as_of)</text>
+<text x="40" y="1017.0" class="lgb" fill="#1A202C">F7</text>
+<text x="78" y="1017.0" class="lg">typed reads: claim, history, policy, documents, OCR text</text>
+<text x="40" y="1036.5" class="lgb" fill="#1A202C">F8a</text>
+<text x="78" y="1036.5" class="lg">CMS reads + idempotent writes (recommendation, decision)</text>
+<text x="40" y="1056.0" class="lgb" fill="#1A202C">F8b</text>
+<text x="78" y="1056.0" class="lg">PAS reads: policy for claim, clause search</text>
+<text x="40" y="1075.5" class="lgb" fill="#1A202C">F8c</text>
+<text x="78" y="1075.5" class="lg">DMS reads + draft document requests (idempotent)</text>
+<text x="590" y="900.0" class="lgb" fill="#C0392B">F9</text>
+<text x="628" y="900.0" class="lg">sealed dossier: facts read-only, doc text quoted untrusted</text>
+<text x="590" y="919.5" class="lgb" fill="#1A202C">F10</text>
+<text x="628" y="919.5" class="lg">FileFindings (typed, cited)</text>
+<text x="590" y="939.0" class="lgb" fill="#C0392B">F11</text>
+<text x="628" y="939.0" class="lg">tool call search_clauses(query, coverage_line)</text>
+<text x="590" y="958.5" class="lgb" fill="#1A202C">F12</text>
+<text x="628" y="958.5" class="lg">bound clause search ⇄ hits (form, date, claim set in code)</text>
+<text x="590" y="978.0" class="lgb" fill="#C0392B">F13</text>
+<text x="628" y="978.0" class="lg">ClauseHit[] + retrieved_ids back to the agent</text>
+<text x="590" y="997.5" class="lgb" fill="#1A202C">F14</text>
+<text x="628" y="997.5" class="lg">CoverageAssessment (responding / excluding clause_ids)</text>
+<text x="590" y="1017.0" class="lgb" fill="#1A202C">F15</text>
+<text x="628" y="1017.0" class="lg">RiskAssessment (fraud, total loss, injury findings)</text>
+<text x="590" y="1036.5" class="lgb" fill="#C0392B">F16</text>
+<text x="628" y="1036.5" class="lg">DraftDecision JSON: outcome, judgments, citations</text>
+<text x="590" y="1056.0" class="lgb" fill="#1A202C">F17</text>
+<text x="628" y="1056.0" class="lg">valid → payout; invalid twice → deterministic fallback</text>
+<text x="590" y="1075.5" class="lgb" fill="#1A202C">F18</text>
+<text x="628" y="1075.5" class="lg">PUT recommendation, Idempotency-Key rec-{claim}-{run}</text>
+<text x="1140" y="900.0" class="lgb" fill="#1A202C">F19</text>
+<text x="1178" y="900.0" class="lg">Recommendation (facts + judgments + payout)</text>
+<text x="1140" y="919.5" class="lgb" fill="#1A202C">F20</text>
+<text x="1178" y="919.5" class="lg">response: decision, reasoning, citations, provenance tags</text>
+<text x="1140" y="939.0" class="lgb" fill="#1A202C">F21</text>
+<text x="1178" y="939.0" class="lg">adjuster confirm|override, Idempotency-Key dec-{rec_id}</text>
+<text x="1140" y="958.5" class="lgb" fill="#1A202C">F22</text>
+<text x="1178" y="958.5" class="lg">container image, only when the eval gate passes</text>
+<text x="1140" y="978.0" class="lgb" fill="#1A202C">F23</text>
+<text x="1178" y="978.0" class="lg">deploy new task definition</text>
+<text x="1140" y="997.5" class="lgb" fill="#1A202C">F24</text>
+<text x="1178" y="997.5" class="lg">logs, metrics, traces from every task</text>
+<text x="1140" y="1017.0" class="lgb" fill="#1A202C">F25</text>
+<text x="1178" y="1017.0" class="lg">secrets injected at task start (never in image or env file)</text>
+<text x="1140" y="1036.5" class="lgb" fill="#1A202C">F26</text>
+<text x="1178" y="1036.5" class="lg">adjuster reviews the recommendation in the UI</text>
+</svg>
