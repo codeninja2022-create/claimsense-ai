@@ -1,0 +1,48 @@
+# Implementation roadmap
+
+Status: ⬜ not started · 🟡 in progress · ✅ done (tests pass + I confirmed understanding)
+Full module descriptions: `docs/IMPLEMENTATION_PLAN.md`. Change from that plan: authentication uses **Amazon Cognito** with token exchange, not Entra ID (see DECISIONS.md, 2026-12-22).
+
+Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 11 and the Entra variant are optional stretch goals.
+
+## Module 1: Database, ingestion and Claims Dashboard (design approved 2026-12-22)
+
+**Schema (approved):**
+- `vehicles` (vin PK) — split from the policies CSV
+- `policy_forms` (form_id + edition PK, effective_from/to) — NEW supplementary data
+- `policies` (policy_id PK; FK vehicles, policy_forms; money numeric(12,2); "N/A" deductible → NULL)
+- `users` (user_id PK; roles text[], licensed bool, cognito_sub NULL until Module 7) — NEW supplementary data
+- `claims` (claim_id PK; FK policies, vehicles, users via assigned_adjuster; row_version; legacy columns keep CSV names, commented "not ground truth")
+- `documents` (document_id PK; FK claims, users via uploaded_by; storage_key + content_sha256 NULL until Module 2)
+- `ingestion_runs` (file, sha256, row counts) — makes re-runs safe
+
+**Supplementary data (`data/supplementary/`, originals untouched):**
+- `users.csv`: alice, bob, carol, david, eve (licensed adjusters); frank (adjuster, no claims: two-user test); sam (senior_adjuster); siu_sue (siu); audrey (auditor)
+- `policy_forms.csv`: TXA-PAP-01 editions 2022-01 and 2023-01
+- `policy_form_map.csv`: POL-TXA-89130 → 2022-01 (starts 2022); all other policies → 2023-01
+
+**Identity until Module 7:** `X-Dev-User` header accepted only when `APP_ENV=local`, API bound to localhost. The claim-assignment check is real from day one.
+
+| Step | Scope | Acceptance tests | Status |
+|---|---|---|---|
+| 1.1 | `docker-compose.yml` (Postgres 16 + pgvector), `db/migrations/0001_init.sql`, `db/migrate.py` (tracks applied migrations), `Makefile` (db-up, migrate, test), `api/tests/test_schema.py` | all 7 tables exist; migrate twice = no change; claim with unknown policy rejected (FK); negative repair estimate rejected (CHECK); full coverage + NULL deductible rejected; liability-only + NULL deductible accepted; policy_end ≤ policy_start rejected | ⬜ **next** |
+| 1.2 | `api/claimsense_api/ingest.py` + supplementary CSVs; validate rows with `contracts/records.py`, then upsert in one transaction | loads 15 / 20 / 74 + supplementary; re-run gives same counts; one bad row rolls back the whole file; original CSV sha256 unchanged | ⬜ |
+| 1.3 | relationship report script | every FK resolves; known anomalies reported, not fixed (stale "Active" on POL-TXA-89582; legacy prior_claims mismatches on 5 claims) | ⬜ |
+| 1.4 | FastAPI `GET /claims`, `GET /claims/{id}` | alice → 6 claims; bob → CLM-2024-1800 gives 403 with body identical to CLM-2024-9999; no user → 401; APP_ENV=prod + dev header → 401 | ⬜ |
+| 1.5 | React dashboard + claim detail, dev-user picker | alice sees 6 claims; claim 2822 shows policy dates and 2 documents | ⬜ |
+
+## Modules 2–13
+| # | Module | Status |
+|---|---|---|
+| 2 | Deterministic dossier builder (+ synthetic document files to S3/local) | ⬜ |
+| 3 | Policy RAG (synthetic clause corpus, hybrid search, form/edition/date filter in code) | ⬜ |
+| 4 | Four agents (File Reader, Coverage, Risk, Decision Drafter), strict typed outputs | ⬜ |
+| 5 | Orchestration, guardrails, validator, payout (Decimal), fallback | ⬜ |
+| 6 | Governed MCP server for the 3 client systems | ⬜ |
+| 7 | Cognito auth, token exchange (OBO), RBAC, audit, two-user test | ⬜ |
+| 8 | Human approval, write-back, durable idempotency, concurrency | ⬜ |
+| 9 | 150-case evals + Promptfoo + CI gates | ⬜ |
+| 10 | Tracing, metrics, dashboard, alarm | ⬜ |
+| 11 | Online evals and drift (optional stretch) | ⬜ |
+| 12 | AWS deployment, reliability, incident drill | ⬜ |
+| 13 | Final evidence and handover | ⬜ |

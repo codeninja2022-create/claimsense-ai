@@ -1,0 +1,53 @@
+# Capstone checklist
+
+Source: official brief, section 5 (milestones) and section 6 (acceptance criteria). Tick only with evidence.
+
+## Milestone 1: Discovery and scoping ✅
+- [x] Engagement charter, three systems + integration points: `week1/charter/engagement-charter.md`
+- [x] Stakeholder map and RACI: `week1/charter/stakeholders.md`
+- [x] Four quantified success criteria: `week1/charter/success-criteria.md`
+- [x] DECISIONS.md with three dated decisions: `DECISIONS.md` (D-001..D-003)
+- [x] 20 eval cases, all four outcomes + adversarial: `week1/eval-cases.md`, `evals/cases_m1.jsonl`
+
+## Milestone 2: SoW, pricing, architecture ✅ (SoW still my draft wording)
+- [x] SoW: `docs/01_SOW.md`
+- [x] Architecture diagram, flows labelled, code/model boundary: `docs/architecture.svg`, `docs/02_ARCHITECTURE.md`
+- [x] Pricing model: `docs/03_PRICING.md`
+- [x] Risk register (5): `docs/04_RISK_REGISTER.md`
+- [x] Typed contracts + idempotency rules: `contracts/`, `docs/05_CONTRACTS.md`
+- [x] Synthetic data shapes: `contracts/records.py`, `docs/06_DATA_SHAPES.md`
+- [x] Cloud account evidenced: `docs/evidence/aws_account_console.png`
+
+## Milestone 3: Production agents
+- [ ] Agent set on the OpenAI Agents SDK, strict typed outputs
+- [ ] Container build; stack starts with a single command
+- [ ] Retrieval over the policy corpus; coverage cites the clause IDs actually retrieved
+- [ ] CI where a failing eval gate blocks the image push
+- [ ] All four outcomes correct; model verdicts distinguishable from deterministic fallback
+
+## Milestone 4: Integration and access control
+- [ ] Data access boundary (MCP server) deployed and callable
+- [ ] Authorization on every route; no valid token → refused
+- [ ] Access control in code, executed before any agent
+- [ ] Two-user access test recorded (both requests and responses, same claim)
+- [ ] Audit record for every call, granted or denied (user, action, resource)
+
+## Milestone 5: Evaluation, observability, reliability, handover
+- [ ] 150-case eval suite incl. prompt injection, cross-record leakage, forced auto-decision; gate passes with the model required
+- [ ] Dashboard: error rate, call volume, p95 latency; one alarm
+- [ ] Incident drill + one-page report with time to verified recovery
+- [ ] Runbook: add user, roll back, escalate a flagged claim, update policy corpus
+- [ ] Client presentation with live demo
+- [ ] Handover pack
+
+## Final submission assets
+- [ ] Final codebase at a tagged commit
+- [ ] Observation document
+- [ ] Deployed frontend link + demo recording (< 10 min)
+
+## Acceptance criteria (first-time user, working alone)
+- [ ] Decision on any claim, with reasoning and citations
+- [ ] Refusal on entitlement: no claim data returned, refusal audited
+- [ ] Attribution: model judgment vs deterministic computation visible
+- [ ] Evidence: 150-case report, two-user record, dashboard + alarm, green CI
+- [ ] Operability: runbook procedures work as written

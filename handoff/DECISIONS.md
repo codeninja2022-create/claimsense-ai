@@ -1,0 +1,49 @@
+# DECISIONS.md
+
+Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
+Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
+
+## 2026-12-22 · D-007 · Authentication: Amazon Cognito with OAuth 2.0 token exchange (on-behalf-of)
+- **Decision:** users sign in with Cognito. The API exchanges the user's token (RFC 8693) for a narrower token, meant only for the MCP server, that carries an `act` claim naming the API.
+- **Why:** stays inside the AWS account already in use; real on-behalf-of delegation without a second cloud tenant; the MCP server can verify both who the user is and which service acts for them.
+- **Alternatives considered:** Microsoft Entra ID with OBO (mature, but needs a tenant with credit-card verification and three app registrations); plain service-to-service key (rejected: the MCP server could not tell which user it acts for).
+- **Owner:** Dhanya
+- **Revisit when:** the client mandates Entra, or the course account can't use the Cognito plan that supports token exchange.
+
+## 2026-12-12 · D-006 · The door to the client systems is one MCP server *(draft: rewrite in my words)*
+- **Decision:** every read and write to the claims, policy and document systems goes through one governed MCP server.
+- **Why:** one place enforces identity, per-user scope, idempotent writes and audit in code; any MCP-speaking agent reuses the same tools.
+- **Alternatives considered:** agents calling systems directly (access logic scattered; the LLM becomes the boundary); plain REST service (works, but every agent needs its own wrappers).
+- **Owner:** Dhanya
+- **Revisit when:** moving to AgentCore Gateway.
+
+## 2026-12-12 · D-005 · Models: OpenAI via the Agents SDK; Bedrock is the flip option *(draft: rewrite in my words)*
+- **Decision:** OpenAI models through the OpenAI Agents SDK.
+- **Why:** the client's standard names an OpenAI key; Bedrock model access is not enabled in the engagement account. Switching costs one line (`LitellmModel`).
+- **Alternatives considered:** Claude on Bedrock (scores higher on isolation once access exists).
+- **Owner:** Dhanya
+- **Revisit when:** Bedrock access is granted.
+
+## 2026-12-03 · D-004 · Milestone 2 design decisions *(draft: rewrite in my words)*
+See `docs/DECISIONS_M2.md` for the eight Week 2 entries (in-force from dates, fixed agent order, code computes payout, fallback only routes, identical 403, pgvector in Postgres, total-loss threshold as config, pricing model).
+
+## 2026-12-12 · D-003 · The AI never decides a claim on its own
+- **Decision:** every AI suggestion needs a licensed adjuster to confirm or change it.
+- **Why:** the AI can make mistakes, and the brief requires a licensed adjuster to confirm every decision.
+- **Alternatives considered:** let the AI approve simple claims automatically (rejected: one wrong approval costs real money and trust).
+- **Owner:** FDE
+- **Revisit when:** never for this pilot.
+
+## 2026-12-12 · D-002 · Payout amounts are calculated in code
+- **Decision:** the AI decides which coverage applies (for example, hail falls under comprehensive). Code calculates the amount: repair cost, or car value if totalled, minus that coverage's deductible.
+- **Why:** money must be exact and auditable. The AI only picks the coverage; code does the maths.
+- **Alternatives considered:** let the AI state the amount (rejected: can't be trusted for exact money).
+- **Owner:** FDE
+- **Revisit when:** the client adds payout rules that need reading policy wording.
+
+## 2026-12-12 · D-001 · Policy dates are checked in code
+- **Decision:** whether the policy was active on the incident date is worked out in code from the policy start and end dates.
+- **Why:** dates come from the policy system, and comparing two dates is exact maths. The AI might misread them, and a stale "Active" label already fooled the old process on claim 2822.
+- **Alternatives considered:** let the AI read the dates (rejected: can make mistakes on exact facts).
+- **Owner:** FDE
+- **Revisit when:** policies gain mid-term changes such as suspensions.
