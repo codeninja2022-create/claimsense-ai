@@ -29,7 +29,7 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 1.2 | `api/claimsense_api/ingest.py` + supplementary CSVs; validate rows with `contracts/records.py`, then upsert in one transaction | loads 15 / 20 / 74 + supplementary; re-run gives same counts; one bad row rolls back the whole file; original CSV sha256 unchanged | ✅ approved |
 | 1.3 | relationship report script | every FK resolves; known anomalies reported, not fixed (stale "Active" on POL-TXA-89582; legacy prior_claims mismatches on 5 claims) | ✅ done (manual report and 2 tests pass) |
 | 1.4 | FastAPI `GET /claims`, `GET /claims/{id}` | alice → 6 claims; bob → CLM-2024-1800 gives 403 with body identical to CLM-2024-9999; no user → 401; APP_ENV=prod + dev header → 401 | 🟡 implemented; 5 API tests pass; awaiting review |
-| 1.5 | React dashboard + claim detail, dev-user picker | alice sees 6 claims; claim 2822 shows policy dates and 2 documents | ⬜ |
+| 1.5 | React dashboard + claim detail, dev-user picker | alice sees 6 claims; claim 2822 shows policy dates and 2 documents | 🟡 implemented; backend 6 API tests and frontend 1 component test pass; awaiting review |
 
 ## Modules 2–13
 | # | Module | Status |

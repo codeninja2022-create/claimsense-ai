@@ -6,6 +6,7 @@ from typing import Annotated
 import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 from db.migrate import database_dsn
 
@@ -37,6 +38,13 @@ def get_connection():
 
 
 app = FastAPI(title="ClaimSense")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=False,
+    allow_methods=["GET"],
+    allow_headers=["X-Dev-User"],
+)
 
 
 @app.exception_handler(HTTPException)
@@ -100,6 +108,43 @@ def get_claim(
     if row is None or row[14] != user_id:
         return refused()
 
+    policy_id = row[1]
+    vehicle_vin = row[2]
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT policy_id, holder_first, holder_last, vin, form_id, edition,
+                   vehicle_acv_usd, coverage_type, collision_coverage,
+                   comprehensive_coverage, collision_deductible_usd,
+                   comprehensive_deductible_usd, liability_limit, medpay_limit_usd,
+                   policy_status, policy_start, policy_end
+            FROM policies
+            WHERE policy_id = %s
+            """,
+            (policy_id,),
+        )
+        policy_row = cur.fetchone()
+        cur.execute(
+            """
+            SELECT vin, vehicle_year, vehicle_make, vehicle_model, vehicle_acv_usd
+            FROM vehicles
+            WHERE vin = %s
+            """,
+            (vehicle_vin,),
+        )
+        vehicle_row = cur.fetchone()
+        cur.execute(
+            """
+            SELECT document_id, document_type, description, upload_date, page_count,
+                   ocr_status, uploaded_by, storage_key, content_sha256
+            FROM documents
+            WHERE claim_id = %s
+            ORDER BY document_id
+            """,
+            (claim_id,),
+        )
+        document_rows = cur.fetchall()
+
     cur_columns = [
         "claim_id",
         "policy_id",
@@ -129,4 +174,57 @@ def get_claim(
     for field in ("incident_date",):
         result[field] = result[field].isoformat()
     result["created_at"] = result["created_at"].isoformat()
-    return result
+
+    policy_columns = [
+        "policy_id",
+        "holder_first",
+        "holder_last",
+        "vin",
+        "form_id",
+        "edition",
+        "vehicle_acv_usd",
+        "coverage_type",
+        "collision_coverage",
+        "comprehensive_coverage",
+        "collision_deductible_usd",
+        "comprehensive_deductible_usd",
+        "liability_limit",
+        "medpay_limit_usd",
+        "policy_status",
+        "policy_start",
+        "policy_end",
+    ]
+    policy = dict(zip(policy_columns, policy_row))
+    for field in (
+        "vehicle_acv_usd",
+        "collision_deductible_usd",
+        "comprehensive_deductible_usd",
+        "medpay_limit_usd",
+    ):
+        if policy[field] is not None:
+            policy[field] = str(policy[field])
+    for field in ("policy_start", "policy_end"):
+        policy[field] = policy[field].isoformat()
+
+    vehicle_columns = ["vin", "vehicle_year", "vehicle_make", "vehicle_model", "vehicle_acv_usd"]
+    vehicle = dict(zip(vehicle_columns, vehicle_row))
+    vehicle["vehicle_acv_usd"] = str(vehicle["vehicle_acv_usd"])
+
+    document_columns = [
+        "document_id",
+        "document_type",
+        "description",
+        "upload_date",
+        "page_count",
+        "ocr_status",
+        "uploaded_by",
+        "storage_key",
+        "content_sha256",
+    ]
+    documents = []
+    for document_row in document_rows:
+        document = dict(zip(document_columns, document_row))
+        document["upload_date"] = document["upload_date"].isoformat()
+        documents.append(document)
+
+    return {"claim": result, "policy": policy, "vehicle": vehicle, "documents": documents}

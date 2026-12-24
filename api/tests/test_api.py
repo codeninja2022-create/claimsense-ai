@@ -83,5 +83,26 @@ def test_claim_detail(client):
     response = client.get("/claims/CLM-2024-2822", headers={"X-Dev-User": "david"})
 
     assert response.status_code == 200
-    assert response.json()["claim_id"] == "CLM-2024-2822"
-    assert response.json()["policy_id"] == "POL-TXA-89582"
+    detail = response.json()
+    assert detail["claim"]["claim_id"] == "CLM-2024-2822"
+    assert detail["policy"]["policy_id"] == "POL-TXA-89582"
+    assert detail["policy"]["policy_start"] == "2023-01-28"
+    assert detail["policy"]["policy_end"] == "2024-01-28"
+    assert detail["policy"]["form_id"] == "TXA-PAP-01"
+    assert detail["policy"]["edition"] == "2023-01"
+    assert len(detail["documents"]) == 2
+    assert all(set(document) <= {
+        "document_id", "document_type", "description", "upload_date", "page_count",
+        "ocr_status", "uploaded_by", "storage_key", "content_sha256",
+    } for document in detail["documents"])
+
+
+def test_2822_legacy_values_and_metadata_only(client):
+    response = client.get("/claims/CLM-2024-2822", headers={"X-Dev-User": "david"})
+    detail = response.json()
+
+    assert detail["claim"]["claim_status"] == "Approved"
+    assert detail["policy"]["policy_status"] == "Active"
+    assert "out_of_term" not in detail
+    assert all("content" not in document for document in detail["documents"])
+    assert all("text" not in document for document in detail["documents"])

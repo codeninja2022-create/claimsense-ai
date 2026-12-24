@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  color: #222;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+section {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-top: 16px;
+  padding: 16px;
+}
+
+button,
+select {
+  font: inherit;
+}
