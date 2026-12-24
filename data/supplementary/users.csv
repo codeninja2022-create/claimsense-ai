@@ -1,0 +1,10 @@
+user_id,roles,licensed,cognito_sub
+alice,adjuster,true,
+bob,adjuster,true,
+carol,adjuster,true,
+david,adjuster,true,
+eve,adjuster,true,
+frank,adjuster,true,
+sam,senior_adjuster,true,
+siu_sue,siu,false,
+audrey,auditor,false,

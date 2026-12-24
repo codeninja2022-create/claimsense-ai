@@ -3,6 +3,20 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2026-12-23 · D-009 · Step 1.2 CSV ingestion
+- **Decision:** ingestion validates the fixture and supplementary CSV rows, resolves policy-form mappings and foreign keys, then applies all database upserts and run recording in one transaction.
+- **Why:** one transaction prevents a partial multi-file load and rerunnable natural-key upserts preserve stable entity counts.
+- **Alternatives considered:** committing each source file separately (rejected: can leave partial application state); embedding fixtures in schema migrations (rejected: couples schema deployment to datasets).
+- **Owner:** Dhanya
+- **Revisit when:** ingestion moves to production sources or requires distributed compensation outside PostgreSQL transactions.
+
+## 2026-12-22 · D-008 · Step 1.1 schema migrations
+- **Decision:** PostgreSQL structure is created by versioned SQL migrations and applied by `db/migrate.py`; CSV fixture loading is a separate ingestion step.
+- **Why:** migrations make database structure repeatable and auditable, while fixture ingestion has separate validation and transaction requirements.
+- **Alternatives considered:** loading DDL and CSVs together (rejected: couples schema deployment to source datasets); server-side migration `COPY` (rejected for the 1.1 design).
+- **Owner:** Dhanya
+- **Revisit when:** the ingestion/deployment strategy requires seed SQL or a different migration framework.
+
 ## 2026-12-22 · D-007 · Authentication: Amazon Cognito with OAuth 2.0 token exchange (on-behalf-of)
 - **Decision:** users sign in with Cognito. The API exchanges the user's token (RFC 8693) for a narrower token, meant only for the MCP server, that carries an `act` claim naming the API.
 - **Why:** stays inside the AWS account already in use; real on-behalf-of delegation without a second cloud tenant; the MCP server can verify both who the user is and which service acts for them.

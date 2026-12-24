@@ -25,6 +25,10 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [ ] CI where a failing eval gate blocks the image push
 - [ ] All four outcomes correct; model verdicts distinguishable from deterministic fallback
 
+## Module 1 evidence
+- [x] Step 1.1: PostgreSQL 16 + pgvector schema and migration runner implemented; 12 repository tests pass, including schema constraints and migration re-run; fixture baseline passes (15 policies, 20 claims, 74 documents).
+- [ ] Step 1.2: CSV ingestion implementation and 3 focused ingestion tests added; full suite has 15 passing tests; awaiting review.
+
 ## Milestone 4: Integration and access control
 - [ ] Data access boundary (MCP server) deployed and callable
 - [ ] Authorization on every route; no valid token → refused
