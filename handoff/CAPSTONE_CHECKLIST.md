@@ -27,7 +27,8 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 
 ## Module 1 evidence
 - [x] Step 1.1: PostgreSQL 16 + pgvector schema and migration runner implemented; 12 repository tests pass, including schema constraints and migration re-run; fixture baseline passes (15 policies, 20 claims, 74 documents).
-- [ ] Step 1.2: CSV ingestion implementation and 3 focused ingestion tests added; full suite has 15 passing tests; awaiting review.
+- [x] Step 1.2: CSV ingestion implementation and 3 focused ingestion tests added; 15 policies, 20 claims and 74 documents ingest successfully.
+- [x] Step 1.3: one-time relationship report added; it reports zero integrity errors and known fixture anomalies without mutating data.
 
 ## Milestone 4: Integration and access control
 - [ ] Data access boundary (MCP server) deployed and callable
