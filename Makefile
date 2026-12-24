@@ -1,4 +1,4 @@
-.PHONY: db-up migrate ingest report-relations api test
+.PHONY: db-up migrate ingest report-relations api dossier corpus test
 
 db-up:
 	docker compose up -d postgres
@@ -14,6 +14,12 @@ report-relations:
 
 api:
 	PYTHONPATH=. uvicorn api.claimsense_api.app:app --host 127.0.0.1 --port 8000
+
+dossier:
+	PYTHONPATH=. python -m dossier.cli --claim $(CLAIM) --as-of $(AS_OF)
+
+corpus:
+	PYTHONPATH=. python -m rag.ingest_corpus
 
 test:
 	PYTHONPATH=. python -m pytest -q

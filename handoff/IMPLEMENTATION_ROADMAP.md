@@ -34,8 +34,8 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 ## Modules 2–13
 | # | Module | Status |
 |---|---|---|
-| 2 | Deterministic dossier builder (+ synthetic document files to S3/local) | ⬜ |
-| 3 | Policy RAG (synthetic clause corpus, hybrid search, form/edition/date filter in code) | ⬜ |
+| 2 | Deterministic dossier builder (+ synthetic document files to S3/local) | ✅ 2.1–2.4 approved (36 tests passed) |
+| 3 | Policy RAG (synthetic clause corpus, hybrid search, form/edition/date filter in code) | 3.1 implemented; awaiting review; 3.2+ not started |
 | 4 | Four agents (File Reader, Coverage, Risk, Decision Drafter), strict typed outputs | ⬜ |
 | 5 | Orchestration, guardrails, validator, payout (Decimal), fallback | ⬜ |
 | 6 | Governed MCP server for the 3 client systems | ⬜ |

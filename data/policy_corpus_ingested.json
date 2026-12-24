@@ -1,0 +1,458 @@
+[
+  {
+    "clause_id": "CLS-PER-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Policy Period",
+    "title": "Policy period and territory",
+    "kind": "condition",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "Coverage applies only for a loss occurring during the policy period shown in the declarations and within the policy territory. A loss outside that period is not covered.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-PER-002"
+  },
+  {
+    "clause_id": "CLS-COL-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Part D",
+    "title": "Collision coverage",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "collision"
+    ],
+    "text": "Collision means direct and accidental loss from impact with another vehicle or object, including a struck road surface or pothole when an insured auto is damaged by the impact. A rollover caused by the insured operation of the auto is treated as collision loss.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-COL-002"
+  },
+  {
+    "clause_id": "CLS-CMP-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Part D",
+    "title": "Comprehensive coverage",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "comprehensive"
+    ],
+    "text": "Comprehensive coverage applies to other direct and accidental loss not caused by collision, including hail, flood, fire, theft, vandalism, falling objects, or animal contact, subject to exclusions and the applicable deductible.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-CMP-002"
+  },
+  {
+    "clause_id": "CLS-DEF-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Definitions",
+    "title": "Collision definition",
+    "kind": "definition",
+    "coverage_lines": [
+      "collision"
+    ],
+    "text": "Collision is impact with another vehicle or object, or upset or rollover of the insured auto. Ordinary road surface irregularities are not collision unless a specific impact or upset causes direct damage.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-DEF-002"
+  },
+  {
+    "clause_id": "CLS-EXC-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Exclusions",
+    "title": "Wear and tear and maintenance",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "collision",
+      "comprehensive"
+    ],
+    "text": "There is no coverage for wear and tear, freezing, mechanical breakdown, deterioration, road damage that is only routine maintenance, or loss caused solely by lack of maintenance.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-EXC-005"
+  },
+  {
+    "clause_id": "CLS-EXC-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Exclusions",
+    "title": "Tire-only damage",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "collision",
+      "comprehensive"
+    ],
+    "text": "Tire-only damage is excluded unless the tire damage occurs with other covered loss to the insured auto caused by the same covered collision or comprehensive event.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-EXC-006"
+  },
+  {
+    "clause_id": "CLS-EXC-003",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Exclusions",
+    "title": "Racing and intentional loss",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "Coverage does not apply to loss from racing or organized speed competition, or to loss caused intentionally by the insured.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-EXC-007"
+  },
+  {
+    "clause_id": "CLS-CND-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Conditions",
+    "title": "Police report and cooperation",
+    "kind": "condition",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "After theft or another potentially criminal event, the insured must promptly report the event to police and provide requested records, proof of loss, cooperation, and documents reasonably necessary to investigate.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-CND-002"
+  },
+  {
+    "clause_id": "CLS-LIA-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Part A",
+    "title": "Liability coverage",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "liability"
+    ],
+    "text": "We will pay damages for bodily injury or property damage for which an insured becomes legally responsible because of an accident covered under this policy.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-LIA-002"
+  },
+  {
+    "clause_id": "CLS-MED-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Part B",
+    "title": "Medical payments",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "medpay"
+    ],
+    "text": "Medical payments coverage pays reasonable expenses for bodily injury sustained by an insured person in a covered accident, subject to the policy limit.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-MED-002"
+  },
+  {
+    "clause_id": "CLS-LIM-001",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Limits",
+    "title": "Deductible application",
+    "kind": "limit",
+    "coverage_lines": [
+      "collision",
+      "comprehensive"
+    ],
+    "text": "The applicable collision or comprehensive deductible shown in the declarations is subtracted from a covered property damage payment subject to policy limits.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-LIM-002"
+  },
+  {
+    "clause_id": "CLS-CND-003",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Conditions",
+    "title": "Notice and proof of loss",
+    "kind": "condition",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "The insured must give prompt notice of loss and provide a signed proof of loss and requested supporting documents when required by the claim process.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-CND-004"
+  },
+  {
+    "clause_id": "CLS-EXC-004",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Exclusions",
+    "title": "Business use exclusion",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "Coverage does not apply to use or transportation contrary to the business-use representations shown in the declarations when that use is a material cause of the loss.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-CMP-003",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Part D",
+    "title": "Glass and windshield",
+    "kind": "condition",
+    "coverage_lines": [
+      "comprehensive"
+    ],
+    "text": "Glass damage may be covered under comprehensive coverage and is subject to the comprehensive deductible unless a no-deductible endorsement is shown.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-CMP-004"
+  },
+  {
+    "clause_id": "CLS-COL-003",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2022-01",
+    "section": "Part D",
+    "title": "Newly acquired vehicle",
+    "kind": "condition",
+    "coverage_lines": [
+      "collision"
+    ],
+    "text": "A newly acquired replacement vehicle may receive temporary coverage under the terms shown in the declarations for the notice period stated in the policy.",
+    "issued_from": "2022-01-01",
+    "issued_to": null,
+    "superseded_by": "CLS-COL-004"
+  },
+  {
+    "clause_id": "CLS-PER-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Policy Period",
+    "title": "Policy period and territory",
+    "kind": "condition",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "Coverage applies only for a loss occurring during the policy period shown in the declarations and within the policy territory. A loss outside that period is not covered.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-COL-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Part D",
+    "title": "Collision coverage",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "collision"
+    ],
+    "text": "Collision means direct accidental impact with another vehicle or object, or upset or rollover of the insured auto. Impact with a pothole or damaged road surface may qualify when direct impact is shown.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-CMP-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Part D",
+    "title": "Comprehensive coverage",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "comprehensive"
+    ],
+    "text": "Comprehensive coverage applies to direct accidental loss other than collision, including hail, flood, fire, theft, vandalism, falling objects, and animal contact, subject to exclusions and the declarations.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-DEF-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Definitions",
+    "title": "Collision and road surface impact",
+    "kind": "definition",
+    "coverage_lines": [
+      "collision"
+    ],
+    "text": "Collision includes upset or rollover and impact with another vehicle or object. For road surface damage, coverage requires a discernible impact or upset; ordinary wear, maintenance, and deterioration are not collision.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-EXC-005",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Exclusions",
+    "title": "Wear, deterioration, and maintenance",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "collision",
+      "comprehensive"
+    ],
+    "text": "We do not cover wear and tear, rust, corrosion, freezing, mechanical or electrical breakdown, deterioration, or loss caused by delayed maintenance or lack of upkeep.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-EXC-006",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Exclusions",
+    "title": "Tires and tire-only loss",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "collision",
+      "comprehensive"
+    ],
+    "text": "A tire or tire-related loss is excluded when it is the only damage. It may be considered with otherwise covered direct damage caused by the same collision or comprehensive event.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-EXC-007",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Exclusions",
+    "title": "Racing, intentional acts, and fraud",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "Coverage is excluded for racing or organized speed competition, intentionally caused loss by an insured, and a fraudulent act that causes or supports the claimed loss.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-CND-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Conditions",
+    "title": "Theft report, cooperation, and records",
+    "kind": "condition",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "Following theft or a suspected criminal act, the insured must promptly notify police, submit requested proof and records, cooperate in examination, and provide documents reasonably required for the claim.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-LIA-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Part A",
+    "title": "Liability coverage",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "liability"
+    ],
+    "text": "We will pay covered damages for bodily injury or property damage for which an insured becomes legally responsible from an accident, subject to limits and exclusions.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-MED-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Part B",
+    "title": "Medical payments",
+    "kind": "insuring_agreement",
+    "coverage_lines": [
+      "medpay"
+    ],
+    "text": "Medical payments coverage pays reasonable and necessary medical expenses for bodily injury sustained by an insured person in a covered accident, subject to the limit.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-LIM-002",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Limits",
+    "title": "Deductible and limits",
+    "kind": "limit",
+    "coverage_lines": [
+      "collision",
+      "comprehensive"
+    ],
+    "text": "A covered property damage payment is subject to the applicable collision or comprehensive deductible and policy limits shown in the declarations.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-CND-004",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Conditions",
+    "title": "Notice, proof, and supporting documents",
+    "kind": "condition",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "The insured must provide timely notice of loss, a signed proof of loss when requested, and reasonable supporting documents for repair, ownership, or claimed damages.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-EXC-008",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Exclusions",
+    "title": "Business use and undeclared use",
+    "kind": "exclusion",
+    "coverage_lines": [
+      "all"
+    ],
+    "text": "Coverage may be limited or excluded for use or transportation not described in the declarations when the undeclared use materially contributes to the loss.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-CMP-004",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Part D",
+    "title": "Glass loss",
+    "kind": "condition",
+    "coverage_lines": [
+      "comprehensive"
+    ],
+    "text": "Comprehensive glass or windshield loss is covered only as provided by this policy and is subject to the comprehensive deductible unless an endorsement states otherwise.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  },
+  {
+    "clause_id": "CLS-COL-004",
+    "policy_form": "TXA-PAP-01",
+    "edition": "2023-01",
+    "section": "Part D",
+    "title": "Temporary replacement vehicle",
+    "kind": "condition",
+    "coverage_lines": [
+      "collision"
+    ],
+    "text": "A newly acquired replacement vehicle receives the coverage described in the declarations for the policy's stated notice period after acquisition.",
+    "issued_from": "2023-01-01",
+    "issued_to": null,
+    "superseded_by": null
+  }
+]

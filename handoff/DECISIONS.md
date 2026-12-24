@@ -3,6 +3,13 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2026-12-24 · D-010 · Module 2 data source boundary
+- **Decision:** the Module 2 dossier builder reads local PostgreSQL through one `ClaimDataSource` interface whose methods mirror the planned MCP read tools: `get_claim`, `get_claim_history`, `get_policy_for_claim`, `list_documents`, and `get_document_text`. Module 2 implements `PostgresDataSource`; Module 6 will add `McpDataSource` and switch implementations without changing dossier-builder code.
+- **Why:** keeps claim-scoped retrieval behind one typed boundary now, while allowing the production MCP implementation to replace PostgreSQL access later.
+- **Alternatives considered:** dossier code querying PostgreSQL directly (rejected: couples dossier logic to storage and makes the MCP transition invasive); waiting for the Module 6 MCP server (rejected: blocks independently testable dossier construction).
+- **Owner:** Dhanya
+- **Revisit when:** the governed MCP server is implemented or the runtime source-of-truth boundary changes.
+
 ## 2026-12-23 · D-009 · Step 1.2 CSV ingestion
 - **Decision:** ingestion validates the fixture and supplementary CSV rows, resolves policy-form mappings and foreign keys, then applies all database upserts and run recording in one transaction.
 - **Why:** one transaction prevents a partial multi-file load and rerunnable natural-key upserts preserve stable entity counts.
