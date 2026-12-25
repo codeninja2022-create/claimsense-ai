@@ -20,7 +20,7 @@ def test_embeddings_are_deterministic_and_normalized():
     second = deterministic_embedding("policy period collision")
 
     assert first == second
-    assert len(first) == 128
+    assert len(first) == 1536
     assert abs(sum(value * value for value in first) - 1.0) < 1e-6
 
 

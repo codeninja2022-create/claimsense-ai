@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 
 import psycopg
 
 from db.migrate import database_dsn
-from rag.embeddings import deterministic_embedding, vector_literal
+from rag.embeddings import EmbeddingProvider, vector_literal
 
 
 def hybrid_search(
@@ -16,7 +15,7 @@ def hybrid_search(
     k: int = 6,
     dsn: str | None = None,
 ) -> list[dict[str, object]]:
-    query_vector = vector_literal(deterministic_embedding(query))
+    query_vector = vector_literal(EmbeddingProvider().embed(query))
     with psycopg.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -42,7 +41,7 @@ def hybrid_search(
                     FROM full_text f
                     FULL OUTER JOIN vector v USING (clause_id)
                 )
-                SELECT p.clause_id, p.title, p.text, fused.score
+                SELECT p.clause_id, p.edition, p.section, p.kind, p.title, p.text, fused.score
                 FROM fused JOIN policy_clauses p USING (clause_id)
                 ORDER BY fused.score DESC, p.clause_id
                 LIMIT %s
@@ -51,6 +50,55 @@ def hybrid_search(
             )
             rows = cur.fetchall()
     return [
-        {"clause_id": row[0], "title": row[1], "text": row[2], "score": float(row[3])}
+        {
+            "clause_id": row[0],
+            "edition": row[1],
+            "section": row[2],
+            "kind": row[3],
+            "title": row[4],
+            "text": row[5],
+            "score": float(row[6]),
+        }
         for row in rows
     ]
+
+
+def search_clauses(
+    claim_id: str,
+    query: str,
+    k: int = 6,
+    dsn: str | None = None,
+) -> dict[str, object]:
+    connection_dsn = dsn or os.getenv("DATABASE_URL", database_dsn())
+    with psycopg.connect(connection_dsn) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT p.form_id, p.edition
+                FROM claims c
+                JOIN policies p ON p.policy_id = c.policy_id
+                WHERE c.claim_id = %s
+                """,
+                (claim_id,),
+            )
+            policy = cur.fetchone()
+    if policy is None:
+        raise LookupError(claim_id)
+
+    policy_form, edition = policy
+    hits = hybrid_search(query, policy_form, edition, k=k, dsn=connection_dsn)
+    return {
+        "hits": [
+            {
+                "clause_id": hit["clause_id"],
+                "edition": hit["edition"],
+                "section": hit["section"],
+                "kind": hit["kind"],
+                "title": hit["title"],
+                "text": hit["text"],
+                "score": hit["score"],
+            }
+            for hit in hits
+        ],
+        "retrieved_ids": tuple(hit["clause_id"] for hit in hits),
+    }

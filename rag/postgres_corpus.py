@@ -7,12 +7,13 @@ import psycopg
 
 from db.migrate import database_dsn
 from rag.corpus import load_corpus
-from rag.embeddings import deterministic_embedding, vector_literal
+from rag.embeddings import EmbeddingProvider, vector_literal
 
 
 def ingest_postgres_corpus(dsn: str | None = None, corpus_dir: Path | None = None) -> int:
     root = Path(__file__).resolve().parents[1]
     corpus_dir = corpus_dir or root / "data" / "policy_corpus"
+    provider = EmbeddingProvider()
     clauses = load_corpus(corpus_dir)
     with psycopg.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as conn:
         with conn.transaction():
@@ -42,7 +43,7 @@ def ingest_postgres_corpus(dsn: str | None = None, corpus_dir: Path | None = Non
                             clause.issued_from,
                             clause.issued_to,
                             clause.superseded_by,
-                            vector_literal(deterministic_embedding(clause.text)),
+                            vector_literal(provider.embed(clause.text)),
                             f"{clause.title} {clause.section} {clause.text}",
                         ),
                     )
