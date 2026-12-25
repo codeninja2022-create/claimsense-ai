@@ -5,11 +5,11 @@
   "pages": [
     "POLICE_REPORT for claim CLM-2024-2092, policy POL-TXA-88452, incident 2024-02-13.",
     "The incident is recorded as Rear-end on highway: Struck from behind at highway speed. Claimant pulled over safely. Damage described: Trunk lid, rear bumper, exhaust, tow hitch.",
-    "The fixture repair estimate is USD 6400.",
+    "The repair estimate is USD 6400.",
     "Police report narrative and incident reference recorded.",
-    "Additional synthetic police_report continuation page 5; vehicle 5YJ3E1EA0NF123456."
+    "Additional police_report continuation page 5; vehicle 5YJ3E1EA0NF123456."
   ],
-  "content_sha256": "11bd8919368b0480429e1e134334a3f6316b7e7aba88daf97db76c7f7cdd5eea",
+  "content_sha256": "496c55941d672f4f21b79cddff5cdfa309512ea6850b483c411085e5576c800c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

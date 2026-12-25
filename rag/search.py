@@ -15,7 +15,19 @@ def hybrid_search(
     k: int = 6,
     dsn: str | None = None,
 ) -> list[dict[str, object]]:
-    query_vector = vector_literal(EmbeddingProvider().embed(query))
+    provider = EmbeddingProvider()
+    with psycopg.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as meta_conn:
+        with meta_conn.cursor() as cur:
+            cur.execute(
+                "SELECT provider, model FROM embedding_meta WHERE singleton = true"
+            )
+            meta = cur.fetchone()
+    current_model = provider.model if provider.provider == "openai" else "deterministic-fake"
+    if meta is None or (meta[0], meta[1]) != (provider.provider, current_model):
+        raise RuntimeError(
+            f"Embedding provider/model mismatch: corpus={meta}, current=({provider.provider}, {current_model})"
+        )
+    query_vector = vector_literal(provider.embed(query))
     with psycopg.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as conn:
         with conn.cursor() as cur:
             cur.execute(

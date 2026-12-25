@@ -5,10 +5,10 @@
   "pages": [
     "MEDICAL_REPORT for claim CLM-2024-2092, policy POL-TXA-88452, incident 2024-02-13.",
     "The incident is recorded as Rear-end on highway: Struck from behind at highway speed. Claimant pulled over safely. Damage described: Trunk lid, rear bumper, exhaust, tow hitch.",
-    "The fixture repair estimate is USD 6400.",
+    "The repair estimate is USD 6400.",
     "Medical evaluation report."
   ],
-  "content_sha256": "c27c7d56dd53371c65a3bbd42f3333d12cdb55f0ecebd06a9bf0913335ae8c7d",
+  "content_sha256": "b1c4deddec3915d72e2b384db2dd3a4f2272a5fb1d9699d2651f23085fc85698",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

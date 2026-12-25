@@ -5,11 +5,11 @@
   "pages": [
     "POLICE_REPORT for claim CLM-2024-2676, policy POL-TXA-89356, incident 2024-02-23.",
     "The incident is recorded as Multi-vehicle pileup: Three-car chain on I-10 — insured was second vehicle. Damage described: Front end, airbags, radiator, transmission damage.",
-    "The fixture repair estimate is USD 16800.",
+    "The repair estimate is USD 16800.",
     "Police report narrative and incident reference recorded.",
-    "Additional synthetic police_report continuation page 5; vehicle 5N1AT3BA7MC802467."
+    "Additional police_report continuation page 5; vehicle 5N1AT3BA7MC802467."
   ],
-  "content_sha256": "23ff5c95532b3ae30503f9300a357684ac5e9b49bbef56ee325c43f0a964d6ba",
+  "content_sha256": "d30257f9a9efa0304456b9b8e76e391c8dfe324feff848ec082fc0216df6e869",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

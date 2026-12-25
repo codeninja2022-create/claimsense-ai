@@ -19,6 +19,18 @@ def ingest_postgres_corpus(dsn: str | None = None, corpus_dir: Path | None = Non
         with conn.transaction():
             with conn.cursor() as cur:
                 cur.execute("TRUNCATE policy_clauses")
+                cur.execute(
+                    """
+                    UPDATE embedding_meta
+                    SET provider = %s, model = %s, dimensions = %s, ingested_at = now()
+                    WHERE singleton = true
+                    """,
+                    (
+                        provider.provider,
+                        provider.model if provider.provider == "openai" else "deterministic-fake",
+                        provider.dimensions,
+                    ),
+                )
                 for clause in clauses:
                     cur.execute(
                         """

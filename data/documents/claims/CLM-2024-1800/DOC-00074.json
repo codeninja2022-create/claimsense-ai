@@ -5,14 +5,14 @@
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2024-1800, policy POL-TXA-88000, incident 2024-02-14.",
     "The incident is recorded as Parking lot collision: Claimant reversed out of space; struck by another vehicle. Other driver admitted fault at scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
-    "The fixture repair estimate is USD 3200.",
-    "Additional synthetic damage_photos continuation page 4; vehicle 4T1BF1FK5MU500123.",
-    "Additional synthetic damage_photos continuation page 5; vehicle 4T1BF1FK5MU500123.",
-    "Additional synthetic damage_photos continuation page 6; vehicle 4T1BF1FK5MU500123.",
-    "Additional synthetic damage_photos continuation page 7; vehicle 4T1BF1FK5MU500123.",
-    "Additional synthetic damage_photos continuation page 8; vehicle 4T1BF1FK5MU500123."
+    "The repair estimate is USD 3200.",
+    "Additional damage_photos continuation page 4; vehicle 4T1BF1FK5MU500123.",
+    "Additional damage_photos continuation page 5; vehicle 4T1BF1FK5MU500123.",
+    "Additional damage_photos continuation page 6; vehicle 4T1BF1FK5MU500123.",
+    "Additional damage_photos continuation page 7; vehicle 4T1BF1FK5MU500123.",
+    "Additional damage_photos continuation page 8; vehicle 4T1BF1FK5MU500123."
   ],
-  "content_sha256": "a565898267df8c88487fd0b1849aa5edd0c2be903b41c6e55b7b5281c22e1c39",
+  "content_sha256": "b9adf71f685b353a51ee6a9cf7128d0965cbca1370feab7f7a65edfabd4c86b0",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

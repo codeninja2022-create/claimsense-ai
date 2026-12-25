@@ -5,10 +5,10 @@
   "pages": [
     "POLICE_REPORT for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27.",
     "The incident is recorded as Storm damage: Fallen oak branch during named storm event damaged vehicle. Damage described: Roof dents, windshield shattered, hood.",
-    "The fixture repair estimate is USD 9200.",
+    "The repair estimate is USD 9200.",
     "Police report narrative and incident reference recorded."
   ],
-  "content_sha256": "0cab09af7e8fad6fc22e67d2ba508d60ed64d6ba3e2503c4a385231fd5952202",
+  "content_sha256": "411749ef2e2524ebadd2068ea37c8376d1292198afbbe750f985cb5f8c7b8bcf",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

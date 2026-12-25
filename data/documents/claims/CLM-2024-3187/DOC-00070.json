@@ -5,11 +5,11 @@
   "pages": [
     "MEDICAL_REPORT for claim CLM-2024-3187, policy POL-TXA-88452, incident 2024-01-16.",
     "The incident is recorded as Underride accident: Rear-ended a stopped trailer at low speed — severe underride. Damage described: Hood crushed, engine bay, frame deformation, airbags.",
-    "The fixture repair estimate is USD 38500.",
+    "The repair estimate is USD 38500.",
     "Medical evaluation report.",
-    "Additional synthetic medical_report continuation page 5; vehicle 5YJ3E1EA0NF123456."
+    "Additional medical_report continuation page 5; vehicle 5YJ3E1EA0NF123456."
   ],
-  "content_sha256": "23a6e9fea375abef108567dfb4a58c8779e962fa74146bed6a89640689bc11d7",
+  "content_sha256": "c81ec0e3e382c99a64fffb8190e456a35f8ee9d18099cd032a41e6b4d24ab33a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

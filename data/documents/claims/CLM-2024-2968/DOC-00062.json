@@ -5,11 +5,11 @@
   "pages": [
     "MEDICAL_REPORT for claim CLM-2024-2968, policy POL-TXA-88113, incident 2024-01-19.",
     "The incident is recorded as Carjacking: Stolen at gunpoint outside convenience store; recovered 3 days later. Damage described: Ignition, door locks, interior damage, GPS removed.",
-    "The fixture repair estimate is USD 14200.",
+    "The repair estimate is USD 14200.",
     "Medical evaluation report.",
-    "Additional synthetic medical_report continuation page 5; vehicle WBA7J2C09PCK55832."
+    "Additional medical_report continuation page 5; vehicle WBA7J2C09PCK55832."
   ],
-  "content_sha256": "ee06d933569d5cf67d8e1c7faff116fd23b6c58cb8352d06da98632a1aeed489",
+  "content_sha256": "7d3b748ebf0fb62df2a93cfe779eb95bbe3e691f70c0b8659ea0d001166707e7",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

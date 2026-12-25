@@ -36,7 +36,7 @@ def document_pages(
         f"The incident is recorded as {claim['incident_type']}: {claim['incident_description']} "
         f"Damage described: {claim['damage_description']}."
     )
-    amount = f"The fixture repair estimate is USD {claim['repair_estimate_usd']}."
+    amount = f"The repair estimate is USD {claim['repair_estimate_usd']}."
     pages = [identity, narrative, amount]
     if document["document_type"] == "MEDICAL_REPORT":
         pages.append(
@@ -53,7 +53,7 @@ def document_pages(
         )
     while len(pages) < count:
         pages.append(
-            f"Additional synthetic {document['document_type'].lower()} continuation page "
+            f"Additional {document['document_type'].lower()} continuation page "
             f"{len(pages) + 1}; vehicle {claim['vehicle_vin']}."
         )
     return tuple(pages[:count])

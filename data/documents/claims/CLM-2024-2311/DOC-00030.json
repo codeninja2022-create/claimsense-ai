@@ -5,9 +5,9 @@
   "pages": [
     "MEDICAL_REPORT for claim CLM-2024-2311, policy POL-TXA-88791, incident 2024-02-07.",
     "The incident is recorded as Flood damage: Vehicle submerged during flash flood. Declared flood zone event. Damage described: Engine hydrolocked, full interior, electrical systems.",
-    "The fixture repair estimate is USD 18500."
+    "The repair estimate is USD 18500."
   ],
-  "content_sha256": "ddf02a0bbea3a8301fc5cc2792abfa2b348d5d5d2c7a946c67eb260f8dc15821",
+  "content_sha256": "6dffc3af11714ddc96588aef02179b47291d1b0a13acaa66ca63082fde85b4b2",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null
