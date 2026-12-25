@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-00006",
+  "claim_id": "CLM-2024-1873",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2024-1873, policy POL-TXA-88113, incident 2024-01-22.",
+    "The incident is recorded as Single-vehicle accident: Claimant states vehicle drifted into median barrier at 2:14 AM. No witnesses. Road was clear and dry. Damage described: Both driver-side doors, front quarter panel, airbags deployed.",
+    "The fixture repair estimate is USD 31200.",
+    "Medical record: an injury evaluation and treatment information are present."
+  ],
+  "content_sha256": "a58afb5b77bdde66bb48e9a66bcaa87051397b670e1df56a7c89dece1789bcba",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

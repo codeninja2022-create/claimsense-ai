@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00069",
+  "claim_id": "CLM-2024-3187",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-3187, policy POL-TXA-88452, incident 2024-01-16.",
+    "The incident is recorded as Underride accident: Rear-ended a stopped trailer at low speed — severe underride. Damage described: Hood crushed, engine bay, frame deformation, airbags."
+  ],
+  "content_sha256": "a00c05d43e5df689553b4a32d1e0cc0146da28df58278926dff79ec1820b4d1e",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00061",
+  "claim_id": "CLM-2024-2968",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2968, policy POL-TXA-88113, incident 2024-01-19.",
+    "The incident is recorded as Carjacking: Stolen at gunpoint outside convenience store; recovered 3 days later. Damage described: Ignition, door locks, interior damage, GPS removed."
+  ],
+  "content_sha256": "b0d256342ef3eddd92c9fd2c63bdc460ad3ccf97202128df64c50af930747cd5",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

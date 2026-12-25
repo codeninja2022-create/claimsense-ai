@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00023",
+  "claim_id": "CLM-2024-2165",
+  "document_type": "WITNESS_STATEMENT",
+  "pages": [
+    "WITNESS_STATEMENT for claim CLM-2024-2165, policy POL-TXA-88565, incident 2024-02-05.",
+    "The incident is recorded as Hit and run: Unknown vehicle struck parked car overnight in apartment complex. Damage described: Driver door, rear quarter panel, mirror."
+  ],
+  "content_sha256": "cce7b0d4dfd4579f4c161cb50a21104e7dce6de6e6c45f6f18af306bb4d4810d",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

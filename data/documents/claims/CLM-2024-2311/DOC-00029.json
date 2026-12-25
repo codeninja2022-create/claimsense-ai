@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00029",
+  "claim_id": "CLM-2024-2311",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2311, policy POL-TXA-88791, incident 2024-02-07.",
+    "The incident is recorded as Flood damage: Vehicle submerged during flash flood. Declared flood zone event. Damage described: Engine hydrolocked, full interior, electrical systems."
+  ],
+  "content_sha256": "c73a77aeb63eb49a8aa0826b5d8261e52a0d895be20824f8cbb81e98254128de",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

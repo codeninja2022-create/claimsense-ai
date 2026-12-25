@@ -1,0 +1,16 @@
+{
+  "document_id": "DOC-00036",
+  "claim_id": "CLM-2024-2457",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2024-2457, policy POL-TXA-89017, incident 2024-01-27.",
+    "The incident is recorded as Rollover: Lost control on icy overpass and rolled the vehicle 1.5 times. Damage described: Roof crush, all airbags, structural compromise.",
+    "The fixture repair estimate is USD 24500.",
+    "Medical evaluation report.",
+    "Additional synthetic medical_report continuation page 5; vehicle JM3KFBCM7N0579134."
+  ],
+  "content_sha256": "07b11407cf7e177365f42f4236f09f33f35ae9395210b45dc9bef96fe2535c34",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00033",
+  "claim_id": "CLM-2024-2384",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2384, policy POL-TXA-88904, incident 2024-02-16.",
+    "The incident is recorded as Vandalism: Vehicle keyed and mirrors smashed in parking garage. Surveillance requested. Damage described: Hood, roof, both doors — deep scratches; both mirrors broken."
+  ],
+  "content_sha256": "8ca9418c31a26de24afb9a3767943b20d70f1c141d8a0fa6e8a4f843ec68d495",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

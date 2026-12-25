@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00044",
+  "claim_id": "CLM-2024-2676",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2676, policy POL-TXA-89356, incident 2024-02-23.",
+    "The incident is recorded as Multi-vehicle pileup: Three-car chain on I-10 — insured was second vehicle. Damage described: Front end, airbags, radiator, transmission damage."
+  ],
+  "content_sha256": "2793d8e8c7e19d6977729a9f161a14b17627b0825134bee8e65acbc7f2c04602",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

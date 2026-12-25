@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00039",
+  "claim_id": "CLM-2024-2530",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2530, policy POL-TXA-89130, incident 2024-03-01.",
+    "The incident is recorded as Backing accident: Backed into a concrete pillar leaving employer parking garage. Damage described: Rear bumper, tailgate, tow hitch receiver."
+  ],
+  "content_sha256": "cbc82484d74e7965b1aeaf97bb6b234d4783a42dc01537ef040ea04e269e6bdf",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00067",
+  "claim_id": "CLM-2024-3114",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-3114, policy POL-TXA-88339, incident 2024-01-31.",
+    "The incident is recorded as Garage fire: Adjacent vehicle fire spread to insured vehicle in shared garage. Damage described: Extensive fire and smoke damage — hood, engine, windshield."
+  ],
+  "content_sha256": "42ffaa67ed194f084833aaf7b2a170e6f1810067a51ece636988dd5768688725",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

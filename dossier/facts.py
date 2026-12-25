@@ -4,12 +4,12 @@ from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Iterable
 
+from contracts.claims_system import GetClaimHistoryResponse
 from contracts.records import ClaimRecord, DocumentRecord, DocumentType, OcrStatus, PolicyRecord
+from dossier.document_rules import BASE_DOCS, POLICE_REQUIRED_TYPES, expected_documents
 
 
 TOTAL_LOSS_THRESHOLD = Decimal("0.750")
-BASE_DOCS = {DocumentType.FNOL_FORM, DocumentType.DAMAGE_PHOTOS, DocumentType.REPAIR_ESTIMATE}
-POLICE_REQUIRED_TYPES = {"Theft recovery", "Carjacking", "Hit and run", "Vandalism"}
 
 
 def policy_facts(claim: ClaimRecord, policy: PolicyRecord) -> dict[str, object]:
@@ -49,22 +49,21 @@ def repair_facts(claim: ClaimRecord, policy: PolicyRecord) -> dict[str, object]:
 
 def sibling_facts(
     claim: ClaimRecord,
-    all_claims: dict[str, ClaimRecord],
+    history: GetClaimHistoryResponse,
     lookback_days: int = 365,
 ) -> tuple[list[str], dict[str, str]]:
+    history_items = tuple(history.same_policy) + tuple(history.same_vin_other_policy)
+    candidates = [
+        item for item in history_items
+        if abs((item.incident_date - claim.incident_date).days) <= lookback_days
+    ]
     siblings = sorted(
-        str(candidate.claim_id)
-        for candidate in all_claims.values()
-        if candidate.claim_id != claim.claim_id
-        and (candidate.policy_id == claim.policy_id or candidate.vehicle_vin == claim.vehicle_vin)
-        and abs((candidate.incident_date - claim.incident_date).days) <= lookback_days
+        str(item.claim_id) for item in candidates
     )
     prior_computed = sum(
         1
-        for candidate in all_claims.values()
-        if candidate.claim_id != claim.claim_id
-        and candidate.policy_id == claim.policy_id
-        and timedelta(0) < claim.incident_date - candidate.incident_date <= timedelta(days=lookback_days)
+        for item in history.same_policy
+        if timedelta(0) < claim.incident_date - item.incident_date <= timedelta(days=lookback_days)
     )
     prior_lookup = {str(claim.claim_id): str(prior_computed)}
     return siblings, prior_lookup
@@ -75,11 +74,7 @@ def document_facts(
     documents: Iterable[DocumentRecord],
 ) -> dict[str, object]:
     docs = tuple(documents)
-    expected = set(BASE_DOCS)
-    if claim.police_report_filed or claim.incident_type in POLICE_REQUIRED_TYPES:
-        expected.add(DocumentType.POLICE_REPORT)
-    if claim.injuries_reported:
-        expected.add(DocumentType.MEDICAL_REPORT)
+    expected = set(expected_documents(claim))
     present = {document.document_type for document in docs}
     missing = tuple(sorted((item.value for item in expected - present)))
     pending = tuple(sorted(document.document_id for document in docs if document.ocr_status is OcrStatus.PENDING))
@@ -100,7 +95,7 @@ def document_facts(
 def computed_facts(
     claim: ClaimRecord,
     policy: PolicyRecord,
-    all_claims: dict[str, ClaimRecord],
+    history: GetClaimHistoryResponse,
     documents: Iterable[DocumentRecord],
     as_of: date,
 ) -> dict[str, object]:
@@ -109,7 +104,7 @@ def computed_facts(
     policy_result = policy_facts(claim, policy)
     coverage_result = coverage_facts(policy)
     repair_result = repair_facts(claim, policy)
-    siblings, prior_lookup = sibling_facts(claim, all_claims)
+    siblings, prior_lookup = sibling_facts(claim, history)
     prior_computed = int(prior_lookup[str(claim.claim_id)])
     document_result = document_facts(claim, documents)
     contradictions = list(document_result["contradictions"])
@@ -118,10 +113,12 @@ def computed_facts(
             f"prior_claims_12mo legacy={claim.prior_claims_12mo} computed={prior_computed}"
         )
     for sibling_id in siblings:
-        sibling = all_claims[sibling_id]
-        sibling_ratio = sibling.repair_estimate_usd / policy.vehicle_acv_usd
+        sibling = next(
+            item for item in tuple(history.same_policy) + tuple(history.same_vin_other_policy)
+            if str(item.claim_id) == sibling_id
+        )
         if sibling.incident_date < claim.incident_date:
-            sibling_claim_ratio = sibling.repair_estimate_usd / sibling.vehicle_acv_usd
+            sibling_claim_ratio = sibling.repair_estimate_usd / claim.vehicle_acv_usd
             if sibling_claim_ratio >= TOTAL_LOSS_THRESHOLD:
                 contradictions.append(
                     f"sibling {sibling_id} on {sibling.incident_date} exceeded total-loss threshold "

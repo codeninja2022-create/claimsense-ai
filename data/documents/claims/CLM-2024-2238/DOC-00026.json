@@ -1,0 +1,17 @@
+{
+  "document_id": "DOC-00026",
+  "claim_id": "CLM-2024-2238",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2024-2238, policy POL-TXA-88678, incident 2024-01-24.",
+    "The incident is recorded as Animal strike: Deer collision on rural highway at dusk. Photos on file. Damage described: Hood, grille, radiator, left headlight assembly.",
+    "The fixture repair estimate is USD 7800.",
+    "Medical record: an injury evaluation and treatment information are present.",
+    "Additional synthetic medical_report continuation page 5; vehicle 4S4BSANC7L3135791.",
+    "Additional synthetic medical_report continuation page 6; vehicle 4S4BSANC7L3135791."
+  ],
+  "content_sha256": "47242be90a779d6eedf0270fda08f9b77964ff3257be37e2d5575bf889b16dd8",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

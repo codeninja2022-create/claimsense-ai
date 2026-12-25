@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00064",
+  "claim_id": "CLM-2024-3041",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-3041, policy POL-TXA-88226, incident 2024-02-27.",
+    "The incident is recorded as Low-speed collision: Fender-bender at red light. Both parties remained at scene. Damage described: Front bumper cover, hood latch, driver headlight."
+  ],
+  "content_sha256": "c544d2a4e3c57bfbdf4565986ca67024a0bab15ad52365cf2bcd84215e8ff505",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

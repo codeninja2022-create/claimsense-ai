@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00018",
+  "claim_id": "CLM-2024-2092",
+  "document_type": "WITNESS_STATEMENT",
+  "pages": [
+    "WITNESS_STATEMENT for claim CLM-2024-2092, policy POL-TXA-88452, incident 2024-02-13.",
+    "The incident is recorded as Rear-end on highway: Struck from behind at highway speed. Claimant pulled over safely. Damage described: Trunk lid, rear bumper, exhaust, tow hitch."
+  ],
+  "content_sha256": "e6af5264a37e8d0d4edff956cc89d127017f93dbc2a88a4c7326db435bcb364f",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

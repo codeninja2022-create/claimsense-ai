@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00035",
+  "claim_id": "CLM-2024-2457",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2457, policy POL-TXA-89017, incident 2024-01-27.",
+    "The incident is recorded as Rollover: Lost control on icy overpass and rolled the vehicle 1.5 times. Damage described: Roof crush, all airbags, structural compromise."
+  ],
+  "content_sha256": "8da4656117b299345a028cd083a94c720724cc16040b50848baae2ec5b7811de",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

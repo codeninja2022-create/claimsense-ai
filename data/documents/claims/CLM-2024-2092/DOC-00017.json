@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00017",
+  "claim_id": "CLM-2024-2092",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2092, policy POL-TXA-88452, incident 2024-02-13.",
+    "The incident is recorded as Rear-end on highway: Struck from behind at highway speed. Claimant pulled over safely. Damage described: Trunk lid, rear bumper, exhaust, tow hitch."
+  ],
+  "content_sha256": "6aaae1ca893d0a3d7ba9f22778a917d9b8a7b027595a11b872a328a589d44c55",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

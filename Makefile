@@ -1,4 +1,4 @@
-.PHONY: db-up migrate ingest report-relations api dossier corpus test
+.PHONY: db-up migrate ingest report-relations api dossier corpus corpus-db check-policy-mappings test
 
 db-up:
 	docker compose up -d postgres
@@ -20,6 +20,12 @@ dossier:
 
 corpus:
 	PYTHONPATH=. python -m rag.ingest_corpus
+
+corpus-db:
+	PYTHONPATH=. python -m rag.postgres_corpus
+
+check-policy-mappings:
+	PYTHONPATH=. python -m scripts.check_policy_mappings
 
 test:
 	PYTHONPATH=. python -m pytest -q

@@ -1,0 +1,16 @@
+{
+  "document_id": "DOC-00009",
+  "claim_id": "CLM-2024-1946",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2024-1946, policy POL-TXA-88226, incident 2024-02-20.",
+    "The incident is recorded as T-bone collision: Red-light runner struck driver side at approx. 45 mph. Third-party at fault confirmed by HPD. Damage described: Full driver-side structural compromise, all airbags, frame bent.",
+    "The fixture repair estimate is USD 21400.",
+    "Medical evaluation report.",
+    "Additional synthetic medical_report continuation page 5; vehicle 2HGFC2F52KH522041."
+  ],
+  "content_sha256": "6c1968d8e2bea948fba60338d99af391b03e594ee579ebf524817e098442354b",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

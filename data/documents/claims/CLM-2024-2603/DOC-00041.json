@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00041",
+  "claim_id": "CLM-2024-2603",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2603, policy POL-TXA-89243, incident 2024-01-10.",
+    "The incident is recorded as Theft recovery: Vehicle stolen; recovered 72 hours later with significant interior damage. Damage described: Ignition bypass damage, steering column, interior stripped."
+  ],
+  "content_sha256": "4e315e8d40ac07bb5b0605cdd322a2cba3c8a62057dec3fee6568d9051d6e4b3",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

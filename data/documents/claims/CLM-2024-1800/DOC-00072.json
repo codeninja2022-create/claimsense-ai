@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-00072",
+  "claim_id": "CLM-2024-1800",
+  "document_type": "POLICE_REPORT",
+  "pages": [
+    "POLICE_REPORT for claim CLM-2024-1800, policy POL-TXA-88000, incident 2024-02-14.",
+    "The incident is recorded as Parking lot collision: Claimant reversed out of space; struck by another vehicle. Other driver admitted fault at scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
+    "The fixture repair estimate is USD 3200."
+  ],
+  "content_sha256": "75ef60e07fc9d30f7807223f2f21c65d89308bc8951a8d6f47f43e60683b4d61",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

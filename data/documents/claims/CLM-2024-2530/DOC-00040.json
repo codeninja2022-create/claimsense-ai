@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-00040",
+  "claim_id": "CLM-2024-2530",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2024-2530, policy POL-TXA-89130, incident 2024-03-01.",
+    "The incident is recorded as Backing accident: Backed into a concrete pillar leaving employer parking garage. Damage described: Rear bumper, tailgate, tow hitch receiver.",
+    "The fixture repair estimate is USD 2800."
+  ],
+  "content_sha256": "7305a967860d0b8123840da74696a0a9de58ba6080dea5b7c24c09bfa32cbf07",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

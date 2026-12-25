@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-00013",
+  "claim_id": "CLM-2024-2019",
+  "document_type": "POLICE_REPORT",
+  "pages": [
+    "POLICE_REPORT for claim CLM-2024-2019, policy POL-TXA-88339, incident 2024-02-23.",
+    "The incident is recorded as Hail damage: Severe thunderstorm with 2-inch hail — confirmed by NOAA station. Damage described: Hood 90+ dents, roof panel, windshield cracked, both mirrors.",
+    "The fixture repair estimate is USD 8800."
+  ],
+  "content_sha256": "88e49c0518b49fa10f2ed466e818b214def3e2be0b87396d2d46dc9571b5d2a5",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

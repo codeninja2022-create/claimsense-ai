@@ -1,0 +1,12 @@
+{
+  "document_id": "DOC-00063",
+  "claim_id": "CLM-2024-2968",
+  "document_type": "WITNESS_STATEMENT",
+  "pages": [
+    "WITNESS_STATEMENT for claim CLM-2024-2968, policy POL-TXA-88113, incident 2024-01-19."
+  ],
+  "content_sha256": "8d99f021bfec20266e83c3d79fc8a1151d6dada1ef1af2769a25aadfad694f6d",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

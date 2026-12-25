@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00003",
+  "claim_id": "CLM-2024-1873",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-1873, policy POL-TXA-88113, incident 2024-01-22.",
+    "The incident is recorded as Single-vehicle accident: Claimant states vehicle drifted into median barrier at 2:14 AM. No witnesses. Road was clear and dry. Damage described: Both driver-side doors, front quarter panel, airbags deployed."
+  ],
+  "content_sha256": "0c0dc389412cb3b682c210a29d4fede31d8a18e33f99539203f0b6ec7132efdf",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

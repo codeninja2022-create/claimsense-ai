@@ -1,0 +1,16 @@
+{
+  "document_id": "DOC-00045",
+  "claim_id": "CLM-2024-2676",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2024-2676, policy POL-TXA-89356, incident 2024-02-23.",
+    "The incident is recorded as Multi-vehicle pileup: Three-car chain on I-10 — insured was second vehicle. Damage described: Front end, airbags, radiator, transmission damage.",
+    "The fixture repair estimate is USD 16800.",
+    "Medical evaluation report.",
+    "Additional synthetic medical_report continuation page 5; vehicle 5N1AT3BA7MC802467."
+  ],
+  "content_sha256": "512169e60278f92766308e6e933812ace7b1808b3457907f139453e121799e48",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

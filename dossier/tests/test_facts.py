@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+from contracts.claims_system import GetClaimHistoryResponse
+from contracts.records import ClaimHistoryItem
 from dossier.facts import computed_facts
 from scripts.validate_fixtures import load
 
@@ -22,7 +24,35 @@ def facts(claim_id: str):
     policies, claims, documents = fixture_inputs()
     claim = claims[claim_id]
     policy = policies[str(claim.policy_id)]
-    return computed_facts(claim, policy, claims, documents[claim_id], date(2024, 12, 31))
+    same_policy = []
+    same_vin = []
+    for sibling in claims.values():
+        if sibling.claim_id == claim.claim_id:
+            continue
+        if abs((sibling.incident_date - claim.incident_date).days) > 365:
+            continue
+        if sibling.policy_id == claim.policy_id:
+            same_policy.append(ClaimHistoryItem(
+                claim_id=sibling.claim_id,
+                incident_date=sibling.incident_date,
+                incident_type=sibling.incident_type,
+                damage_summary=sibling.damage_description[:200],
+                repair_estimate_usd=sibling.repair_estimate_usd,
+            ))
+        elif sibling.vehicle_vin == claim.vehicle_vin:
+            same_vin.append(ClaimHistoryItem(
+                claim_id=sibling.claim_id,
+                incident_date=sibling.incident_date,
+                incident_type=sibling.incident_type,
+                damage_summary=sibling.damage_description[:200],
+                repair_estimate_usd=sibling.repair_estimate_usd,
+            ))
+    history = GetClaimHistoryResponse(
+        claim_id=claim.claim_id,
+        same_policy=tuple(same_policy),
+        same_vin_other_policy=tuple(same_vin),
+    )
+    return computed_facts(claim, policy, history, documents[claim_id], date(2024, 12, 31))
 
 
 def test_2530_is_395_days_outside_term():

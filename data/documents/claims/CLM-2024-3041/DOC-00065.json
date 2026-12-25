@@ -1,0 +1,12 @@
+{
+  "document_id": "DOC-00065",
+  "claim_id": "CLM-2024-3041",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2024-3041, policy POL-TXA-88226, incident 2024-02-27."
+  ],
+  "content_sha256": "9f769ec0d448e13b7fadc778890128ad257c654d93d219a7a00ac2f2fbf67ae3",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

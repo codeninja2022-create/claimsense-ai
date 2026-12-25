@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00056",
+  "claim_id": "CLM-2024-2895",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27.",
+    "The incident is recorded as Storm damage: Fallen oak branch during named storm event damaged vehicle. Damage described: Roof dents, windshield shattered, hood."
+  ],
+  "content_sha256": "92e073063c71ab9dd38e99220696d6597cf8762cff7d83aeeb62d7aae1fa9f53",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

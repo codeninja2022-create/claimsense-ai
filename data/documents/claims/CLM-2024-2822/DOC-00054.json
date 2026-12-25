@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00054",
+  "claim_id": "CLM-2024-2822",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2822, policy POL-TXA-89582, incident 2024-01-31.",
+    "The incident is recorded as Pothole damage: Large pothole caused blowout; secondary suspension damage. Damage described: Two tires, rim, lower control arm, alignment."
+  ],
+  "content_sha256": "1f6e11f519a3c597f05074caa83eb4f8790279192958b7ca315f59a5b94feb06",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

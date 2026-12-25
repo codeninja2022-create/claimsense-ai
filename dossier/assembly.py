@@ -6,39 +6,28 @@ from decimal import Decimal
 from contracts.decision import ComputedFacts
 from dossier.data_source import ClaimDataSource
 from dossier.facts import TOTAL_LOSS_THRESHOLD, computed_facts
+from dossier.models import Dossier, DossierVehicle
+from dossier.document_rules import expected_documents
 
 
 def assemble_dossier(
     source: ClaimDataSource,
     claim_id: str,
     as_of: date,
-) -> ComputedFacts:
+) -> Dossier:
     claim = source.get_claim(claim_id)
     policy_response = source.get_policy_for_claim(claim_id)
     policy = policy_response.policy
     history = source.get_claim_history(claim_id)
-    all_history_claims = tuple(history.same_policy) + tuple(history.same_vin_other_policy)
-
-    # The data-source contract returns minimal history, not full ClaimRecord rows.
-    # Add the target claim and sibling full records supplied through ClaimRecord values
-    # by callers when available is handled below via the source for siblings.
-    all_claims = {str(claim.claim_id): claim}
-    for item in all_history_claims:
-        try:
-            sibling = source.get_claim(str(item.claim_id))
-            all_claims[str(sibling.claim_id)] = sibling
-        except LookupError:
-            continue
-
     documents = source.list_documents(claim_id).documents
-    facts = computed_facts(claim, policy, all_claims, documents, as_of)
+    facts = computed_facts(claim, policy, history, documents, as_of)
 
     from contracts.records import DocumentType
     missing_types = tuple(DocumentType(value) for value in facts["missing"])
     pending_ids = tuple(facts["pending"])
     siblings = tuple(facts["siblings"])
 
-    return ComputedFacts(
+    facts_model = ComputedFacts(
         as_of=as_of,
         in_force_on_incident_date=bool(facts["in_force"]),
         days_outside_term=int(facts["days_outside_term"]),
@@ -55,19 +44,28 @@ def assemble_dossier(
         prior_claims_12mo_computed=int(facts["prior_computed"]),
         prior_claims_12mo_legacy=int(facts["prior_legacy"]),
         sibling_claims=siblings,
-        documents_expected=tuple(
-            DocumentType(value)
-            for value in (
-                "FNOL_FORM",
-                "DAMAGE_PHOTOS",
-                "REPAIR_ESTIMATE",
-                *(["POLICE_REPORT"] if claim.police_report_filed or claim.incident_type in {
-                    "Theft recovery", "Carjacking", "Hit and run", "Vandalism"
-                } else []),
-                *(["MEDICAL_REPORT"] if claim.injuries_reported else []),
-            )
-        ),
+        documents_expected=expected_documents(claim),
         documents_missing=missing_types,
         documents_ocr_pending=pending_ids,
         structured_contradictions=tuple(facts["contradictions"]),
+    )
+    document_texts = tuple(
+        source.get_document_text(claim_id, str(document.document_id))
+        for document in documents
+    )
+    vehicle = DossierVehicle(
+        vin=claim.vehicle_vin,
+        vehicle_year=claim.vehicle_year,
+        vehicle_make=claim.vehicle_make,
+        vehicle_model=claim.vehicle_model,
+        vehicle_acv_usd=claim.vehicle_acv_usd,
+    )
+    return Dossier(
+        claim=claim,
+        policy=policy_response,
+        vehicle=vehicle,
+        history=history,
+        documents=source.list_documents(claim_id),
+        document_texts=document_texts,
+        facts=facts_model,
     )

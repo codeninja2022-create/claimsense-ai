@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00025",
+  "claim_id": "CLM-2024-2238",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2238, policy POL-TXA-88678, incident 2024-01-24.",
+    "The incident is recorded as Animal strike: Deer collision on rural highway at dusk. Photos on file. Damage described: Hood, grille, radiator, left headlight assembly."
+  ],
+  "content_sha256": "c8696692d21df9c87b36821a67ab08c2ca8322937670a08d11cd0c8622994c66",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

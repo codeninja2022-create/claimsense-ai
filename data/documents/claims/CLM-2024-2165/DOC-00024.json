@@ -1,0 +1,12 @@
+{
+  "document_id": "DOC-00024",
+  "claim_id": "CLM-2024-2165",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2024-2165, policy POL-TXA-88565, incident 2024-02-05."
+  ],
+  "content_sha256": "b418d0521430a6636508e478ed0c9a58970aa1721a5ea78ed856ef0ad1faf9c5",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

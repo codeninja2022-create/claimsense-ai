@@ -1,0 +1,12 @@
+{
+  "document_id": "DOC-00021",
+  "claim_id": "CLM-2024-2092",
+  "document_type": "RENTAL_RECEIPT",
+  "pages": [
+    "RENTAL_RECEIPT for claim CLM-2024-2092, policy POL-TXA-88452, incident 2024-02-13."
+  ],
+  "content_sha256": "59628ff3568969c7254e8546a879b5ac9ebe633a6ccc4be2cc777a5710eea01e",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

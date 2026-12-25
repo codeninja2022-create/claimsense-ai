@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00002",
+  "claim_id": "CLM-2024-1800",
+  "document_type": "WITNESS_STATEMENT",
+  "pages": [
+    "WITNESS_STATEMENT for claim CLM-2024-1800, policy POL-TXA-88000, incident 2024-02-14.",
+    "The incident is recorded as Parking lot collision: Claimant reversed out of space; struck by another vehicle. Other driver admitted fault at scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors."
+  ],
+  "content_sha256": "420cb898cf3a3293e33f8e194371290f7b054c78c26561fae04c88ab61730a42",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00012",
+  "claim_id": "CLM-2024-2019",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2019, policy POL-TXA-88339, incident 2024-02-23.",
+    "The incident is recorded as Hail damage: Severe thunderstorm with 2-inch hail — confirmed by NOAA station. Damage described: Hood 90+ dents, roof panel, windshield cracked, both mirrors."
+  ],
+  "content_sha256": "7fe915c2256fdbbd099e53a44dcff90da2ed5ad2c5140ac5000a857cfe859c6c",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

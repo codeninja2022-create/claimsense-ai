@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-00022",
+  "claim_id": "CLM-2024-2165",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2024-2165, policy POL-TXA-88565, incident 2024-02-05.",
+    "The incident is recorded as Hit and run: Unknown vehicle struck parked car overnight in apartment complex. Damage described: Driver door, rear quarter panel, mirror."
+  ],
+  "content_sha256": "925ce804040590a05cebf237388615ed22d6470152dc1328d5da986808cc9ffc",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}
