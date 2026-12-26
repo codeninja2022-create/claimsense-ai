@@ -26,4 +26,4 @@ Updated 2026-12-26.
 - Authorisation is real only on the MCP reads. The API routes still use the dev header until Module 7; AZ-04 (SIU), writes and idempotency come with Modules 7 and 8.
 - Audit rows carry no `latency_ms` and dossier-read rows carry no `run_id` (see D-009).
 - Policy corpus loading (`make corpus-db`) is still a separate step; `make up` does not load clauses.
-- The CI workflow runs the suite with the same conftest (it creates and migrates `claimsense_test` and sets role passwords); its result for this push is recorded below once checked.
+- The CI workflow runs the suite with the same conftest (it creates and migrates `claimsense_test` and sets role passwords); GitHub Actions run 52016026576 for `ce4a0c2` passed: backend (46 s), frontend (20 s) and image (33 s).
