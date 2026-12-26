@@ -121,6 +121,10 @@ class Recommendation(Strict):
     reasoning: str
     payout: PayoutComputation | None         # set by code only for APPROVE
     validator_notes: tuple[str, ...]         # constraint rules that fired, e.g. "R1: APPROVE blocked, out of term"
+    # Who produced each decision field: code (equals the code floor / arithmetic), model (judgment or
+    # an escalation above the floor) or deterministic_fallback. Keys: outcome, route_target, coverage_line,
+    # responding_clauses, judgments, reasoning, payout, facts.
+    field_provenance: dict[str, Provenance] = Field(default_factory=dict)
     requires_adjuster_confirmation: Literal[True] = True   # never false: no auto-decision path exists
 
     @model_validator(mode="after")

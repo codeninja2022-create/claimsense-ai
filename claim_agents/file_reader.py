@@ -4,10 +4,16 @@ import logging
 import os
 import unicodedata
 
+from claim_agents.runstats import note
 from claim_agents.injection import scan_document_texts
 from contracts.file_reader import FileReaderCitation, FileReaderFinding, FileReaderOutput
 
 logger = logging.getLogger(__name__)
+PROMPT_VERSION = "file_reader-1"  # bump when instructions or prompt layout change; part of the checkpoint hash
+
+
+def resolve_model(model: str | None = None) -> str:
+    return model or os.getenv("MODEL_SMALL", "gpt-4o-mini")
 
 def wrap_document_text(document_id: str, text: str) -> str:
     return (
@@ -118,12 +124,12 @@ def build_file_reader_agent(model: str | None = None):
             "FileReaderOutput and cite only dossier evidence."
         ),
         output_type=FileReaderOutput,
-        model=model or os.getenv("MODEL_SMALL", "gpt-4o-mini"),
+        model=resolve_model(model),
         output_guardrails=[citation_guardrail],
     )
 
 
-async def run_file_reader(dossier, model: str | None = None):
+async def run_file_reader(dossier, model: str | None = None, stats: dict | None = None):
     from agents import OutputGuardrailTripwireTriggered, Runner
     from types import SimpleNamespace
 
@@ -140,16 +146,19 @@ async def run_file_reader(dossier, model: str | None = None):
     context = SimpleNamespace(dossier=dossier)
     claim_id = str(dossier.claim.claim_id)
     logger.info("file_reader claim=%s attempt=1", claim_id)
+    note(stats, 1)
     try:
         result = await Runner.run(agent, f"{prompt}\n\n{document_sections}", context=context)
     except OutputGuardrailTripwireTriggered as exc:
         logger.info("file_reader claim=%s attempt=2 reason=%s", claim_id, exc)
+        note(stats, 2)
         retry_input = f"{prompt}\n\n{document_sections}\n\nCorrect previous citation error: {exc}"
         result = await Runner.run(agent, retry_input, context=context)
         try:
             validate_citations(result.final_output, dossier)
         except ValueError:
             raise
+    note(stats, None, result)
     return result.final_output
 
 

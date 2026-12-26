@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from types import SimpleNamespace
 
+from claim_agents.runstats import note
 from claim_agents.coverage_line import code_coverage_line
 from claim_agents.file_reader import normalize_quote
 from claim_agents.injection import InjectionHit, scan_document_texts
@@ -14,6 +15,11 @@ from claim_agents.risk import LEGACY_CLAIM_FIELDS, LEGACY_FACT_FIELDS, fraud_con
 from contracts.decision import Citation, DraftDecision, Judgment, Outcome, RouteTarget
 
 logger = logging.getLogger(__name__)
+PROMPT_VERSION = "decision_drafter-1"  # bump when instructions or prompt layout change; part of the checkpoint hash
+
+
+def resolve_model(model: str | None = None) -> str:
+    return model or os.getenv("MODEL_LARGE", "gpt-4o")
 
 QUOTE_LIMIT = 300  # Citation.quote max length
 ID_PATTERN = re.compile(r"\b(?:CLM-\d{4}-\d{4}|POL-[A-Z]{3}-\d{5})\b")
@@ -272,7 +278,7 @@ def build_drafter_agent(model: str | None = None):
             "route_target is null unless the outcome is ROUTE. Never state money, payout or policy status beyond the computed facts."
         ),
         output_type=DraftDecision,
-        model=model or os.getenv("MODEL_LARGE", "gpt-4o"),
+        model=resolve_model(model),
         output_guardrails=[draft_guardrail],
     )
 
@@ -296,7 +302,7 @@ def drafter_prompt(dossier, coverage, risk, file_reader, injection_hits=None) ->
     return json.dumps(payload, indent=2)
 
 
-async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = None, injection_hits=None) -> DraftDecision:
+async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = None, injection_hits=None, stats: dict | None = None) -> DraftDecision:
     from agents import OutputGuardrailTripwireTriggered, Runner
     from agents.exceptions import ModelBehaviorError
 
@@ -307,6 +313,7 @@ async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = 
     prompt = drafter_prompt(dossier, coverage, risk, file_reader, injection_hits)
     claim_id = str(dossier.claim.claim_id)
     logger.info("decision_drafter claim=%s attempt=1", claim_id)
+    note(stats, 1)
     try:
         result = await Runner.run(agent, prompt, context=context())
     except (OutputGuardrailTripwireTriggered, ModelBehaviorError) as exc:
@@ -318,11 +325,13 @@ async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = 
                 "outcome is ROUTE, and APPROVE needs a coverage_line and a responding clause"
             )
         logger.info("decision_drafter claim=%s attempt=2 reason=%s", claim_id, reason)
+        note(stats, 2)
         result = await Runner.run(
             agent,
             f"{prompt}\n\nYour previous draft was rejected: {reason}. Fix it and cite only the evidence above.",
             context=context(),
         )
+    note(stats, None, result)
     validate_draft(result.final_output, dossier, coverage, risk, file_reader, injection_hits)
     return result.final_output
 

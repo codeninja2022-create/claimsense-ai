@@ -1,0 +1,166 @@
+from __future__ import annotations
+
+import asyncio
+import os
+from datetime import date
+from decimal import Decimal
+
+import psycopg
+import pytest
+
+from api.claimsense_api.ingest import ingest_all
+from claim_agents import orchestrator
+from claim_agents.orchestrator import default_runners, run_claim
+from claim_agents.workflow_store import WorkflowStore
+from contracts.common import Provenance
+from contracts.decision import Outcome, RouteTarget
+from tests.test_coverage import DATABASE_URL, ROOT
+from tests.test_file_reader import fake_dossier
+
+AS_OF = date(2024, 12, 31)
+
+
+def setup_module():
+    ingest_all(DATABASE_URL, ROOT / "data" / "fixtures", ROOT / "data" / "supplementary")
+    os.environ["EMBEDDING_PROVIDER"] = "fake"
+
+
+@pytest.fixture(autouse=True)
+def clean_runs():
+    def wipe():
+        with psycopg.connect(DATABASE_URL) as conn:
+            conn.execute("DELETE FROM agent_outputs")
+            conn.execute("DELETE FROM workflow_runs")
+    wipe()
+    yield
+    wipe()
+
+
+def loader(claim_id, as_of):
+    return fake_dossier(claim_id)
+
+
+def run(claim_id, **kw):
+    return asyncio.run(run_claim(claim_id, AS_OF, mode="mock", dossier_loader=loader, **kw))
+
+
+def counting(runners, fail=None):
+    calls = {}
+    wrapped = {}
+    for step, fn in runners.items():
+        async def w(d, up, hits, stats, step=step, fn=fn):
+            calls[step] = calls.get(step, 0) + 1
+            if fail and fail(step, calls[step]):
+                raise RuntimeError(f"{step} boom")
+            return await fn(d, up, hits, stats)
+        wrapped[step] = w
+    return wrapped, calls
+
+
+def db(sql, *args):
+    with psycopg.connect(DATABASE_URL) as conn:
+        cur = conn.execute(sql, args)
+        return cur.fetchall() if cur.description else None
+
+
+def test_end_to_end_mock_approve_deny_flag():
+    approve = run("CLM-2024-2895")
+    rec = approve.recommendation
+    assert approve.status == "succeeded" and rec.outcome is Outcome.APPROVE and rec.generated_by is Provenance.MODEL
+    assert (rec.payout.basis, rec.payout.net_usd) == ("repair", Decimal("8700.00"))
+    assert rec.field_provenance["outcome"] is Provenance.CODE and rec.field_provenance["payout"] is Provenance.CODE
+    assert rec.field_provenance["judgments"] is Provenance.MODEL and rec.requires_adjuster_confirmation is True
+    assert db("SELECT status, generated_by FROM workflow_runs WHERE run_id = %s", approve.run_id) == [("succeeded", "model")]
+    assert len(db("SELECT 1 FROM agent_outputs WHERE run_id = %s AND status = 'ok'", approve.run_id)) == 4
+
+    deny = run("CLM-2024-2822").recommendation
+    assert deny.outcome is Outcome.DENY and deny.payout is None
+
+    flag = run("CLM-2024-1800").recommendation
+    assert flag.outcome is Outcome.FLAG and any(n.startswith("INPUT_GUARDRAIL") for n in flag.validator_notes)
+
+
+def test_rerun_after_failure_skips_saved_steps():
+    runners, calls = counting(default_runners("mock"), fail=lambda step, n: step == "risk" and n == 1)
+    first = run("CLM-2024-2895", runners=runners)
+    assert first.status == "fallback" and "risk" in first.error
+    assert db("SELECT step, status FROM agent_outputs WHERE run_id = %s ORDER BY step", first.run_id) == [
+        ("coverage", "ok"), ("file_reader", "ok"), ("risk", "failed")]  # saved work is kept
+
+    second = run("CLM-2024-2895", runners=runners, resume_run_id=first.run_id)
+    assert second.status == "succeeded" and second.run_id == first.run_id
+    assert calls == {"file_reader": 1, "coverage": 1, "risk": 2, "drafter": 1}  # first two not called again
+    assert second.steps["file_reader"]["source"] == "checkpoint" and second.steps["risk"]["source"] == "ran"
+    assert any(n.startswith("RESUMED") for n in second.recommendation.validator_notes)
+
+
+def test_changed_prompt_version_or_model_invalidates_checkpoints(monkeypatch):
+    runners, calls = counting(default_runners("mock"))
+    first = run("CLM-2024-2895", runners=runners)
+    assert first.status == "succeeded" and sum(calls.values()) == 4
+    db("UPDATE workflow_runs SET status = 'fallback' WHERE run_id = %s", first.run_id)
+    monkeypatch.setattr(orchestrator, "step_identity", lambda step, mode: ("mock-v2" if step == "risk" else "mock", "mock"))
+    second = run("CLM-2024-2895", runners=runners, resume_run_id=first.run_id)
+    assert second.steps["risk"]["source"] == "ran" and second.steps["file_reader"]["source"] == "checkpoint"
+    # The drafter's hash covers its upstream OUTPUTS, so an identical re-run of risk keeps it valid.
+    assert second.steps["drafter"]["source"] == "checkpoint"
+
+
+def test_stuck_run_is_taken_over_only_after_the_heartbeat_timeout():
+    store = WorkflowStore()
+    dossier = fake_dossier("CLM-2024-2895")
+    run_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300)
+
+    busy = run("CLM-2024-2895")
+    assert busy.status == "error" and "RunBusy" in busy.error and busy.recommendation is None
+
+    db("UPDATE workflow_runs SET heartbeat_at = now() - interval '10 minutes' WHERE run_id = %s", run_id)
+    taken = run("CLM-2024-2895")
+    assert taken.status == "succeeded" and taken.run_id == run_id and dossier
+
+
+@pytest.mark.parametrize("case", ["agent_fails_twice", "timeout", "budget", "invalid_draft"])
+def test_failures_end_in_deterministic_fallback_never_approve_or_deny(case, monkeypatch):
+    runners = default_runners("mock")
+    claim = "CLM-2024-2895"
+    if case == "agent_fails_twice":
+        runners, _ = counting(runners, fail=lambda step, n: step == "coverage")
+    elif case == "timeout":
+        monkeypatch.setenv("RUN_TIMEOUT_SECONDS", "0.3")
+
+        async def slow(d, up, hits, stats):
+            await asyncio.sleep(5)
+        runners["risk"] = slow
+    elif case == "budget":
+        monkeypatch.setenv("MAX_TOKENS_PER_CLAIM", "10")
+        inner = runners["file_reader"]
+
+        async def spend(d, up, hits, stats):
+            stats["tokens"] = 999
+            return await inner(d, up, hits, stats)
+        runners["file_reader"] = spend
+    else:  # the drafter returns APPROVE on an out-of-term claim: the validator rejects it
+        claim = "CLM-2024-2822"
+        inner = runners["drafter"]
+
+        async def bad(d, up, hits, stats):
+            draft = await inner(d, up, hits, stats)
+            return type(draft).model_validate({**draft.model_dump(), "outcome": "APPROVE", "coverage_line": "collision"})
+        runners["drafter"] = bad
+
+    result = run(claim, runners=runners)
+    rec = result.recommendation
+    assert result.status == "fallback" and result.error
+    assert (rec.outcome, rec.route_target) == (Outcome.ROUTE, RouteTarget.MANUAL_REVIEW)
+    assert rec.generated_by is Provenance.DETERMINISTIC_FALLBACK and rec.judgments == () and rec.payout is None
+    assert all(rec.field_provenance[k] is Provenance.DETERMINISTIC_FALLBACK for k in ("outcome", "route_target", "payout"))
+    assert db("SELECT status, generated_by FROM workflow_runs WHERE run_id = %s", result.run_id) == [("fallback", "deterministic_fallback")]
+
+
+def test_dossier_load_failure_is_an_error_not_a_fallback():
+    def broken(claim_id, as_of):
+        raise LookupError(claim_id)
+
+    result = asyncio.run(run_claim("CLM-2024-2895", AS_OF, mode="mock", dossier_loader=broken))
+    assert result.status == "error" and result.recommendation is None and "dossier" in result.error
+    assert db("SELECT count(*) FROM workflow_runs") == [(0,)]  # no run, no fallback ROUTE

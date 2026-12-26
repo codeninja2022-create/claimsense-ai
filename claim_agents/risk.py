@@ -5,11 +5,17 @@ import os
 import logging
 from types import SimpleNamespace
 
+from claim_agents.runstats import note
 from claim_agents.file_reader import normalize_quote, wrap_document_text
 from claim_agents.injection import scan_document_texts
 from contracts.risk import RiskCitation, RiskOutput, RiskSignal
 
 logger = logging.getLogger(__name__)
+PROMPT_VERSION = "risk-1"  # bump when instructions or prompt layout change; part of the checkpoint hash
+
+
+def resolve_model(model: str | None = None) -> str:
+    return model or os.getenv("MODEL_SMALL", "gpt-4o-mini")
 
 # Legacy fields: never used for any level, never shown to the model, never citable.
 LEGACY_CLAIM_FIELDS = {"prior_claims_12mo", "fraud_risk_score", "claim_status"}
@@ -159,7 +165,7 @@ def build_risk_agent(model: str | None = None):
             "claims. Never decide policy coverage, outcome or payout."
         ),
         output_type=RiskOutput,
-        model=model or os.getenv("MODEL_SMALL", "gpt-4o-mini"),
+        model=resolve_model(model),
         output_guardrails=[risk_guardrail],
     )
 
@@ -177,23 +183,26 @@ def risk_prompt(dossier) -> str:
     return f"{json.dumps(payload, indent=2)}\n\n{sections}"
 
 
-async def run_risk(dossier, model: str | None = None) -> RiskOutput:
+async def run_risk(dossier, model: str | None = None, stats: dict | None = None) -> RiskOutput:
     from agents import OutputGuardrailTripwireTriggered, Runner
 
     agent = build_risk_agent(model)
     prompt = risk_prompt(dossier)
     claim_id = str(dossier.claim.claim_id)
     logger.info("risk claim=%s attempt=1", claim_id)
+    note(stats, 1)
     try:
         result = await Runner.run(agent, prompt, context=SimpleNamespace(dossier=dossier))
     except OutputGuardrailTripwireTriggered as exc:
         reason = exc.guardrail_result.output.output_info
         logger.info("risk claim=%s attempt=2 reason=%s", claim_id, reason)
+        note(stats, 2)
         result = await Runner.run(
             agent,
             f"{prompt}\n\nYour previous answer was rejected: {reason}. Fix it and cite only dossier evidence.",
             context=SimpleNamespace(dossier=dossier),
         )
+    note(stats, None, result)
     validate_risk_output(result.final_output, dossier)
     return result.final_output
 

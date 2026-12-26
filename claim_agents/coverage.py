@@ -8,11 +8,17 @@ from dataclasses import dataclass, field
 
 from agents import RunContextWrapper, function_tool
 
+from claim_agents.runstats import note
 from claim_agents.coverage_line import code_coverage_line
 from contracts.coverage import CoverageCitation, CoverageOutput
 from rag.search import search_clauses
 
 logger = logging.getLogger(__name__)
+PROMPT_VERSION = "coverage-1"  # bump when instructions or prompt layout change; part of the checkpoint hash
+
+
+def resolve_model(model: str | None = None) -> str:
+    return model or os.getenv("MODEL_LARGE", "gpt-4o")
 
 
 @dataclass
@@ -138,13 +144,13 @@ def build_coverage_agent(model: str | None = None):
             "purchase status, payout or outcome."
         ),
         output_type=CoverageOutput,
-        model=model or os.getenv("MODEL_LARGE", "gpt-4o"),
+        model=resolve_model(model),
         tools=[search_coverage_clauses],
         output_guardrails=[citation_guardrail],
     )
 
 
-async def run_coverage(dossier, model: str | None = None):
+async def run_coverage(dossier, model: str | None = None, stats: dict | None = None):
     from agents import OutputGuardrailTripwireTriggered, Runner
 
     context = CoverageRunContext(claim_id=str(dossier.claim.claim_id))
@@ -153,11 +159,13 @@ async def run_coverage(dossier, model: str | None = None):
         dossier.model_dump_json(indent=2, exclude={"document_texts"})
     )
     logger.info("coverage claim=%s attempt=1", context.claim_id)
+    note(stats, 1)
     try:
         result = await Runner.run(agent, prompt, context=context)
     except OutputGuardrailTripwireTriggered as exc:
         reason = exc.guardrail_result.output.output_info
         logger.info("coverage claim=%s attempt=2 reason=%s", context.claim_id, reason)
+        note(stats, 2)
         allowed = ", ".join(context.retrieved_ids) or "none"
         context = CoverageRunContext(claim_id=str(dossier.claim.claim_id))
         result = await Runner.run(
@@ -168,5 +176,6 @@ async def run_coverage(dossier, model: str | None = None):
             "with exact quotes.",
             context=context,
         )
+    note(stats, None, result)
     validate_coverage_citations(result.final_output, context)
     return result.final_output

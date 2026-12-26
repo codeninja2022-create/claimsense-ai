@@ -363,6 +363,17 @@
       "title": "PayoutComputation",
       "type": "object"
     },
+    "Provenance": {
+      "description": "Stamped on every value the co-pilot returns, so code and model output can be told apart.",
+      "enum": [
+        "code",
+        "model",
+        "deterministic_fallback",
+        "system_record"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
     "RouteTarget": {
       "enum": [
         "total_loss_desk",
@@ -461,6 +472,13 @@
       },
       "title": "Validator Notes",
       "type": "array"
+    },
+    "field_provenance": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Field Provenance",
+      "type": "object"
     },
     "requires_adjuster_confirmation": {
       "const": true,
