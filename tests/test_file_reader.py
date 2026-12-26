@@ -45,6 +45,19 @@ def fake_dossier(claim_id: str):
             ),),
             same_vin_other_policy=tuple(),
         )
+    if claim_id == "CLM-2024-2092":
+        sibling = claims["CLM-2024-3187"]
+        histories[claim_id] = GetClaimHistoryResponse(
+            claim_id=claim_id,
+            same_policy=tuple(),
+            same_vin_other_policy=(ClaimHistoryItem(
+                claim_id=sibling.claim_id,
+                incident_date=sibling.incident_date,
+                incident_type=sibling.incident_type,
+                damage_summary=sibling.damage_description[:200],
+                repair_estimate_usd=sibling.repair_estimate_usd,
+            ),),
+        )
     document_text = {}
     for document in docs_by_claim[claim_id]:
         path = ROOT / "data" / "documents" / "claims" / claim_id / f"{document.document_id}.json"
@@ -112,4 +125,12 @@ def test_3041_history_narrative_consistency():
     output = mock_file_reader(dossier)
 
     assert any("fender-bender" in finding.finding.lower() and "total-loss" in finding.finding.lower()
+               for finding in output.findings)
+
+
+def test_2092_history_narrative_consistency_generic_rule():
+    dossier = fake_dossier("CLM-2024-2092")
+    output = mock_file_reader(dossier)
+
+    assert any("CLM-2024-3187" in finding.finding and "total-loss" in finding.finding
                for finding in output.findings)

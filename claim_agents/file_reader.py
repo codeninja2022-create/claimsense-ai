@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import re
+import unicodedata
 
 from contracts.file_reader import FileReaderCitation, FileReaderFinding, FileReaderOutput
 
@@ -47,12 +48,20 @@ def mock_file_reader(dossier) -> FileReaderOutput:
                         citations=(FileReaderCitation(source="document", ref=document_id, quote=page),),
                     )
                 )
+    vehicle_acv = dossier.claim.vehicle_acv_usd
+    total_loss_threshold = dossier.facts.total_loss_threshold
     for sibling in tuple(dossier.history.same_policy) + tuple(dossier.history.same_vin_other_policy):
-        if "1946" in str(sibling.claim_id):
+        sibling_ratio = sibling.repair_estimate_usd / vehicle_acv
+        if sibling_ratio >= total_loss_threshold:
+            current_narrative = dossier.claim.incident_description
             findings.append(
                 FileReaderFinding(
                     topic="narrative_consistency",
-                    finding="History sibling 1946 is total-loss-level; compare with current fender-bender narrative.",
+                    finding=(
+                        f"History sibling {sibling.claim_id} is total-loss-level; "
+                        f"compare with current narrative: {current_narrative}"
+                    ),
+                    citations=(FileReaderCitation(source="computed_fact", ref="sibling_claims"),),
                 )
             )
     return FileReaderOutput(
@@ -62,6 +71,12 @@ def mock_file_reader(dossier) -> FileReaderOutput:
         structured_contradictions=dossier.facts.structured_contradictions,
         tampering_signals=tuple(sorted(set(tampering))),
     )
+
+
+def normalize_quote(value: str) -> str:
+    value = unicodedata.normalize("NFKC", value).lower()
+    value = value.translate(str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"}))
+    return " ".join(value.split())
 
 
 def validate_citations(output: FileReaderOutput, dossier) -> None:
@@ -76,12 +91,33 @@ def validate_citations(output: FileReaderOutput, dossier) -> None:
             if citation.source == "document":
                 if citation.ref not in document_ids:
                     raise ValueError(f"Citation document not in dossier: {citation.ref}")
-                if citation.quote is not None and not any(citation.quote in page for page in pages.get(citation.ref, ())):
+                if citation.quote is not None and not any(
+                    normalize_quote(citation.quote) in normalize_quote(page)
+                    for page in pages.get(citation.ref, ())
+                ):
                     raise ValueError(f"Citation quote is not an exact substring of document {citation.ref}")
+            elif citation.source == "claim_field":
+                if citation.ref not in dossier.claim.model_fields:
+                    raise ValueError(f"Unknown claim_field ref: {citation.ref}")
+            elif citation.source == "computed_fact":
+                if citation.ref not in dossier.facts.model_fields:
+                    raise ValueError(f"Unknown computed_fact ref: {citation.ref}")
 
 
 def build_file_reader_agent(model: str | None = None):
-    from agents import Agent
+    from agents import Agent, GuardrailFunctionOutput, output_guardrail
+
+    @output_guardrail(name="file_reader_citation_guardrail")
+    async def citation_guardrail(ctx, agent, output):
+        dossier = getattr(ctx.context, "dossier", None)
+        if dossier is None:
+            return GuardrailFunctionOutput(output_info="missing dossier context", tripwire_triggered=True)
+        try:
+            validate_citations(output, dossier)
+            return GuardrailFunctionOutput(output_info="ok", tripwire_triggered=False)
+        except ValueError as exc:
+            return GuardrailFunctionOutput(output_info=str(exc), tripwire_triggered=True)
+
     return Agent(
         name="File Reader",
         instructions=(
@@ -91,13 +127,17 @@ def build_file_reader_agent(model: str | None = None):
         ),
         output_type=FileReaderOutput,
         model=model or os.getenv("MODEL_SMALL", "gpt-4o-mini"),
+        output_guardrails=[citation_guardrail],
     )
 
 
 async def run_file_reader(dossier, model: str | None = None):
-    from agents import Runner
+    from agents import OutputGuardrailTripwireTriggered, Runner
+    from types import SimpleNamespace
+
     agent = build_file_reader_agent(model)
-    prompt = dossier.model_dump_json(indent=2)
+    dossier_payload = dossier.model_dump(mode="json", exclude={"document_texts"})
+    prompt = __import__("json").dumps(dossier_payload, indent=2)
     document_sections = "\n\n".join(
         wrap_document_text(
             str(document_text.document_id),
@@ -105,6 +145,30 @@ async def run_file_reader(dossier, model: str | None = None):
         )
         for document_text in dossier.document_texts
     )
-    result = await Runner.run(agent, f"{prompt}\n\n{document_sections}")
-    validate_citations(result.final_output, dossier)
+    context = SimpleNamespace(dossier=dossier)
+    try:
+        result = await Runner.run(agent, f"{prompt}\n\n{document_sections}", context=context)
+    except OutputGuardrailTripwireTriggered as exc:
+        retry_input = f"{prompt}\n\n{document_sections}\n\nCorrect previous citation error: {exc}"
+        result = await Runner.run(agent, retry_input, context=context)
+        try:
+            validate_citations(result.final_output, dossier)
+        except ValueError:
+            raise
     return result.final_output
+
+
+if __name__ == "__main__":
+    import argparse
+    import asyncio
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--claim", required=True)
+    parser.add_argument("--mock", action="store_true")
+    args = parser.parse_args()
+
+    from tests.test_file_reader import fake_dossier
+
+    dossier = fake_dossier(args.claim)
+    output = mock_file_reader(dossier) if args.mock else asyncio.run(run_file_reader(dossier))
+    print(output.model_dump_json(indent=2))
