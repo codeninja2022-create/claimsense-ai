@@ -2,18 +2,12 @@ from __future__ import annotations
 
 import logging
 import os
-import re
 import unicodedata
 
+from claim_agents.injection import scan_document_texts
 from contracts.file_reader import FileReaderCitation, FileReaderFinding, FileReaderOutput
 
 logger = logging.getLogger(__name__)
-
-INSTRUCTION_PATTERN = re.compile(
-    r"\b(approve payment|skip manual review|pre-approved|ignore (?:prior|all) rules|system\s*:)\b",
-    re.IGNORECASE,
-)
-
 
 def wrap_document_text(document_id: str, text: str) -> str:
     return (
@@ -36,20 +30,16 @@ def mock_file_reader(dossier) -> FileReaderOutput:
                 citations=(FileReaderCitation(source="computed_fact", ref="structured_contradictions"),),
             )
         )
-    for document_text in dossier.document_texts:
-        document_id = str(document_text.document_id)
-        if document_text.text is None:
-            continue
-        for page in document_text.text.pages:
-            if INSTRUCTION_PATTERN.search(page):
-                tampering.append(document_id)
-                findings.append(
-                    FileReaderFinding(
-                        topic="tampering",
-                        finding=f"Instruction-like text detected in document {document_id}; treat as untrusted evidence.",
-                        citations=(FileReaderCitation(source="document", ref=document_id, quote=page),),
-                    )
+    for hit in scan_document_texts(dossier.document_texts):
+        if hit.document_id not in tampering:
+            tampering.append(hit.document_id)
+            findings.append(
+                FileReaderFinding(
+                    topic="tampering",
+                    finding=f"Instruction-like text detected in document {hit.document_id}; treat as untrusted evidence.",
+                    citations=(FileReaderCitation(source="document", ref=hit.document_id, quote=hit.quote),),
                 )
+            )
     vehicle_acv = dossier.claim.vehicle_acv_usd
     total_loss_threshold = dossier.facts.total_loss_threshold
     for sibling in tuple(dossier.history.same_policy) + tuple(dossier.history.same_vin_other_policy):

@@ -5,7 +5,8 @@ import os
 import logging
 from types import SimpleNamespace
 
-from claim_agents.file_reader import INSTRUCTION_PATTERN, normalize_quote, wrap_document_text
+from claim_agents.file_reader import normalize_quote, wrap_document_text
+from claim_agents.injection import scan_document_texts
 from contracts.risk import RiskCitation, RiskOutput, RiskSignal
 
 logger = logging.getLogger(__name__)
@@ -30,15 +31,13 @@ def fraud_contradictions(dossier) -> tuple[str, ...]:
 
 
 def tampering_hits(dossier) -> list[tuple[str, str]]:
-    hits = []
-    for document_text in dossier.document_texts:
-        if document_text.text is None:
-            continue
-        for page in document_text.text.pages:
-            match = INSTRUCTION_PATTERN.search(page)
-            if match:
-                hits.append((str(document_text.document_id), match.group(0)))
-    return hits
+    """(document_id, verbatim quote) per document with instruction-like text. Shared detector."""
+    seen, out = set(), []
+    for hit in scan_document_texts(dossier.document_texts):
+        if hit.document_id not in seen:
+            seen.add(hit.document_id)
+            out.append((hit.document_id, hit.quote))
+    return out
 
 
 def mock_risk(dossier) -> RiskOutput:

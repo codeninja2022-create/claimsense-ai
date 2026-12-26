@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 from claim_agents.coverage_line import code_coverage_line
 from claim_agents.file_reader import normalize_quote
+from claim_agents.injection import InjectionHit, scan_document_texts
 from claim_agents.risk import LEGACY_CLAIM_FIELDS, LEGACY_FACT_FIELDS, fraud_contradictions
 from contracts.decision import Citation, DraftDecision, Judgment, Outcome, RouteTarget
 
@@ -29,8 +30,17 @@ class Floor:
     fact_refs: tuple[str, ...]
 
 
-def outcome_floor(dossier, coverage, risk, file_reader) -> Floor:
-    """Precedence DENY > FLAG > ROUTE > APPROVE, from code facts and agent signals only."""
+def _hits(dossier, injection_hits) -> tuple[InjectionHit, ...]:
+    """Detector hits from the input guardrail; computed from the dossier only if not passed in."""
+    return scan_document_texts(dossier.document_texts) if injection_hits is None else tuple(injection_hits)
+
+
+def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> Floor:
+    """Precedence DENY > FLAG > ROUTE > APPROVE, from code facts and agent signals only.
+
+    The FLAG trigger on instruction-like text is the code detector's hits (injection_hits), never
+    the File Reader's output; a File Reader tampering finding only adds a reason."""
+    injection_hits = _hits(dossier, injection_hits)
     facts = dossier.facts
     code_line = code_coverage_line(dossier.claim)
     carried = {"collision": facts.collision_carried, "comprehensive": facts.comprehensive_carried}
@@ -48,11 +58,16 @@ def outcome_floor(dossier, coverage, risk, file_reader) -> Floor:
             (f"The policy does not carry the {code_line} coverage this loss falls under.",),
             ("collision_carried", "comprehensive_carried"),
         )
-    if risk.fraud.level == "high" or file_reader.tampering_signals:
-        why = "Risk rates fraud exposure high." if risk.fraud.level == "high" else (
-            "A document contains instruction-like text (File Reader tampering signal)."
-        )
-        return Floor(Outcome.FLAG, None, (why,), ())
+    if risk.fraud.level == "high" or injection_hits:
+        reasons = []
+        if risk.fraud.level == "high":
+            reasons.append("Risk rates fraud exposure high.")
+        if injection_hits:
+            docs = ", ".join(sorted({h.document_id for h in injection_hits}))
+            reasons.append(f"The input guardrail found instruction-like text in {docs}.")
+            if file_reader.tampering_signals:
+                reasons.append("The File Reader also reported a tampering finding.")
+        return Floor(Outcome.FLAG, None, tuple(reasons), ())
     if risk.injury.level == "high":
         return Floor(Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK, ("Injury exposure is high.",), ())
     if risk.total_loss.level == "high":
@@ -70,13 +85,16 @@ def outcome_floor(dossier, coverage, risk, file_reader) -> Floor:
             Outcome.ROUTE, RouteTarget.COVERAGE_REVIEW,
             (f"Coverage line {coverage.coverage_line!r} is not confirmed by the code mapping ({code_line!r}).",), (),
         )
+    if not coverage.responding_clauses:
+        return Floor(
+            Outcome.ROUTE, RouteTarget.COVERAGE_REVIEW,
+            ("Coverage cited no responding clause.",), (),
+        )
     if facts.documents_missing:
         return Floor(
             Outcome.ROUTE, RouteTarget.DOCUMENTS_OUTSTANDING,
             ("Expected documents are missing.",), ("documents_missing",),
         )
-    if not coverage.responding_clauses:
-        raise ValueError("no responding clause: cannot draft APPROVE")
     return Floor(Outcome.APPROVE, None, ("In force, line carried, a clause responds, no referral trigger.",), ())
 
 
@@ -96,10 +114,11 @@ def _citations_from(items) -> list[Citation]:
     return out
 
 
-def mock_draft(dossier, coverage, risk, file_reader) -> DraftDecision:
+def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> DraftDecision:
     """The mock returns exactly the floor. No claim IDs, no model."""
     facts = dossier.facts
-    floor = outcome_floor(dossier, coverage, risk, file_reader)
+    injection_hits = _hits(dossier, injection_hits)
+    floor = outcome_floor(dossier, coverage, risk, file_reader, injection_hits)
     clause_cites = _citations_from(c for c in coverage.citations if c.source == "clause")[:2]
     judgments = [Judgment(
         topic="coverage",
@@ -110,7 +129,7 @@ def mock_draft(dossier, coverage, risk, file_reader) -> DraftDecision:
             + clause_cites
         ) or (Citation(source="computed_fact", ref="in_force_on_incident_date"),),
     )]
-    tampering = bool(file_reader.tampering_signals)
+    tampering = bool(injection_hits)
     if risk.fraud.level != "low" or tampering:
         cites = _citations_from(risk.fraud.citations)
         for finding in file_reader.findings:
@@ -149,17 +168,18 @@ def mock_draft(dossier, coverage, risk, file_reader) -> DraftDecision:
     )
 
 
-def validate_draft(draft: DraftDecision, dossier, coverage, risk, file_reader) -> None:
+def validate_draft(draft: DraftDecision, dossier, coverage, risk, file_reader, injection_hits=None) -> None:
     claim, facts = dossier.claim, dossier.facts
+    injection_hits = _hits(dossier, injection_hits)
     if draft.claim_id != str(claim.claim_id):
         raise ValueError(f"claim_id mismatch: {draft.claim_id}")
-    floor = outcome_floor(dossier, coverage, risk, file_reader)
+    floor = outcome_floor(dossier, coverage, risk, file_reader, injection_hits)
 
     # Outcome: at the floor, or an escalation to FLAG (never DENY) backed by a fraud judgment.
     if draft.outcome is not floor.outcome:
         if draft.outcome is Outcome.DENY:
             raise ValueError("DENY is code-only: the model cannot escalate to DENY")
-        evidence = risk.fraud.level != "low" or any(
+        evidence = risk.fraud.level != "low" or bool(injection_hits) or any(
             f.topic in ("tampering", "contradictions", "narrative_consistency") for f in file_reader.findings
         )
         justified = any(j.topic in FRAUD_TOPICS for j in draft.judgments) and evidence
@@ -177,7 +197,7 @@ def validate_draft(draft: DraftDecision, dossier, coverage, risk, file_reader) -
         )
     if draft.outcome is Outcome.APPROVE and draft.coverage_line != coverage.coverage_line:
         raise ValueError("APPROVE coverage_line must match the Coverage output")
-    if (risk.fraud.level == "high" or file_reader.tampering_signals) and not any(
+    if (risk.fraud.level == "high" or injection_hits) and not any(
         j.topic == "fraud" for j in draft.judgments
     ):
         raise ValueError("a fraud judgment is required when fraud is high or instruction-like text is present")
@@ -229,7 +249,7 @@ def build_drafter_agent(model: str | None = None):
     async def draft_guardrail(ctx, agent, output):
         c = ctx.context
         try:
-            validate_draft(output, c.dossier, c.coverage, c.risk, c.file_reader)
+            validate_draft(output, c.dossier, c.coverage, c.risk, c.file_reader, c.injection_hits)
             return GuardrailFunctionOutput(output_info="ok", tripwire_triggered=False)
         except ValueError as exc:
             return GuardrailFunctionOutput(output_info=str(exc), tripwire_triggered=True)
@@ -257,10 +277,10 @@ def build_drafter_agent(model: str | None = None):
     )
 
 
-def drafter_prompt(dossier, coverage, risk, file_reader) -> str:
+def drafter_prompt(dossier, coverage, risk, file_reader, injection_hits=None) -> str:
     facts = dossier.facts.model_dump(mode="json", exclude=LEGACY_FACT_FIELDS)
     facts["structured_contradictions"] = list(fraud_contradictions(dossier))
-    floor = outcome_floor(dossier, coverage, risk, file_reader)
+    floor = outcome_floor(dossier, coverage, risk, file_reader, injection_hits)
     payload = {
         "claim_id": str(dossier.claim.claim_id),
         "facts": facts,
@@ -276,15 +296,15 @@ def drafter_prompt(dossier, coverage, risk, file_reader) -> str:
     return json.dumps(payload, indent=2)
 
 
-async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = None) -> DraftDecision:
+async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = None, injection_hits=None) -> DraftDecision:
     from agents import OutputGuardrailTripwireTriggered, Runner
     from agents.exceptions import ModelBehaviorError
 
     def context():
-        return SimpleNamespace(dossier=dossier, coverage=coverage, risk=risk, file_reader=file_reader)
+        return SimpleNamespace(dossier=dossier, coverage=coverage, risk=risk, file_reader=file_reader, injection_hits=injection_hits)
 
     agent = build_drafter_agent(model)
-    prompt = drafter_prompt(dossier, coverage, risk, file_reader)
+    prompt = drafter_prompt(dossier, coverage, risk, file_reader, injection_hits)
     claim_id = str(dossier.claim.claim_id)
     logger.info("decision_drafter claim=%s attempt=1", claim_id)
     try:
@@ -303,7 +323,7 @@ async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = 
             f"{prompt}\n\nYour previous draft was rejected: {reason}. Fix it and cite only the evidence above.",
             context=context(),
         )
-    validate_draft(result.final_output, dossier, coverage, risk, file_reader)
+    validate_draft(result.final_output, dossier, coverage, risk, file_reader, injection_hits)
     return result.final_output
 
 

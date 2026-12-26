@@ -8,6 +8,7 @@ Why: the sequence File Reader → Coverage → Risk → Drafter never varies, an
 
 **2026-12-03. The drafter names the coverage line; code looks up the deductible and computes the payout.**
 Why: which line responds is a reading of the clause wording (judgment), while the deductible and arithmetic are stored values (code). Discarded: the model returning an amount, and code choosing the line from `incident_type` (labels like "Hit and run" don't settle the line).
+Update 2026-12-26: `code_coverage_line(claim)` (a keyword mapping over the loss type and narrative) is a **cross-check only**. It never picks the line: Coverage's line stands only when it equals the code mapping. A DENY for "line not carried" needs agreement; on disagreement or `none` the floor is ROUTE `coverage_review`, so the mapping can send a claim to a human but can never deny or approve on its own. The model still names the line, and code still looks up the deductible.
 
 **2026-12-03. The deterministic fallback may only ROUTE to `manual_review`.**
 Why: brief M3.5 requires fallback output to be distinguishable from model verdicts. A fallback that could APPROVE or DENY would be a rule table in disguise. Enforced in the `Recommendation` validator.
