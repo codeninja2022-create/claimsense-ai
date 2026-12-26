@@ -2,15 +2,13 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
+import logging
 from types import SimpleNamespace
-
-from dotenv import load_dotenv
 
 from claim_agents.file_reader import INSTRUCTION_PATTERN, normalize_quote, wrap_document_text
 from contracts.risk import RiskCitation, RiskOutput, RiskSignal
 
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+logger = logging.getLogger(__name__)
 
 # Legacy fields: never used for any level, never shown to the model, never citable.
 LEGACY_CLAIM_FIELDS = {"prior_claims_12mo", "fraud_risk_score", "claim_status"}
@@ -185,10 +183,13 @@ async def run_risk(dossier, model: str | None = None) -> RiskOutput:
 
     agent = build_risk_agent(model)
     prompt = risk_prompt(dossier)
+    claim_id = str(dossier.claim.claim_id)
+    logger.info("risk claim=%s attempt=1", claim_id)
     try:
         result = await Runner.run(agent, prompt, context=SimpleNamespace(dossier=dossier))
     except OutputGuardrailTripwireTriggered as exc:
         reason = exc.guardrail_result.output.output_info
+        logger.info("risk claim=%s attempt=2 reason=%s", claim_id, reason)
         result = await Runner.run(
             agent,
             f"{prompt}\n\nYour previous answer was rejected: {reason}. Fix it and cite only dossier evidence.",
@@ -206,6 +207,9 @@ if __name__ == "__main__":
     from dossier.assembly import assemble_dossier
     from dossier.postgres_data_source import PostgresDataSource
 
+    from env_config import load_env
+
+    load_env()
     parser = argparse.ArgumentParser()
     parser.add_argument("--claim", required=True)
     parser.add_argument("--as-of", required=True)

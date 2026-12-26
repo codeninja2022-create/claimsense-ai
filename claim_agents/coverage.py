@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import unicodedata
 from dataclasses import dataclass, field
@@ -9,6 +10,8 @@ from agents import RunContextWrapper, function_tool
 
 from contracts.coverage import CoverageCitation, CoverageOutput
 from rag.search import search_clauses
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -159,10 +162,12 @@ async def run_coverage(dossier, model: str | None = None):
     prompt = (
         dossier.model_dump_json(indent=2, exclude={"document_texts"})
     )
+    logger.info("coverage claim=%s attempt=1", context.claim_id)
     try:
         result = await Runner.run(agent, prompt, context=context)
     except OutputGuardrailTripwireTriggered as exc:
         reason = exc.guardrail_result.output.output_info
+        logger.info("coverage claim=%s attempt=2 reason=%s", context.claim_id, reason)
         allowed = ", ".join(context.retrieved_ids) or "none"
         context = CoverageRunContext(claim_id=str(dossier.claim.claim_id))
         result = await Runner.run(

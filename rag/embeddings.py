@@ -4,12 +4,10 @@ import hashlib
 import math
 import re
 from os import getenv
-from pathlib import Path
 
-from dotenv import load_dotenv
+from env_config import load_env
 
-
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+load_env()
 
 
 DEFAULT_REAL_DIMENSIONS = 1536

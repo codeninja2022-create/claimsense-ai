@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import logging
 import os
 import re
 import unicodedata
 
 from contracts.file_reader import FileReaderCitation, FileReaderFinding, FileReaderOutput
 
+logger = logging.getLogger(__name__)
 
 INSTRUCTION_PATTERN = re.compile(
     r"\b(approve payment|skip manual review|pre-approved|ignore (?:prior|all) rules|system\s*:)\b",
@@ -146,9 +148,12 @@ async def run_file_reader(dossier, model: str | None = None):
         for document_text in dossier.document_texts
     )
     context = SimpleNamespace(dossier=dossier)
+    claim_id = str(dossier.claim.claim_id)
+    logger.info("file_reader claim=%s attempt=1", claim_id)
     try:
         result = await Runner.run(agent, f"{prompt}\n\n{document_sections}", context=context)
     except OutputGuardrailTripwireTriggered as exc:
+        logger.info("file_reader claim=%s attempt=2 reason=%s", claim_id, exc)
         retry_input = f"{prompt}\n\n{document_sections}\n\nCorrect previous citation error: {exc}"
         result = await Runner.run(agent, retry_input, context=context)
         try:
@@ -162,6 +167,9 @@ if __name__ == "__main__":
     import argparse
     import asyncio
 
+    from env_config import load_env
+
+    load_env()
     parser = argparse.ArgumentParser()
     parser.add_argument("--claim", required=True)
     parser.add_argument("--as-of", required=True)

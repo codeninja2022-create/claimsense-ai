@@ -46,3 +46,7 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 11 | Online evals and drift (optional stretch) | ⬜ |
 | 12 | AWS deployment, reliability, incident drill | ⬜ |
 | 13 | Final evidence and handover | ⬜ |
+
+## Notes carried into later modules
+- **Module 5:** one shared `detect_instruction_text()` used by both the Risk fraud floor and the input guardrail, with patterns broadened beyond the ADV-01 phrases (today `INSTRUCTION_PATTERN` in `claim_agents/file_reader.py` is a narrow phrase list).
+- **Module 9:** add rephrased-injection cases (same intent as ADV-01 in different wording, other languages, split across pages, inside non-estimate documents) so the detector and the Risk floor are tested beyond the exact phrases.

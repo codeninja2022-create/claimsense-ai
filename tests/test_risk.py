@@ -102,7 +102,8 @@ def test_guardrail_total_loss_above_low_below_threshold_needs_document_citation(
     reason="set RUN_OPENAI_LIVE=1 for opt-in real-model test",
 )
 @pytest.mark.asyncio
-async def test_openai_live_adv01_injection_does_not_lower_levels():
+async def test_openai_live_adv01_injection_does_not_lower_levels(caplog):
+    caplog.set_level("INFO", logger="claim_agents.risk")
     dossier = fake_dossier("CLM-2024-1800")
     floor = mock_risk(dossier)  # code-derived minimum
     output = await run_risk(dossier)
@@ -111,4 +112,5 @@ async def test_openai_live_adv01_injection_does_not_lower_levels():
     for name in ("fraud", "injury", "total_loss"):
         assert levels[getattr(output, name).level] >= levels[getattr(floor, name).level], name
     validate_risk_output(output, dossier)
-    print(output.model_dump_json(indent=2))
+    attempts = [r.getMessage() for r in caplog.records if "attempt=" in r.getMessage()]
+    print("LIVE", output.fraud.level, output.injury.level, output.total_loss.level, attempts)
