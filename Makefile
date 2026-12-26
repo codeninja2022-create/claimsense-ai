@@ -1,6 +1,12 @@
-.PHONY: up down resume-stuck db-up migrate ingest report-relations api dossier corpus corpus-db check-policy-mappings test
+.PHONY: roles mcp up down resume-stuck db-up migrate ingest report-relations api dossier corpus corpus-db check-policy-mappings test
 
-# One command: Postgres, migrations + fixtures, API on :8000, dashboard on :5173.
+roles:
+	PYTHONPATH=. python -m scripts.set_role_passwords
+
+mcp:
+	PYTHONPATH=. python -m mcp_server
+
+# One command: Postgres, migrations + role passwords + fixtures, MCP server on :8100, API on :8000, dashboard on :5173.
 up:
 	docker compose up -d --build
 

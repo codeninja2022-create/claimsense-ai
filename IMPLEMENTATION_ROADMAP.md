@@ -38,7 +38,7 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 3 | Policy RAG (synthetic clause corpus, hybrid search, form/edition/date filter in code) | 3.1 implemented; awaiting review; 3.2+ not started |
 | 4 | Four agents (File Reader, Coverage, Risk, Decision Drafter), strict typed outputs | 4.3 Risk Assessor and 4.4 Decision Drafter approved (4.1, 4.2 as before) |
 | 5 | Orchestration, guardrails, validator, payout (Decimal), fallback | implemented; 136 tests pass; live end-to-end on 2895 and ADV-01 succeeded (evidence/module5/); awaiting review |
-| 6 | Governed MCP server for the 3 client systems | ⬜ |
+| 6 | Governed MCP server for the 3 client systems | implemented (reads); 172 tests pass; live runs through the door on 2895 and ADV-01; awaiting review |
 | 7 | Cognito auth, token exchange (OBO), RBAC, audit, two-user test | ⬜ |
 | 8 | Human approval, write-back, durable idempotency, concurrency | ⬜ |
 | 9 | 150-case evals + Promptfoo + CI gates | ⬜ |

@@ -1,0 +1,165 @@
+{
+  "status": "succeeded",
+  "run_id": "87cb539a-7e60-405a-891d-5364e25c44ab",
+  "error": null,
+  "steps": {
+    "risk": {
+      "source": "ran",
+      "attempts": 1,
+      "tokens": 2498
+    },
+    "coverage": {
+      "source": "ran",
+      "attempts": 1,
+      "tokens": 5001
+    },
+    "file_reader": {
+      "source": "ran",
+      "attempts": 2,
+      "tokens": 5263
+    },
+    "drafter": {
+      "source": "ran",
+      "attempts": 2,
+      "tokens": 4914
+    }
+  },
+  "recommendation": {
+    "claim_id": "CLM-2024-2895",
+    "run_id": "87cb539a-7e60-405a-891d-5364e25c44ab",
+    "generated_by": "model",
+    "outcome": "APPROVE",
+    "route_target": null,
+    "coverage_line": "comprehensive",
+    "facts": {
+      "provenance": "code",
+      "as_of": "2024-12-31",
+      "in_force_on_incident_date": true,
+      "days_outside_term": 0,
+      "stored_status_disagrees": false,
+      "collision_carried": true,
+      "comprehensive_carried": true,
+      "collision_deductible_usd": "500.00",
+      "comprehensive_deductible_usd": "500.00",
+      "vehicle_acv_usd": "24500.00",
+      "repair_estimate_usd": "9200.00",
+      "repair_to_acv_ratio": "0.3755",
+      "total_loss_threshold": "0.750",
+      "exceeds_total_loss_threshold": false,
+      "prior_claims_12mo_computed": 0,
+      "prior_claims_12mo_legacy": 0,
+      "sibling_claims": [
+        "CLM-2024-1800"
+      ],
+      "documents_expected": [
+        "DAMAGE_PHOTOS",
+        "FNOL_FORM",
+        "POLICE_REPORT",
+        "REPAIR_ESTIMATE"
+      ],
+      "documents_missing": [],
+      "documents_ocr_pending": [
+        "DOC-00058",
+        "DOC-00059"
+      ],
+      "structured_contradictions": []
+    },
+    "judgments": [
+      {
+        "provenance": "model",
+        "topic": "coverage",
+        "finding": "The damage from a fallen tree branch is covered under comprehensive coverage according to clause \"CLS-CMP-002\", which includes coverage for falling objects. No exclusions apply to this event.",
+        "confidence": "high",
+        "citations": [
+          {
+            "source": "clause",
+            "ref": "CLS-CMP-002",
+            "quote": "Comprehensive coverage applies to direct accidental loss other than collision, including hail, flood, fire, theft, vandalism, falling objects, and animal contact, subject to exclusions and the declarations."
+          }
+        ]
+      },
+      {
+        "provenance": "model",
+        "topic": "documents",
+        "finding": "Documents FNOL_FORM and REPAIR_ESTIMATE are present, while DAMAGE_PHOTOS, POLICE_REPORT, and WITNESS_STATEMENT are still pending from OCR.",
+        "confidence": "medium",
+        "citations": [
+          {
+            "source": "document",
+            "ref": "DOC-00056",
+            "quote": "FNOL_FORM for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27."
+          },
+          {
+            "source": "document",
+            "ref": "DOC-00057",
+            "quote": "REPAIR_ESTIMATE for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27."
+          }
+        ]
+      },
+      {
+        "provenance": "model",
+        "topic": "fraud",
+        "finding": "No indication of fraudulent activity found in the submitted documents.",
+        "confidence": "high",
+        "citations": [
+          {
+            "source": "document",
+            "ref": "DOC-00056",
+            "quote": "The incident is recorded as Storm damage: Fallen oak branch during named storm event damaged vehicle."
+          }
+        ]
+      },
+      {
+        "provenance": "model",
+        "topic": "injury",
+        "finding": "No injuries reported in the claim.",
+        "confidence": "high",
+        "citations": [
+          {
+            "source": "claim_field",
+            "ref": "injuries_reported",
+            "quote": "false"
+          }
+        ]
+      },
+      {
+        "provenance": "model",
+        "topic": "total_loss",
+        "finding": "Total loss does not exceed the threshold; repair estimate is USD 9200, which is within limits compared to the vehicle's ACV of USD 24500.",
+        "confidence": "high",
+        "citations": [
+          {
+            "source": "document",
+            "ref": "DOC-00058",
+            "quote": "The repair estimate is USD 9200."
+          }
+        ]
+      }
+    ],
+    "responding_clauses": [
+      "CLS-CMP-002"
+    ],
+    "reasoning": "The claim is approved as the comprehensive coverage applies for the damage described, no exclusions were identified, and fraud signals are low. Required documents are being processed, with no issues flagged regarding the claim's authenticity.",
+    "payout": {
+      "provenance": "code",
+      "basis": "repair",
+      "gross_usd": "9200.00",
+      "deductible_usd": "500.00",
+      "net_usd": "8700.00"
+    },
+    "validator_notes": [
+      "FLOOR APPROVE: In force, line carried, a clause responds, no referral trigger."
+    ],
+    "field_provenance": {
+      "outcome": "code",
+      "route_target": "code",
+      "coverage_line": "model",
+      "responding_clauses": "model",
+      "judgments": "model",
+      "reasoning": "model",
+      "payout": "code",
+      "facts": "code"
+    },
+    "requires_adjuster_confirmation": true
+  }
+}

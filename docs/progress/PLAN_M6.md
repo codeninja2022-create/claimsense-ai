@@ -1,6 +1,6 @@
 # Module 6 plan: governed MCP server
 
-Status: **plan only, awaiting approval.** No Module 6 code is written. Written 2026-12-26.
+Status: **approved with changes and implemented 2026-12-26** (see D-009 and `LATEST.md`). Changes: migration 0006 sets no passwords; `triggered_by` on `workflow_runs`; minimal history projection; `search_clauses` authorised server-side; dashboard through MCP; `--user` required.
 
 ## Purpose
 Today the dossier builder, the Coverage tool and the API all read client data straight from Postgres. Module 6 puts one governed door in front of that data. Every read is authorised in code, audited and scoped, and agent-side code never holds a database connection.

@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from api.claimsense_api.app import app
 from api.claimsense_api.ingest import ingest_all
+from tests.mcp_fixture import TOKEN, mcp_url  # noqa: F401  (fixture)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,9 +42,10 @@ def ingested_database():
 
 
 @pytest.fixture()
-def client(monkeypatch, ingested_database):
+def client(monkeypatch, ingested_database, mcp_url):
     monkeypatch.setenv("APP_ENV", "local")
-    monkeypatch.setenv("DATABASE_URL", DATABASE_URL)
+    monkeypatch.setenv("MCP_URL", mcp_url)
+    monkeypatch.setenv("MCP_SERVICE_TOKEN", TOKEN)
     with TestClient(app, base_url="http://localhost") as test_client:
         yield test_client
 

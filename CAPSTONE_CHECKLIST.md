@@ -36,11 +36,11 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [ ] Module 2: deterministic dossier builder 2.1–2.4 implemented and approved; evidence pending final commit/review.
 
 ## Milestone 4: Integration and access control
-- [ ] Data access boundary (MCP server) deployed and callable
+- [x] Data access boundary (MCP server) deployed and callable (compose `mcp` service on :8100; `docker compose up -d --build` checked; evidence/module6/)
 - [ ] Authorization on every route; no valid token → refused
-- [ ] Access control in code, executed before any agent
+- [x] Access control in code, executed before any agent (AZ-01..03 in `mcp_server/gateway.py`; refused reads end the run before any agent)
 - [ ] Two-user access test recorded (both requests and responses, same claim)
-- [ ] Audit record for every call, granted or denied (user, action, resource)
+- [x] Audit record for every call, granted or denied (user, action, resource): `audit_events`, append-only, fail-closed; reads only so far, writes in Module 8
 
 ## Milestone 5: Evaluation, observability, reliability, handover
 - [ ] 150-case eval suite incl. prompt injection, cross-record leakage, forced auto-decision; gate passes with the model required

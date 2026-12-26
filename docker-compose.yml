@@ -15,21 +15,49 @@ services:
       timeout: 5s
       retries: 20
 
-  # One-shot: apply migrations and load the fixtures, then exit. The API waits for it.
+  # One-shot: migrations, role passwords (never in a migration), fixtures. The server and API wait for it.
   setup:
     build: .
     image: claimsense-api
-    command: sh -c "python -m db.migrate && python -m api.claimsense_api.ingest"
+    command: sh -c "python -m db.migrate && python -m scripts.set_role_passwords && python -m api.claimsense_api.ingest"
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-claimsense}:${POSTGRES_PASSWORD:-claimsense}@postgres:5432/${POSTGRES_DB:-claimsense}
+      MCP_DB_PASSWORD: ${MCP_DB_PASSWORD:-claimsense_mcp_dev}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-claimsense_app_dev}
+    volumes:
+      - ./data:/app/data:ro
     depends_on:
       postgres:
         condition: service_healthy
 
+  # The governed door: the only service with credentials to the client-system tables and the
+  # only one that sees document text.
+  mcp:
+    image: claimsense-api
+    command: python -m mcp_server
+    environment:
+      MCP_DATABASE_URL: postgresql://claimsense_mcp:${MCP_DB_PASSWORD:-claimsense_mcp_dev}@postgres:5432/${POSTGRES_DB:-claimsense}
+      MCP_SERVICE_TOKEN: ${MCP_SERVICE_TOKEN:-dev-service-token}
+      MCP_HOST: 0.0.0.0
+      APP_ENV: local
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data/documents:/app/data/documents:ro
+    ports:
+      - "127.0.0.1:8100:8100"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  # The API and the pipeline: workflow tables only, no client-data credentials.
   api:
     image: claimsense-api
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-claimsense}:${POSTGRES_PASSWORD:-claimsense}@postgres:5432/${POSTGRES_DB:-claimsense}
+      DATABASE_URL: postgresql://claimsense_app:${APP_DB_PASSWORD:-claimsense_app_dev}@postgres:5432/${POSTGRES_DB:-claimsense}
+      MCP_URL: http://mcp:8100/mcp
+      MCP_SERVICE_TOKEN: ${MCP_SERVICE_TOKEN:-dev-service-token}
       APP_ENV: local
     env_file:
       - path: .env
@@ -37,8 +65,7 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
-      setup:
-        condition: service_completed_successfully
+      - mcp
 
   frontend:
     build: ./frontend
