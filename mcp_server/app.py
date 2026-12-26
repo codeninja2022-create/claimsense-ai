@@ -1,0 +1,80 @@
+"""MCP tool layer (streamable HTTP). Every tool returns {"ok": true, "data": ...} or
+{"ok": false, "error": ErrorEnvelope}; the gateway does the work. Run: python -m mcp_server"""
+from __future__ import annotations
+
+import json
+import os
+
+import anyio
+from mcp.server.fastmcp import Context, FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
+
+from mcp_server.gateway import Gateway
+
+
+def build_server(gateway: Gateway | None = None, host: str = "127.0.0.1", port: int = 8100) -> FastMCP:
+    gw = gateway or Gateway()
+    # The service lives on the internal network and checks a service token on every call, so the
+    # Host-header (DNS rebinding) check, which assumes a browser client, is off.
+    mcp = FastMCP("claimsense-governed-door", host=host, port=port,
+                  transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+
+    def headers(ctx: Context):
+        return {k.lower(): v for k, v in ctx.request_context.request.headers.items()}
+
+    async def run(fn, *args) -> str:
+        return json.dumps(await anyio.to_thread.run_sync(fn, *args), default=str)
+
+    @mcp.tool()
+    async def get_claim(claim_id: str, ctx: Context) -> str:
+        """Read one claim the caller is entitled to."""
+        return await run(gw.get_claim, headers(ctx), claim_id)
+
+    @mcp.tool()
+    async def get_claim_history(claim_id: str, ctx: Context) -> str:
+        """Sibling claims as a minimal projection, authorised through the parent claim."""
+        return await run(gw.get_claim_history, headers(ctx), claim_id)
+
+    @mcp.tool()
+    async def get_policy_for_claim(claim_id: str, ctx: Context) -> str:
+        """The policy reached through the claim, never by bare ID."""
+        return await run(gw.get_policy_for_claim, headers(ctx), claim_id)
+
+    @mcp.tool()
+    async def list_documents(claim_id: str, ctx: Context) -> str:
+        """Document metadata for a claim."""
+        return await run(gw.list_documents, headers(ctx), claim_id)
+
+    @mcp.tool()
+    async def get_document_text(claim_id: str, document_id: str, ctx: Context) -> str:
+        """Document text, always untrusted evidence."""
+        return await run(gw.get_document_text, headers(ctx), claim_id, document_id)
+
+    @mcp.tool()
+    async def search_clauses(claim_id: str, query: str, ctx: Context) -> str:
+        """Policy clauses for this claim's form and date; authorised like a claim read."""
+        return await run(gw.search_clauses, headers(ctx), claim_id, query)
+
+    @mcp.tool()
+    async def list_assigned_claims(ctx: Context) -> str:
+        """The caller's own claims."""
+        return await run(gw.list_assigned_claims, headers(ctx))
+
+    @mcp.tool()
+    async def get_claim_view(claim_id: str, ctx: Context) -> str:
+        """Dashboard composite: claim, policy, vehicle and document metadata."""
+        return await run(gw.get_claim_view, headers(ctx), claim_id)
+
+    return mcp
+
+
+def main() -> None:
+    from env_config import load_env
+
+    load_env()
+    build_server(host=os.getenv("MCP_HOST", "127.0.0.1"), port=int(os.getenv("MCP_PORT", "8100"))).run(
+        transport="streamable-http")
+
+
+if __name__ == "__main__":
+    main()
