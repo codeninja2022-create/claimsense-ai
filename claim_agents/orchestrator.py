@@ -67,8 +67,17 @@ def _hash(*parts: str) -> str:
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
 
 
-def default_runners(mode: str) -> dict:
-    """step -> async fn(dossier, upstream: dict, hits, stats) -> output."""
+def default_runners(mode: str, client=None) -> dict:
+    """step -> async fn(dossier, upstream: dict, hits, stats) -> output.
+    With an MCP `client`, Coverage retrieves clauses through the governed door."""
+    async def mcp_search(claim_id, query):
+        return await client.acall("search_clauses", claim_id=claim_id, query=query)
+
+    def mcp_search_sync(claim_id, query):
+        return client.call("search_clauses", claim_id=claim_id, query=query)
+
+    search = mcp_search if client else None
+    search_sync = mcp_search_sync if client else None
     if mode == "mock":
         async def fr(d, up, hits, stats):
             stats["attempts"] = 1
@@ -76,7 +85,7 @@ def default_runners(mode: str) -> dict:
 
         async def cov(d, up, hits, stats):
             stats["attempts"] = 1
-            return coverage_mod.mock_coverage(d)
+            return await asyncio.to_thread(coverage_mod.mock_coverage, d, search_sync)
 
         async def rk(d, up, hits, stats):
             stats["attempts"] = 1
@@ -90,7 +99,7 @@ def default_runners(mode: str) -> dict:
             return await reader_mod.run_file_reader(d, stats=stats)
 
         async def cov(d, up, hits, stats):
-            return await coverage_mod.run_coverage(d, stats=stats)
+            return await coverage_mod.run_coverage(d, stats=stats, search=search)
 
         async def rk(d, up, hits, stats):
             return await risk_mod.run_risk(d, stats=stats)
@@ -167,24 +176,41 @@ def build_recommendation(dossier, run_id, draft: DraftDecision, up, hits, resume
 
 
 def load_dossier_from_postgres(claim_id: str, as_of: date):
+    """Direct database read; kept for local debugging with DATA_SOURCE=postgres. The governed path is MCP."""
     from dossier.assembly import assemble_dossier
     from dossier.postgres_data_source import PostgresDataSource
 
     return assemble_dossier(PostgresDataSource(), claim_id, as_of)
 
 
+def source_for(user_id: str):
+    """(dossier_loader, mcp_client) for this user. DATA_SOURCE=mcp (default) or postgres."""
+    if os.getenv("DATA_SOURCE", "mcp") == "postgres":
+        return load_dossier_from_postgres, None
+    from dossier.assembly import assemble_dossier
+    from dossier.mcp_data_source import McpDataSource
+    from mcp_server.client import McpClient
+
+    client = McpClient(user_id)
+    return (lambda claim_id, as_of: assemble_dossier(McpDataSource(client), claim_id, as_of)), client
+
+
 async def run_claim(
     claim_id: str,
     as_of: date,
     *,
+    user_id: str,
     mode: str = "mock",
     store: WorkflowStore | None = None,
-    dossier_loader=load_dossier_from_postgres,
+    dossier_loader=None,
     runners: dict | None = None,
     resume_run_id: str | None = None,
 ) -> RunResult:
+    """Run the pipeline for `user_id` (required: every governed read is made on that user's behalf)."""
     store = store or WorkflowStore()
-    runners = runners or default_runners(mode)
+    client = None
+    if dossier_loader is None:
+        dossier_loader, client = source_for(user_id)
 
     try:  # no dossier means no facts: an error result, never a fallback ROUTE
         dossier = dossier_loader(claim_id, as_of)
@@ -194,12 +220,14 @@ async def run_claim(
     dossier_hash = hashlib.sha256(dossier.model_dump_json().encode("utf-8")).hexdigest()
 
     try:
-        run_id, resumed = store.begin(claim_id, as_of, dossier_hash, mode, run_timeout(), stuck_after(), resume_run_id)
+        run_id, resumed = store.begin(
+            claim_id, as_of, dossier_hash, mode, run_timeout(), stuck_after(), resume_run_id, triggered_by=user_id)
     except (RunBusy, RunNotResumable) as exc:
         return RunResult(status="error", error=f"{type(exc).__name__}: {exc}")
     except Exception as exc:  # database down
         return RunResult(status="error", error=f"store: {type(exc).__name__}: {exc}")
 
+    runners = runners or default_runners(mode, client.with_run(run_id) if client else None)
     hits = scan_document_texts(dossier.document_texts)  # input guardrail: all hits kept; the floor uses the strong ones
     steps_info: dict = {}
     outputs: dict = {}
@@ -271,16 +299,20 @@ async def run_claim(
     return RunResult(status=status, run_id=run_id, recommendation=recommendation, error=reason, steps=steps_info)
 
 
-async def sweep_stuck_runs(store: WorkflowStore | None = None, dossier_loader=load_dossier_from_postgres, runners=None):
-    """Resume every run whose heartbeat is older than the stuck threshold. Runs on API startup and
-    from `make resume-stuck`. Returns [(run_id, claim_id, status, error)]."""
+async def sweep_stuck_runs(store: WorkflowStore | None = None, dossier_loader=None, runners=None):
+    """Resume every run whose heartbeat is older than the stuck threshold, as the user who triggered
+    it (workflow_runs.triggered_by). Runs on API startup and from `make resume-stuck`.
+    Returns [(run_id, claim_id, status, error)]."""
     store = store or WorkflowStore()
     done = []
     for run_id, claim_id in store.stuck_runs(stuck_after()):
         row = store.get_run(run_id)
+        if not row["triggered_by"]:
+            logger.warning("sweep run=%s has no triggered_by; left for a user to resume", run_id)
+            continue
         result = await run_claim(
-            claim_id, row["as_of"], mode=row["mode"], store=store, dossier_loader=dossier_loader,
-            runners=runners, resume_run_id=run_id,
+            claim_id, row["as_of"], user_id=row["triggered_by"], mode=row["mode"], store=store,
+            dossier_loader=dossier_loader, runners=runners, resume_run_id=run_id,
         )
         logger.info("sweep run=%s claim=%s -> %s", run_id, claim_id, result.status)
         done.append((run_id, claim_id, result.status, result.error))
@@ -298,6 +330,7 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser()
     parser.add_argument("--claim")
+    parser.add_argument("--user", help="the user the run acts for (required)")
     parser.add_argument("--as-of")
     parser.add_argument("--mock", action="store_true")
     parser.add_argument("--resume", help="resume a fallback or stuck run id")
@@ -313,7 +346,10 @@ if __name__ == "__main__":
             print(run_id, claim, status, error or "")
         sys.exit(0)
 
-    result = asyncio.run(run_claim(args.claim, date.fromisoformat(args.as_of), mode=mode, resume_run_id=args.resume))
+    if not (args.claim and args.as_of and args.user):
+        parser.error("--claim, --as-of and --user are required")
+    result = asyncio.run(run_claim(
+        args.claim, date.fromisoformat(args.as_of), user_id=args.user, mode=mode, resume_run_id=args.resume))
     payload = {
         "status": result.status, "run_id": result.run_id, "error": result.error, "steps": result.steps,
         "recommendation": result.recommendation.model_dump(mode="json") if result.recommendation else None,

@@ -41,7 +41,7 @@ def loader(claim_id, as_of):
 
 
 def run(claim_id, **kw):
-    return asyncio.run(run_claim(claim_id, AS_OF, mode="mock", dossier_loader=loader, **kw))
+    return asyncio.run(run_claim(claim_id, AS_OF, user_id="alice", mode="mock", dossier_loader=loader, **kw))
 
 
 def counting(runners, fail=None):
@@ -109,7 +109,7 @@ def test_changed_prompt_version_or_model_invalidates_checkpoints(monkeypatch):
 def test_stuck_run_is_taken_over_only_after_the_heartbeat_timeout():
     store = WorkflowStore()
     dossier = fake_dossier("CLM-2024-2895")
-    run_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300)
+    run_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300, triggered_by="alice")
 
     busy = run("CLM-2024-2895")
     assert busy.status == "error" and "RunBusy" in busy.error and busy.recommendation is None
@@ -161,7 +161,7 @@ def test_dossier_load_failure_is_an_error_not_a_fallback():
     def broken(claim_id, as_of):
         raise LookupError(claim_id)
 
-    result = asyncio.run(run_claim("CLM-2024-2895", AS_OF, mode="mock", dossier_loader=broken))
+    result = asyncio.run(run_claim("CLM-2024-2895", AS_OF, user_id="alice", mode="mock", dossier_loader=broken))
     assert result.status == "error" and result.recommendation is None and "dossier" in result.error
     assert db("SELECT count(*) FROM workflow_runs") == [(0,)]  # no run, no fallback ROUTE
 
@@ -193,8 +193,8 @@ def test_token_counter_hook_adds_every_model_call():
 
 def test_sweep_resumes_only_stuck_runs():
     store = WorkflowStore()
-    stuck_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300)
-    fresh_id, _ = store.begin("CLM-2024-2822", AS_OF, "h", "mock", 120, 300)
+    stuck_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300, triggered_by="alice")
+    fresh_id, _ = store.begin("CLM-2024-2822", AS_OF, "h", "mock", 120, 300, triggered_by="alice")
     db("UPDATE workflow_runs SET heartbeat_at = now() - interval '10 minutes' WHERE run_id = %s", stuck_id)
 
     swept = asyncio.run(orchestrator.sweep_stuck_runs(store=store, dossier_loader=loader))

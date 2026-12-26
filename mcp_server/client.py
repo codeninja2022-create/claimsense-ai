@@ -35,13 +35,13 @@ class _LoopThread:
 
 class McpClient:
     def __init__(self, user_id: str, url: str | None = None, token: str | None = None,
-                 run_id: str | None = None, timeout: float = 5.0, retries: int = 2):
+                 run_id: str | None = None, timeout: float | None = None, retries: int | None = None):
         self.user_id = user_id
         self.url = url or os.getenv("MCP_URL", "http://127.0.0.1:8100/mcp")
         self.token = token if token is not None else os.getenv("MCP_SERVICE_TOKEN", "")
         self.run_id = run_id
-        self.timeout = timeout
-        self.retries = retries
+        self.timeout = timeout if timeout is not None else float(os.getenv("MCP_TIMEOUT_SECONDS", "5"))
+        self.retries = retries if retries is not None else int(os.getenv("MCP_RETRIES", "2"))
 
     def with_run(self, run_id: str) -> "McpClient":
         return McpClient(self.user_id, self.url, self.token, run_id, self.timeout, self.retries)

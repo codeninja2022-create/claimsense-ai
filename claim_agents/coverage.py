@@ -26,14 +26,19 @@ class CoverageRunContext:
     claim_id: str
     retrieved_ids: list[str] = field(default_factory=list)
     retrieved: list[dict[str, object]] = field(default_factory=list)
+    # async (claim_id, query) -> {"hits": [...]}; None means the in-process retriever (tests, no server)
+    search: object = None
 
 
 @function_tool
-def search_coverage_clauses(
+async def search_coverage_clauses(
     ctx: RunContextWrapper[CoverageRunContext],
     query: str,
 ) -> str:
-    result = search_clauses(ctx.context.claim_id, query, k=6)
+    if ctx.context.search is not None:
+        result = await ctx.context.search(ctx.context.claim_id, query)
+    else:
+        result = search_clauses(ctx.context.claim_id, query, k=6)
     hits = result["hits"]
     ctx.context.retrieved.extend(hits)
     for hit in hits:
@@ -54,10 +59,12 @@ def query_for_claim(claim) -> str:
     return f"{claim.incident_type} collision coverage"
 
 
-def mock_coverage(dossier) -> CoverageOutput:
+def mock_coverage(dossier, search=None) -> CoverageOutput:
+    """`search` is a sync (claim_id, query) -> {"hits": [...]}; default is the in-process retriever."""
     claim = dossier.claim
     context = CoverageRunContext(claim_id=str(claim.claim_id))
-    result = search_clauses(str(claim.claim_id), query_for_claim(claim), k=6)
+    query = query_for_claim(claim)
+    result = search(str(claim.claim_id), query) if search else search_clauses(str(claim.claim_id), query, k=6)
     for hit in result["hits"]:
         context.retrieved.append(hit)
         if hit["clause_id"] not in context.retrieved_ids:
@@ -154,10 +161,10 @@ def build_coverage_agent(model: str | None = None):
     )
 
 
-async def run_coverage(dossier, model: str | None = None, stats: dict | None = None):
+async def run_coverage(dossier, model: str | None = None, stats: dict | None = None, search=None):
     from agents import OutputGuardrailTripwireTriggered, Runner
 
-    context = CoverageRunContext(claim_id=str(dossier.claim.claim_id))
+    context = CoverageRunContext(claim_id=str(dossier.claim.claim_id), search=search)
     agent = build_coverage_agent(model)
     prompt = (
         dossier.model_dump_json(indent=2, exclude={"document_texts"})
@@ -171,7 +178,7 @@ async def run_coverage(dossier, model: str | None = None, stats: dict | None = N
         logger.info("coverage claim=%s attempt=2 reason=%s", context.claim_id, reason)
         note(stats, 2)
         allowed = ", ".join(context.retrieved_ids) or "none"
-        context = CoverageRunContext(claim_id=str(dossier.claim.claim_id))
+        context = CoverageRunContext(claim_id=str(dossier.claim.claim_id), search=search)
         result = await Runner.run(
             agent,
             f"{prompt}\n\nYour previous answer was rejected: {reason}. "

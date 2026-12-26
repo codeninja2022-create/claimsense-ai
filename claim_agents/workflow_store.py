@@ -32,7 +32,7 @@ class WorkflowStore:
     def __init__(self, dsn: str | None = None):
         self.dsn = dsn or database_dsn()
 
-    def begin(self, claim_id, as_of, dossier_hash, mode, timeout_s, stuck_after_s, resume_run_id=None):
+    def begin(self, claim_id, as_of, dossier_hash, mode, timeout_s, stuck_after_s, resume_run_id=None, triggered_by=None):
         """Start a run, take over a stuck one, or resume a named one. Returns (run_id, resumed)."""
         with psycopg.connect(self.dsn) as conn, conn.transaction():
             cur = conn.cursor()
@@ -59,9 +59,9 @@ class WorkflowStore:
             run_id = str(uuid.uuid4())
             try:
                 cur.execute(
-                    "INSERT INTO workflow_runs (run_id, claim_id, as_of, mode, status, dossier_hash, deadline_at) "
-                    "VALUES (%s, %s, %s, %s, 'running', %s, now() + make_interval(secs => %s))",
-                    (run_id, claim_id, as_of, mode, dossier_hash, timeout_s))
+                    "INSERT INTO workflow_runs (run_id, claim_id, as_of, mode, status, dossier_hash, deadline_at, triggered_by) "
+                    "VALUES (%s, %s, %s, %s, 'running', %s, now() + make_interval(secs => %s), %s)",
+                    (run_id, claim_id, as_of, mode, dossier_hash, timeout_s, triggered_by))
             except psycopg.errors.UniqueViolation as exc:
                 raise RunBusy(f"claim {claim_id} has a live run") from exc
             return run_id, False
@@ -108,9 +108,9 @@ class WorkflowStore:
     def get_run(self, run_id) -> dict | None:
         with psycopg.connect(self.dsn) as conn:
             row = conn.execute(
-                "SELECT claim_id, as_of, mode, status, generated_by, recommendation, error "
+                "SELECT claim_id, as_of, mode, status, generated_by, recommendation, error, triggered_by "
                 "FROM workflow_runs WHERE run_id = %s", (run_id,)).fetchone()
-        keys = ("claim_id", "as_of", "mode", "status", "generated_by", "recommendation", "error")
+        keys = ("claim_id", "as_of", "mode", "status", "generated_by", "recommendation", "error", "triggered_by")
         return dict(zip(keys, row)) if row else None
 
     def stuck_runs(self, stuck_after_s) -> list[tuple[str, str]]:
