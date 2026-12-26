@@ -30,7 +30,8 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [x] Step 1.2: CSV ingestion implementation and 3 focused ingestion tests added; 15 policies, 20 claims and 74 documents ingest successfully.
 - [x] Step 1.3: one-time relationship report added; it reports zero integrity errors and known fixture anomalies without mutating data.
 - [ ] Step 1.4: FastAPI claim list/detail endpoints implemented with local dev-user identity and assignment authorization; 5 focused API tests pass.
-- [ ] Step 4.3: Risk Assessor (`claim_agents/risk.py`, `contracts/risk.py`): 6 mock/guardrail tests pass, 1 opt-in live test on ADV-01 (CLM-2024-1800) passes; awaiting review.
+- [x] Step 4.3: Risk Assessor (`claim_agents/risk.py`, `contracts/risk.py`): 6 mock/guardrail tests pass, 1 opt-in live test on ADV-01 (CLM-2024-1800) passes; approved.
+- [ ] Step 4.4: Decision Drafter (`claim_agents/decision_drafter.py`): `outcome_floor`, `validate_draft`, mock, 12 mock/validator tests pass, opt-in live test (2822 DENY, ADV-01 FLAG) passed 5 of 5 runs after a prompt fix; awaiting review.
 - [ ] Module 2: deterministic dossier builder 2.1–2.4 implemented and approved; evidence pending final commit/review.
 
 ## Milestone 4: Integration and access control

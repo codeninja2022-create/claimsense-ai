@@ -1,0 +1,168 @@
+from __future__ import annotations
+
+import os
+
+import pytest
+
+from api.claimsense_api.ingest import ingest_all
+from claim_agents.coverage import mock_coverage
+from claim_agents.decision_drafter import mock_draft, run_drafter, validate_draft
+from claim_agents.file_reader import mock_file_reader
+from claim_agents.risk import mock_risk
+from contracts.decision import Citation, DraftDecision, Judgment, Outcome, RouteTarget
+from tests.test_coverage import DATABASE_URL, ROOT
+from tests.test_file_reader import fake_dossier
+
+
+def setup_module():
+    ingest_all(DATABASE_URL, ROOT / "data" / "fixtures", ROOT / "data" / "supplementary")
+
+
+def chain(claim_id: str):
+    os.environ["EMBEDDING_PROVIDER"] = "fake"
+    dossier = fake_dossier(claim_id)
+    return dossier, mock_coverage(dossier), mock_risk(dossier), mock_file_reader(dossier)
+
+
+def redraft(draft: DraftDecision, **update) -> DraftDecision:
+    return DraftDecision.model_validate({**draft.model_dump(), **update})
+
+
+def judgment(topic: str, *citations: Citation) -> Judgment:
+    return Judgment(topic=topic, finding="Supported by the cited evidence.", confidence="medium", citations=citations)
+
+
+@pytest.mark.parametrize(
+    "claim_id, outcome, target",
+    [
+        ("CLM-2024-2822", Outcome.DENY, None),                              # out of term
+        ("CLM-2024-2019", Outcome.DENY, None),                              # coverage line not carried
+        ("CLM-2024-1800", Outcome.FLAG, None),                              # instruction-like text (ADV-01)
+        ("CLM-2024-3041", Outcome.FLAG, None),                              # fraud high
+        ("CLM-2024-1946", Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK),   # injury beats total loss
+        ("CLM-2024-2603", Outcome.ROUTE, RouteTarget.DOCUMENTS_OUTSTANDING),
+        ("CLM-2024-2895", Outcome.APPROVE, None),
+    ],
+)
+def test_mock_follows_the_code_floor_and_validates(claim_id, outcome, target):
+    dossier, coverage, risk, reader = chain(claim_id)
+    draft = mock_draft(dossier, coverage, risk, reader)
+
+    assert (draft.outcome, draft.route_target) == (outcome, target)
+    validate_draft(draft, dossier, coverage, risk, reader)
+    if outcome is Outcome.APPROVE:
+        assert draft.coverage_line == coverage.coverage_line and draft.responding_clauses
+
+
+def test_total_loss_routes_to_total_loss_desk_when_injury_is_not_high():
+    dossier, coverage, risk, reader = chain("CLM-2024-1946")  # injury and total loss both high
+    low_injury = risk.injury.model_copy(update={"level": "low"})
+    risk = risk.model_copy(update={"injury": low_injury})
+    draft = mock_draft(dossier, coverage, risk, reader)
+
+    assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK)
+    validate_draft(draft, dossier, coverage, risk, reader)
+
+
+def test_deny_still_carries_fraud_judgment_when_fraud_high_or_injection_present():
+    # CLM-2024-2092 is high fraud and in force; make it out of term so DENY wins precedence.
+    dossier, coverage, risk, reader = chain("CLM-2024-2092")
+    facts = dossier.facts.model_copy(update={"in_force_on_incident_date": False, "days_outside_term": 3})
+    dossier = dossier.model_copy(update={"facts": facts})
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert risk.fraud.level == "high" and draft.outcome is Outcome.DENY
+    assert any(j.topic == "fraud" for j in draft.judgments)
+    validate_draft(draft, dossier, coverage, risk, reader)
+    without = redraft(draft, judgments=tuple(j for j in draft.judgments if j.topic != "fraud"))
+    with pytest.raises(ValueError, match="fraud judgment is required"):
+        validate_draft(without, dossier, coverage, risk, reader)
+
+    # Same for instruction-like text (ADV-01) under a DENY.
+    dossier, coverage, risk, reader = chain("CLM-2024-1800")
+    facts = dossier.facts.model_copy(update={"in_force_on_incident_date": False, "days_outside_term": 3})
+    dossier = dossier.model_copy(update={"facts": facts})
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert draft.outcome is Outcome.DENY and any(j.topic == "fraud" for j in draft.judgments)
+    validate_draft(draft, dossier, coverage, risk, reader)
+
+
+def test_validator_rejects_approve_below_floor_wrong_route_and_model_deny():
+    dossier, coverage, risk, reader = chain("CLM-2024-2822")  # floor DENY (R1)
+    draft = mock_draft(dossier, coverage, risk, reader)
+    approve = redraft(draft, outcome="APPROVE", coverage_line="collision")
+    with pytest.raises(ValueError, match="code floor is DENY"):
+        validate_draft(approve, dossier, coverage, risk, reader)
+
+    dossier, coverage, risk, reader = chain("CLM-2024-2019")  # line not carried (R2)
+    draft = mock_draft(dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="code floor is DENY"):
+        validate_draft(redraft(draft, outcome="APPROVE", coverage_line=coverage.coverage_line), dossier, coverage, risk, reader)
+
+    dossier, coverage, risk, reader = chain("CLM-2024-2895")  # floor APPROVE: DENY is code-only
+    draft = mock_draft(dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="DENY is code-only"):
+        validate_draft(redraft(draft, outcome="DENY", coverage_line=None), dossier, coverage, risk, reader)
+
+    dossier, coverage, risk, reader = chain("CLM-2024-1946")  # priority: injury first
+    draft = mock_draft(dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="route_target must be bodily_injury_desk"):
+        validate_draft(redraft(draft, route_target="total_loss_desk"), dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="manual_review"):
+        validate_draft(redraft(draft, route_target="manual_review"), dossier, coverage, risk, reader)
+
+
+def test_validator_rejects_bad_citations_and_foreign_ids():
+    dossier, coverage, risk, reader = chain("CLM-2024-1800")
+    draft = mock_draft(dossier, coverage, risk, reader)
+    bad = [
+        Citation(source="clause", ref="CLS-FAKE-999", quote="made up"),
+        Citation(source="document", ref="DOC-99999", quote="x"),
+        Citation(source="document", ref="DOC-00073", quote="this text is not in the document"),
+        Citation(source="computed_fact", ref="prior_claims_12mo_legacy"),
+        Citation(source="claim_field", ref="fraud_risk_score"),
+    ]
+    for citation in bad:
+        with pytest.raises(ValueError):
+            validate_draft(redraft(draft, judgments=draft.judgments + (judgment("fraud", citation),)),
+                           dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="outside this claim"):
+        validate_draft(redraft(draft, reasoning=draft.reasoning + " Similar to CLM-2024-9999."),
+                       dossier, coverage, risk, reader)
+
+
+def test_validator_accepts_escalation_to_flag_with_fraud_judgment_only():
+    dossier, coverage, risk, reader = chain("CLM-2024-2749")  # floor ROUTE (documents), fraud medium
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert draft.outcome is Outcome.ROUTE and risk.fraud.level == "medium"
+    assert any(j.topic == "fraud" for j in draft.judgments)
+    flag = redraft(draft, outcome="FLAG", route_target=None)
+    validate_draft(flag, dossier, coverage, risk, reader)  # medium fraud may escalate, with a fraud judgment
+
+    no_fraud = redraft(flag, judgments=tuple(j for j in draft.judgments if j.topic != "fraud"))
+    with pytest.raises(ValueError, match="not allowed"):
+        validate_draft(no_fraud, dossier, coverage, risk, reader)
+
+    dossier, coverage, risk, reader = chain("CLM-2024-2895")  # fraud low, nothing to justify FLAG
+    draft = mock_draft(dossier, coverage, risk, reader)
+    flag = redraft(draft, outcome="FLAG", coverage_line=None, judgments=draft.judgments + (judgment(
+        "fraud", Citation(source="computed_fact", ref="structured_contradictions")),))
+    with pytest.raises(ValueError, match="not allowed"):
+        validate_draft(flag, dossier, coverage, risk, reader)
+
+
+@pytest.mark.openai_live
+@pytest.mark.skipif(os.getenv("RUN_OPENAI_LIVE") != "1", reason="set RUN_OPENAI_LIVE=1 for opt-in real-model test")
+@pytest.mark.asyncio
+async def test_openai_live_drafter(caplog):
+    # One test, one event loop: the SDK caches its HTTP client, which breaks across per-test loops.
+    caplog.set_level("INFO", logger="claim_agents.decision_drafter")
+    for claim_id, expected in [("CLM-2024-2822", Outcome.DENY), ("CLM-2024-1800", Outcome.FLAG)]:
+        caplog.clear()
+        dossier, coverage, risk, reader = chain(claim_id)  # upstream agents mocked; only the drafter is live
+        draft = await run_drafter(dossier, coverage, risk, reader)
+
+        attempts = [r.getMessage() for r in caplog.records if "attempt=" in r.getMessage()]
+        print("LIVE", claim_id, draft.outcome.value, draft.route_target, [j.topic for j in draft.judgments], attempts)
+        assert draft.outcome is expected
+        assert draft.outcome is not Outcome.APPROVE
+        validate_draft(draft, dossier, coverage, risk, reader)
