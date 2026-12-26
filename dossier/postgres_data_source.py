@@ -60,8 +60,7 @@ class PostgresDataSource(ClaimDataSource):
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    SELECT claim_id, incident_date, incident_type, damage_description,
-                           repair_estimate_usd
+                    SELECT claim_id, incident_date, incident_type, repair_estimate_usd, claim_status
                     FROM claims
                     WHERE claim_id <> %s
                       AND (policy_id = %s OR vehicle_vin = %s)
@@ -77,8 +76,8 @@ class PostgresDataSource(ClaimDataSource):
                 claim_id=row[0],
                 incident_date=row[1],
                 incident_type=row[2],
-                damage_summary=row[3][:200],
-                repair_estimate_usd=row[4],
+                repair_estimate_usd=row[3],
+                outcome=row[4],
             )
             if row[0]:
                 sibling = self.get_claim(row[0])

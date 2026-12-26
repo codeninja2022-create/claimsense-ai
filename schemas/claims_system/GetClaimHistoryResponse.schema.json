@@ -18,11 +18,6 @@
           "title": "Incident Type",
           "type": "string"
         },
-        "damage_summary": {
-          "maxLength": 200,
-          "title": "Damage Summary",
-          "type": "string"
-        },
         "repair_estimate_usd": {
           "anyOf": [
             {
@@ -34,17 +29,31 @@
             }
           ],
           "title": "Repair Estimate Usd"
+        },
+        "outcome": {
+          "$ref": "#/$defs/ClaimStatus"
         }
       },
       "required": [
         "claim_id",
         "incident_date",
         "incident_type",
-        "damage_summary",
-        "repair_estimate_usd"
+        "repair_estimate_usd",
+        "outcome"
       ],
       "title": "ClaimHistoryItem",
       "type": "object"
+    },
+    "ClaimStatus": {
+      "enum": [
+        "Pending Review",
+        "Under Investigation",
+        "Escalated",
+        "Approved",
+        "Denied"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
     }
   },
   "additionalProperties": false,

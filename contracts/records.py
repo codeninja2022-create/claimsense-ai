@@ -118,8 +118,8 @@ class ClaimHistoryItem(Strict):
     claim_id: ClaimId
     incident_date: date
     incident_type: str
-    damage_summary: str = Field(max_length=200)
     repair_estimate_usd: Money
+    outcome: ClaimStatus                # legacy label, not ground truth
 
 
 # ---------- Document store ----------

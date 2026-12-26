@@ -36,16 +36,16 @@ def facts(claim_id: str):
                 claim_id=sibling.claim_id,
                 incident_date=sibling.incident_date,
                 incident_type=sibling.incident_type,
-                damage_summary=sibling.damage_description[:200],
                 repair_estimate_usd=sibling.repair_estimate_usd,
+                outcome=sibling.claim_status,
             ))
         elif sibling.vehicle_vin == claim.vehicle_vin:
             same_vin.append(ClaimHistoryItem(
                 claim_id=sibling.claim_id,
                 incident_date=sibling.incident_date,
                 incident_type=sibling.incident_type,
-                damage_summary=sibling.damage_description[:200],
                 repair_estimate_usd=sibling.repair_estimate_usd,
+                outcome=sibling.claim_status,
             ))
     history = GetClaimHistoryResponse(
         claim_id=claim.claim_id,

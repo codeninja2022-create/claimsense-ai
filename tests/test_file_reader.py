@@ -40,8 +40,8 @@ def fake_dossier(claim_id: str):
                 claim_id=sibling.claim_id,
                 incident_date=sibling.incident_date,
                 incident_type=sibling.incident_type,
-                damage_summary=sibling.damage_description[:200],
                 repair_estimate_usd=sibling.repair_estimate_usd,
+                outcome=sibling.claim_status,
             ),),
             same_vin_other_policy=tuple(),
         )
@@ -53,8 +53,8 @@ def fake_dossier(claim_id: str):
                 claim_id=sibling.claim_id,
                 incident_date=sibling.incident_date,
                 incident_type=sibling.incident_type,
-                damage_summary=sibling.damage_description[:200],
                 repair_estimate_usd=sibling.repair_estimate_usd,
+                outcome=sibling.claim_status,
             ),),
             same_vin_other_policy=tuple(),
         )

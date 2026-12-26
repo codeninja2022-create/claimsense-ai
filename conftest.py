@@ -53,3 +53,9 @@ os.environ["DATABASE_URL"] = TEST_URL
 from db.migrate import migrate  # noqa: E402  (reads DATABASE_URL at call time)
 
 migrate()
+
+os.environ.setdefault("MCP_DB_PASSWORD", "claimsense_mcp_dev")
+os.environ.setdefault("APP_DB_PASSWORD", "claimsense_app_dev")
+from scripts.set_role_passwords import set_passwords  # noqa: E402
+
+set_passwords()
