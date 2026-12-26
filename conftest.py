@@ -49,6 +49,8 @@ if "test" not in _dbname(TEST_URL) or _dbname(TEST_URL) == _dbname(DEV_URL):
     )
 _ensure_database(TEST_URL)
 os.environ["DATABASE_URL"] = TEST_URL
+# The API would otherwise resume stuck runs left in the test database whenever a test starts it.
+os.environ.setdefault("SWEEP_STUCK_ON_STARTUP", "0")
 
 from db.migrate import migrate  # noqa: E402  (reads DATABASE_URL at call time)
 
