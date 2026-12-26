@@ -15,5 +15,37 @@ services:
       timeout: 5s
       retries: 20
 
+  # One-shot: apply migrations and load the fixtures, then exit. The API waits for it.
+  setup:
+    build: .
+    image: claimsense-api
+    command: sh -c "python -m db.migrate && python -m api.claimsense_api.ingest"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-claimsense}:${POSTGRES_PASSWORD:-claimsense}@postgres:5432/${POSTGRES_DB:-claimsense}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: claimsense-api
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-claimsense}:${POSTGRES_PASSWORD:-claimsense}@postgres:5432/${POSTGRES_DB:-claimsense}
+      APP_ENV: local
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
+
 volumes:
   claimsense_pgdata:

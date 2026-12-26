@@ -1,4 +1,14 @@
-.PHONY: db-up migrate ingest report-relations api dossier corpus corpus-db check-policy-mappings test
+.PHONY: up down resume-stuck db-up migrate ingest report-relations api dossier corpus corpus-db check-policy-mappings test
+
+# One command: Postgres, migrations + fixtures, API on :8000, dashboard on :5173.
+up:
+	docker compose up -d --build
+
+down:
+	docker compose down
+
+resume-stuck:
+	PYTHONPATH=. python -m claim_agents.orchestrator --resume-stuck
 
 db-up:
 	docker compose up -d postgres
