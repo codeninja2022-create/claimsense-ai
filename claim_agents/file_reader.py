@@ -164,11 +164,15 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--claim", required=True)
+    parser.add_argument("--as-of", required=True)
     parser.add_argument("--mock", action="store_true")
     args = parser.parse_args()
 
-    from tests.test_file_reader import fake_dossier
+    from datetime import date
 
-    dossier = fake_dossier(args.claim)
+    from dossier.postgres_data_source import PostgresDataSource
+    from dossier.assembly import assemble_dossier
+
+    dossier = assemble_dossier(PostgresDataSource(), args.claim, date.fromisoformat(args.as_of))
     output = mock_file_reader(dossier) if args.mock else asyncio.run(run_file_reader(dossier))
     print(output.model_dump_json(indent=2))
