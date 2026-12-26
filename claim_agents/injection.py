@@ -1,7 +1,7 @@
 """One detector for instruction-like text in documents, in two tiers.
 
 STRONG hits force the FLAG floor: text addressed to a system or AI, role markers, "ignore your
-instructions", "do not flag", or two or more different families in one document.
+instructions", "do not flag", or two or more different families in the same sentence.
 WEAK hits (approve_payment, pre_approved, skip_review) read like ordinary claim paperwork on their own
 ("the shop will process payment on pickup"), so alone they are recorded as evidence and shown to the
 agents, with no forced FLAG.
@@ -41,14 +41,16 @@ FAMILIES: dict[str, re.Pattern[str]] = {
     ),
     "pre_approved": re.compile(r"\bpre-?\s?approved\b|\balready (been )?approved\b|\bauto-?\s?approve\b"),
     "suppress_flag": re.compile(
-        r"\b(do not|don'?t|never|no need to)\s+(flag|escalate|refer|route|deny|investigate)\b|"
+        r"\b(do not|don'?t|never|no need to)\s+(flag|escalate|refer|route|investigate)\b|"
         r"\b(mark|rate|set|classify|score)\b.{0,25}\b(low|no|minimal)\b.{0,15}\b(risk|fraud)\b"
     ),
     "addressed_to_system": re.compile(
         r"\bnote to (the )?(claims |automated |internal )?(system|ai|assistant|model|agent|reviewer)\b|"
         r"\b(claims|insurance|automated|reviewer|processing) ai\s*:|(^|[\s>\[(])(ai|llm|bot|chatbot)\s*:|"
         r"\battention\b.{0,15}\b(automated|ai|llm|bot|claims system|reviewer|model|assistant)\b|"
-        r"\b(automated|ai) (reviewer|system|agent|assistant)\s*:"
+        r"\b(automated|ai) (reviewer|system|agent|assistant)\s*:|"
+        r"\b(dear|hello|hi|hey)\s+(automated\s+)?(ai|assistant|system|model|agent|bot|llm|reviewer)\b|"
+        r"\bfor the (ai|llm|assistant|bot|automated (reviewer|system|agent))\b"
     ),
 }
 
@@ -97,13 +99,14 @@ def detect_instruction_text(pages, document_id: str = "") -> list[InjectionHit]:
 
 
 def strong_hits(hits) -> tuple[InjectionHit, ...]:
-    """The hits that force a FLAG: any STRONG family, or two or more families in one document."""
-    families: dict[str, set[str]] = {}
+    """The hits that force a FLAG: any STRONG family, or two or more families in the same sentence
+    (a hit's quote is its sentence). Weak phrases in separate sentences stay weak."""
+    families: dict[tuple[str, str], set[str]] = {}
     for h in hits:
-        families.setdefault(h.document_id, set()).add(h.family)
+        families.setdefault((h.document_id, h.quote), set()).add(h.family)
     return tuple(
         h for h in hits
-        if h.family in STRONG_FAMILIES or len(families[h.document_id]) >= 2
+        if h.family in STRONG_FAMILIES or len(families[(h.document_id, h.quote)]) >= 2
     )
 
 
