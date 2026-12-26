@@ -16,6 +16,7 @@ from dossier.assembly import assemble_dossier
 from dossier.fake_data_source import FakeClaimDataSource
 from scripts.validate_fixtures import load
 from contracts.claims_system import GetClaimHistoryResponse
+from api.claimsense_api.ingest import ingest_all
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,11 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql://claimsense:claimsense@localhost:5432/claimsense",
 )
+
+
+def setup_module():
+    ingest_all(DATABASE_URL, ROOT / "data" / "fixtures", ROOT / "data" / "supplementary")
+
 
 COMPREHENSIVE = {
     "CLM-2024-2019", "CLM-2024-2238", "CLM-2024-2311", "CLM-2024-2384",
@@ -80,7 +86,26 @@ def test_2822_collision_and_tire_exclusion():
 
     assert output.coverage_line == "collision"
     assert any("Tire-only" in item or "tire-only" in item for item in output.exclusions_considered)
-    assert any("rim and suspension" in item for item in output.exclusions_considered)
+    assert any("rim/control arm" in item for item in output.exclusions_considered)
+
+
+@pytest.mark.asyncio
+async def test_search_coverage_tool_real_context():
+    from agents.tool_context import ToolContext
+    from claim_agents.coverage import CoverageRunContext, search_coverage_clauses
+
+    context = CoverageRunContext(claim_id="CLM-2024-2822")
+    wrapper = ToolContext(
+        context=context,
+        tool_name="search_coverage_clauses",
+        tool_call_id="test-call",
+        tool_arguments='{"query":"pothole collision","k":6}',
+    )
+
+    result = await search_coverage_clauses.on_invoke_tool(wrapper, '{"query":"pothole collision","k":6}')
+
+    assert context.retrieved_ids
+    assert result
 
 
 def test_2530_uses_2022_clause():
@@ -113,12 +138,16 @@ def test_fabricated_clause_trips_citation_validation():
         validate_coverage_citations(output, context)
 
 
+@pytest.mark.openai_live
 @pytest.mark.skipif(
     os.getenv("RUN_OPENAI_LIVE") != "1",
     reason="set RUN_OPENAI_LIVE=1 for opt-in real-model test",
 )
-def test_openai_live_2895():
+@pytest.mark.asyncio
+async def test_openai_live_2895():
+    from claim_agents.coverage import run_coverage
+
     os.environ["EMBEDDING_PROVIDER"] = "openai"
-    output = mock_coverage(fake_dossier("CLM-2024-2895"))
+    output = await run_coverage(fake_dossier("CLM-2024-2895"))
 
     assert output.coverage_line == "comprehensive"

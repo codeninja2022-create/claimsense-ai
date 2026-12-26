@@ -11,15 +11,6 @@ from contracts.coverage import CoverageCitation, CoverageOutput
 from rag.search import search_clauses
 
 
-COMPREHENSIVE_TYPES = {
-    "hail damage", "flood damage", "theft recovery", "carjacking", "animal strike",
-    "garage fire", "vandalism", "storm damage",
-}
-COMPREHENSIVE_IDS = {"CLM-2024-2019", "CLM-2024-2238", "CLM-2024-2311",
-                     "CLM-2024-2384", "CLM-2024-2603", "CLM-2024-2895",
-                     "CLM-2024-2968", "CLM-2024-3114"}
-
-
 @dataclass
 class CoverageRunContext:
     claim_id: str
@@ -49,7 +40,12 @@ def normalize_quote(value: str) -> str:
 
 
 def coverage_line_for_claim(claim) -> str:
-    if str(claim.claim_id) in COMPREHENSIVE_IDS:
+    text = f"{claim.incident_type} {claim.incident_description}".lower()
+    comprehensive = (
+        "hail", "flood", "theft", "carjack", "animal", "deer", "fire",
+        "vandal", "keyed", "storm", "falling", "branch",
+    )
+    if any(token in text for token in comprehensive):
         return "comprehensive"
     return "collision"
 
@@ -84,11 +80,6 @@ def mock_coverage(dossier) -> CoverageOutput:
         matching = context.retrieved[0]
 
     exclusions = []
-    if str(claim.claim_id) == "CLM-2024-2822":
-        exclusions.append(
-            "Tire-only exclusion is not dispositive: the claim includes rim and suspension damage."
-        )
-
     citations = [
         {
             "source": "clause",
@@ -96,7 +87,7 @@ def mock_coverage(dossier) -> CoverageOutput:
             "quote": matching["text"],
         }
     ]
-    if str(claim.claim_id) == "CLM-2024-2822":
+    if "pothole" in f"{claim.incident_type} {claim.incident_description}".lower():
         period = next((hit for hit in context.retrieved if hit["clause_id"].startswith("CLS-PER")), None)
         if period:
             citations.append({
@@ -105,6 +96,11 @@ def mock_coverage(dossier) -> CoverageOutput:
                 "quote": period["text"],
             })
             exclusions.append("Policy-period wording is relevant to the outside-term issue.")
+    damage = claim.damage_description.lower()
+    if "tire" in damage and any(part in damage for part in ("rim", "suspension", "control arm", "quarter", "door", "bumper")):
+        exclusions.append(
+            "Tire-only exclusion is considered but not applicable: damage also includes rim/control arm or suspension damage."
+        )
 
     return CoverageOutput(
         claim_id=str(claim.claim_id),
@@ -133,8 +129,8 @@ def build_coverage_agent(model: str | None = None):
 
     @output_guardrail(name="coverage_citation_guardrail")
     async def citation_guardrail(ctx, agent, output):
-        context = getattr(ctx.context, "coverage_context", None)
-        if context is None:
+        context = ctx.context
+        if not isinstance(context, CoverageRunContext):
             return GuardrailFunctionOutput(output_info="missing coverage context", tripwire_triggered=True)
         try:
             validate_coverage_citations(output, context)
@@ -145,8 +141,9 @@ def build_coverage_agent(model: str | None = None):
     return Agent(
         name="Coverage",
         instructions=(
-            "Determine which coverage wording responds to the loss. Use search_clauses only "
-            "for policy wording. Claim purchase status is not a search criterion."
+            "Classify the loss from its wording and search policy coverage and exclusion wording "
+            "with search_clauses. Cite clause IDs with exact short quotes. Never decide policy "
+            "purchase status, payout or outcome."
         ),
         output_type=CoverageOutput,
         model=model or os.getenv("MODEL_LARGE", "gpt-4o"),
@@ -155,24 +152,21 @@ def build_coverage_agent(model: str | None = None):
     )
 
 
-async def run_coverage(dossier, query: str, model: str | None = None):
+async def run_coverage(dossier, model: str | None = None):
     from agents import OutputGuardrailTripwireTriggered, Runner
-    from types import SimpleNamespace
 
     context = CoverageRunContext(claim_id=str(dossier.claim.claim_id))
     agent = build_coverage_agent(model)
-    wrapper_context = SimpleNamespace(coverage_context=context)
     prompt = (
         dossier.model_dump_json(indent=2, exclude={"document_texts"})
-        + f"\n\nCoverage query: {query}"
     )
     try:
-        result = await Runner.run(agent, prompt, context=wrapper_context)
+        result = await Runner.run(agent, prompt, context=context)
     except OutputGuardrailTripwireTriggered as exc:
         result = await Runner.run(
             agent,
             f"{prompt}\n\nCorrect citation guardrail error: {exc}",
-            context=wrapper_context,
+            context=context,
         )
     validate_coverage_citations(result.final_output, context)
     return result.final_output
