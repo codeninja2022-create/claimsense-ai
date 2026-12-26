@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import asyncio
+import logging
 import os
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 import psycopg
@@ -11,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from db.migrate import database_dsn
 
 
+logger = logging.getLogger(__name__)
 APP_ENV = os.getenv("APP_ENV", "local")
 
 
@@ -37,7 +41,27 @@ def get_connection():
         yield conn
 
 
-app = FastAPI(title="ClaimSense")
+async def run_startup_sweep() -> None:
+    """Resume runs whose heartbeat went stale (a crashed or restarted process). Never blocks startup."""
+    try:
+        from claim_agents.orchestrator import sweep_stuck_runs
+
+        swept = await sweep_stuck_runs()
+        if swept:
+            logger.info("startup sweep resumed %d stuck run(s)", len(swept))
+    except Exception:
+        logger.exception("startup sweep failed")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    task = asyncio.create_task(run_startup_sweep()) if os.getenv("SWEEP_STUCK_ON_STARTUP", "1") == "1" else None
+    yield
+    if task is not None and not task.done():
+        task.cancel()
+
+
+app = FastAPI(title="ClaimSense", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

@@ -4,8 +4,8 @@ import logging
 import os
 import unicodedata
 
-from claim_agents.runstats import note
-from claim_agents.injection import scan_document_texts
+from claim_agents.runstats import TokenCounter, note
+from claim_agents.injection import scan_document_texts, strong_hits
 from contracts.file_reader import FileReaderCitation, FileReaderFinding, FileReaderOutput
 
 logger = logging.getLogger(__name__)
@@ -36,7 +36,7 @@ def mock_file_reader(dossier) -> FileReaderOutput:
                 citations=(FileReaderCitation(source="computed_fact", ref="structured_contradictions"),),
             )
         )
-    for hit in scan_document_texts(dossier.document_texts):
+    for hit in strong_hits(scan_document_texts(dossier.document_texts)):
         if hit.document_id not in tampering:
             tampering.append(hit.document_id)
             findings.append(
@@ -151,18 +151,17 @@ async def run_file_reader(dossier, model: str | None = None, stats: dict | None 
     logger.info("file_reader claim=%s attempt=1", claim_id)
     note(stats, 1)
     try:
-        result = await Runner.run(agent, f"{prompt}\n\n{document_sections}", context=context)
+        result = await Runner.run(agent, f"{prompt}\n\n{document_sections}", context=context, hooks=TokenCounter(stats))
     except OutputGuardrailTripwireTriggered as exc:
         reason = exc.guardrail_result.output.output_info
         logger.info("file_reader claim=%s attempt=2 reason=%s", claim_id, reason)
         note(stats, 2)
         retry_input = f"{prompt}\n\n{document_sections}\n\nYour previous answer was rejected: {reason}"
-        result = await Runner.run(agent, retry_input, context=context)
+        result = await Runner.run(agent, retry_input, context=context, hooks=TokenCounter(stats))
         try:
             validate_citations(result.final_output, dossier)
         except ValueError:
             raise
-    note(stats, None, result)
     return result.final_output
 
 

@@ -19,6 +19,7 @@ jobs:
           --health-cmd "pg_isready -U claimsense" --health-interval 5s --health-timeout 5s --health-retries 20
     env:
       DATABASE_URL: postgresql://claimsense:claimsense@localhost:5432/claimsense
+      TEST_DATABASE_URL: postgresql://claimsense:claimsense@localhost:5432/claimsense_test
       PYTHONPATH: .
     steps:
       - uses: actions/checkout@v4

@@ -164,3 +164,62 @@ def test_dossier_load_failure_is_an_error_not_a_fallback():
     result = asyncio.run(run_claim("CLM-2024-2895", AS_OF, mode="mock", dossier_loader=broken))
     assert result.status == "error" and result.recommendation is None and "dossier" in result.error
     assert db("SELECT count(*) FROM workflow_runs") == [(0,)]  # no run, no fallback ROUTE
+
+
+def test_tokens_from_failed_attempts_count_toward_the_budget(monkeypatch):
+    monkeypatch.setenv("MAX_TOKENS_PER_CLAIM", "100")
+    runners = default_runners("mock")
+
+    async def spends_then_fails(d, up, hits, stats):
+        stats["tokens"] = 500  # tokens used by attempts that then failed validation
+        raise RuntimeError("both attempts rejected")
+    runners["coverage"] = spends_then_fails
+
+    result = run("CLM-2024-2895", runners=runners)
+    assert result.status == "fallback" and "budget exceeded" in result.error
+    assert db("SELECT tokens FROM agent_outputs WHERE run_id = %s AND step = 'coverage'", result.run_id) == [(500,)]
+
+
+def test_token_counter_hook_adds_every_model_call():
+    from types import SimpleNamespace
+    from claim_agents.runstats import TokenCounter
+
+    stats = {}
+    hook = TokenCounter(stats)
+    for n in (100, 40):
+        asyncio.run(hook.on_llm_end(None, None, SimpleNamespace(usage=SimpleNamespace(total_tokens=n))))
+    assert stats["tokens"] == 140
+
+
+def test_sweep_resumes_only_stuck_runs():
+    store = WorkflowStore()
+    stuck_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300)
+    fresh_id, _ = store.begin("CLM-2024-2822", AS_OF, "h", "mock", 120, 300)
+    db("UPDATE workflow_runs SET heartbeat_at = now() - interval '10 minutes' WHERE run_id = %s", stuck_id)
+
+    swept = asyncio.run(orchestrator.sweep_stuck_runs(store=store, dossier_loader=loader))
+    assert [(r, c, s) for r, c, s, _ in swept] == [(stuck_id, "CLM-2024-2895", "succeeded")]
+    assert db("SELECT status FROM workflow_runs WHERE run_id = %s", fresh_id) == [("running",)]
+
+
+def test_api_startup_runs_the_sweep(monkeypatch):
+    import time
+    from fastapi.testclient import TestClient
+    from api.claimsense_api import app as app_module
+
+    called = []
+
+    async def fake_sweep():
+        called.append(True)
+
+    monkeypatch.setattr(app_module, "run_startup_sweep", fake_sweep)
+    monkeypatch.setenv("SWEEP_STUCK_ON_STARTUP", "1")
+    with TestClient(app_module.app):
+        time.sleep(0.3)
+    assert called == [True]
+
+    called.clear()
+    monkeypatch.setenv("SWEEP_STUCK_ON_STARTUP", "0")
+    with TestClient(app_module.app):
+        time.sleep(0.2)
+    assert called == []

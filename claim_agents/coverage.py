@@ -8,13 +8,13 @@ from dataclasses import dataclass, field
 
 from agents import RunContextWrapper, function_tool
 
-from claim_agents.runstats import note
+from claim_agents.runstats import TokenCounter, note
 from claim_agents.coverage_line import code_coverage_line
 from contracts.coverage import CoverageCitation, CoverageOutput
 from rag.search import search_clauses
 
 logger = logging.getLogger(__name__)
-PROMPT_VERSION = "coverage-2"  # bump when instructions or prompt layout change; part of the checkpoint hash
+PROMPT_VERSION = "coverage-3"  # bump when instructions or prompt layout change; part of the checkpoint hash
 
 
 def resolve_model(model: str | None = None) -> str:
@@ -143,7 +143,8 @@ def build_coverage_agent(model: str | None = None):
         instructions=(
             "Classify the loss from its wording and search policy coverage and exclusion wording "
             "with search_coverage_clauses. Cite clause IDs with quotes copied character for character from the "
-            "retrieved clause text. Never decide policy "
+            "retrieved clause text. List every clause ID you cite as a coverage-granting or exclusion clause in "
+            "responding_clauses; leave it empty only if no retrieved clause responds. Never decide policy "
             "purchase status, payout or outcome."
         ),
         output_type=CoverageOutput,
@@ -164,7 +165,7 @@ async def run_coverage(dossier, model: str | None = None, stats: dict | None = N
     logger.info("coverage claim=%s attempt=1", context.claim_id)
     note(stats, 1)
     try:
-        result = await Runner.run(agent, prompt, context=context)
+        result = await Runner.run(agent, prompt, context=context, hooks=TokenCounter(stats))
     except OutputGuardrailTripwireTriggered as exc:
         reason = exc.guardrail_result.output.output_info
         logger.info("coverage claim=%s attempt=2 reason=%s", context.claim_id, reason)
@@ -178,7 +179,7 @@ async def run_coverage(dossier, model: str | None = None, stats: dict | None = N
             "Search again with search_coverage_clauses and cite only clause IDs it returns, "
             "with exact quotes.",
             context=context,
+            hooks=TokenCounter(stats),
         )
-    note(stats, None, result)
     validate_coverage_citations(result.final_output, context)
     return result.final_output

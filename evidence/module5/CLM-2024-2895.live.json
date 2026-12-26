@@ -1,32 +1,32 @@
 {
   "status": "succeeded",
-  "run_id": "794c18f2-bbb4-4531-be03-a98641a7e57b",
+  "run_id": "86a791ad-0be9-4851-afdc-8973385afed5",
   "error": null,
   "steps": {
     "coverage": {
       "source": "ran",
       "attempts": 1,
-      "tokens": 4976
+      "tokens": 5646
     },
     "risk": {
       "source": "ran",
       "attempts": 1,
-      "tokens": 2504
+      "tokens": 2570
     },
     "file_reader": {
       "source": "ran",
       "attempts": 2,
-      "tokens": 2447
+      "tokens": 5311
     },
     "drafter": {
       "source": "ran",
-      "attempts": 1,
-      "tokens": 2346
+      "attempts": 2,
+      "tokens": 4825
     }
   },
   "recommendation": {
     "claim_id": "CLM-2024-2895",
-    "run_id": "794c18f2-bbb4-4531-be03-a98641a7e57b",
+    "run_id": "86a791ad-0be9-4851-afdc-8973385afed5",
     "generated_by": "model",
     "outcome": "APPROVE",
     "route_target": null,
@@ -68,62 +68,67 @@
       {
         "provenance": "model",
         "topic": "coverage",
-        "finding": "The claim for storm damage is covered under the comprehensive line due to the nature of the incident (falling object during a named storm), consistent with covered events in comprehensive clauses.",
+        "finding": "The claim involves storm damage with a fallen oak branch during a named storm, which damaged the vehicle. Comprehensive coverage includes damages from falling objects, as stated in clause 'CLS-CMP-002'. There are no specific exclusions related to named storms or falling objects identified in the policy search.",
         "confidence": "high",
         "citations": [
           {
             "source": "clause",
             "ref": "CLS-CMP-002",
             "quote": "Comprehensive coverage applies to direct accidental loss other than collision, including hail, flood, fire, theft, vandalism, falling objects, and animal contact, subject to exclusions and the declarations."
-          },
-          {
-            "source": "clause",
-            "ref": "CLS-CMP-004",
-            "quote": "Comprehensive glass or windshield loss is covered only as provided by this policy and is subject to the comprehensive deductible unless an endorsement states otherwise."
           }
         ]
       },
       {
         "provenance": "model",
         "topic": "documents",
-        "finding": "All required documents for the claim are present except for those pending OCR processing, such as the repair estimate.",
-        "confidence": "medium",
+        "finding": "All expected documents are accounted for according to the listings provided.",
+        "confidence": "high",
         "citations": [
           {
             "source": "document",
+            "ref": "DOC-00056",
+            "quote": "FNOL_FORM for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27."
+          },
+          {
+            "source": "document",
+            "ref": "DOC-00057",
+            "quote": "REPAIR_ESTIMATE for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27."
+          },
+          {
+            "source": "document",
             "ref": "DOC-00058",
-            "quote": "The repair estimate is USD 9200."
+            "quote": "POLICE_REPORT for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27."
           },
           {
             "source": "document",
             "ref": "DOC-00059",
-            "quote": "The incident is recorded as Storm damage: Fallen oak branch during named storm event damaged vehicle."
+            "quote": "WITNESS_STATEMENT for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27."
+          },
+          {
+            "source": "document",
+            "ref": "DOC-00060",
+            "quote": "DAMAGE_PHOTOS for claim CLM-2024-2895, policy POL-TXA-88000, incident 2024-01-27."
           }
         ]
       },
       {
         "provenance": "model",
         "topic": "fraud",
-        "finding": "Medium fraud concern due to significant repair estimate, but mitigated by zero prior claims computation and consistent incident description.",
-        "confidence": "medium",
+        "finding": "No indicators of fraudulent activity detected in the claim.",
+        "confidence": "high",
         "citations": [
           {
-            "source": "document",
-            "ref": "DOC-00057",
-            "quote": "The incident is recorded as Storm damage: Fallen oak branch during named storm event damaged vehicle. Damage described: Roof dents, windshield shattered, hood."
-          },
-          {
-            "source": "computed_fact",
-            "ref": "prior_claims_12mo_computed",
-            "quote": "0"
+            "source": "claim_field",
+            "ref": "injuries_reported",
+            "quote": "false"
           }
         ]
       },
       {
         "provenance": "model",
         "topic": "total_loss",
-        "finding": "The repair estimate is 37.55% of the vehicle's ACV, which is below the total loss threshold.",
-        "confidence": "high",
+        "finding": "The total loss threshold has not been exceeded, but the repair estimate is significant relative to the vehicle's ACV.",
+        "confidence": "medium",
         "citations": [
           {
             "source": "document",
@@ -134,10 +139,9 @@
       }
     ],
     "responding_clauses": [
-      "CLS-CMP-002",
-      "CLS-CMP-004"
+      "CLS-CMP-002"
     ],
-    "reasoning": "Comprehensive coverage applies due to storm damage from a falling object, aligning with policy clauses. No missing documents that prevent processing, and fraud risk is accounted for, with no previous claims mitigating concerns.",
+    "reasoning": "The claim is approved because the vehicle damage due to a storm involves a fallen object, which is covered under the comprehensive policy. All required documents are available, no fraudulent activity is detected, and although the repair cost is significant, it does not exceed the total loss threshold.",
     "payout": {
       "provenance": "code",
       "basis": "repair",

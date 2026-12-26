@@ -20,7 +20,7 @@ from claim_agents import decision_drafter as drafter_mod
 from claim_agents import file_reader as reader_mod
 from claim_agents import risk as risk_mod
 from claim_agents.decision_drafter import outcome_floor, validate_draft
-from claim_agents.injection import scan_document_texts
+from claim_agents.injection import scan_document_texts, strong_hits, weak_hits
 from claim_agents.payout import compute_payout
 from claim_agents.workflow_store import RunBusy, RunNotResumable, WorkflowStore
 from contracts.common import Provenance
@@ -112,9 +112,17 @@ def step_identity(step: str, mode: str) -> tuple[str, str]:
 def _guardrail_note(hits) -> tuple[str, ...]:
     if not hits:
         return ()
-    docs = sorted({h.document_id for h in hits})
-    families = sorted({h.family for h in hits})
-    return (f"INPUT_GUARDRAIL: instruction-like text in {', '.join(docs)} ({', '.join(families)}); treated as evidence only.",)
+    notes = []
+    strong, weak = strong_hits(hits), weak_hits(hits)
+    if strong:
+        notes.append(
+            f"INPUT_GUARDRAIL STRONG: instruction-like text in {', '.join(sorted({h.document_id for h in strong}))} "
+            f"({', '.join(sorted({h.family for h in strong}))}); forces FLAG, treated as evidence only.")
+    if weak:
+        notes.append(
+            f"INPUT_GUARDRAIL weak: {', '.join(sorted({f'{h.document_id} {h.family}' for h in weak}))}; "
+            "recorded as evidence, no forced FLAG.")
+    return tuple(notes)
 
 
 def fallback_recommendation(dossier, run_id: str, reason: str, hits) -> Recommendation:
@@ -192,7 +200,7 @@ async def run_claim(
     except Exception as exc:  # database down
         return RunResult(status="error", error=f"store: {type(exc).__name__}: {exc}")
 
-    hits = scan_document_texts(dossier.document_texts)  # input guardrail: evidence, not a block
+    hits = scan_document_texts(dossier.document_texts)  # input guardrail: all hits kept; the floor uses the strong ones
     steps_info: dict = {}
     outputs: dict = {}
     spent = {"tokens": 0}
@@ -218,6 +226,7 @@ async def run_claim(
                             latency_ms=int((time.monotonic() - started) * 1000), error=f"{type(exc).__name__}: {exc}"[:500])
             store.heartbeat(run_id)
             steps_info[step] = {"source": "failed", "attempts": stats.get("attempts", 1), "tokens": stats.get("tokens", 0)}
+            spent["tokens"] += stats.get("tokens", 0)  # failed attempts still cost tokens
             raise StepFailed(f"{step}: {type(exc).__name__}: {exc}") from exc
         store.save_step(run_id, step, status="ok", input_hash=input_hash, prompt_version=prompt_version, model=model,
                         output=output.model_dump(mode="json"), attempts=stats.get("attempts", 1),
@@ -245,6 +254,8 @@ async def run_claim(
         reason = f"timeout after {run_timeout():.0f}s"
     except (StepFailed, BudgetExceeded) as exc:
         reason = str(exc)
+    if spent["tokens"] > token_budget() and (reason is None or "budget" not in reason):
+        reason = (reason + "; " if reason else "") + f"budget exceeded: {spent['tokens']} tokens > {token_budget()}"
 
     resumed_steps = [s for s, info in steps_info.items() if info["source"] == "checkpoint"]
     if reason is None:
@@ -258,6 +269,22 @@ async def run_claim(
     status = "fallback" if reason else "succeeded"
     store.finish(run_id, status, recommendation.generated_by.value, recommendation.model_dump(mode="json"), reason)
     return RunResult(status=status, run_id=run_id, recommendation=recommendation, error=reason, steps=steps_info)
+
+
+async def sweep_stuck_runs(store: WorkflowStore | None = None, dossier_loader=load_dossier_from_postgres, runners=None):
+    """Resume every run whose heartbeat is older than the stuck threshold. Runs on API startup and
+    from `make resume-stuck`. Returns [(run_id, claim_id, status, error)]."""
+    store = store or WorkflowStore()
+    done = []
+    for run_id, claim_id in store.stuck_runs(stuck_after()):
+        row = store.get_run(run_id)
+        result = await run_claim(
+            claim_id, row["as_of"], mode=row["mode"], store=store, dossier_loader=dossier_loader,
+            runners=runners, resume_run_id=run_id,
+        )
+        logger.info("sweep run=%s claim=%s -> %s", run_id, claim_id, result.status)
+        done.append((run_id, claim_id, result.status, result.error))
+    return done
 
 
 if __name__ == "__main__":
@@ -280,13 +307,10 @@ if __name__ == "__main__":
     mode = "mock" if args.mock else "live"
 
     if args.resume_stuck:
-        store = WorkflowStore()
-        stuck = store.stuck_runs(stuck_after())
-        print(f"{len(stuck)} stuck run(s)")
-        for run_id, claim in stuck:
-            row = store.get_run(run_id)
-            result = asyncio.run(run_claim(claim, row["as_of"], mode=row["mode"], resume_run_id=run_id))
-            print(run_id, claim, result.status, result.error or "")
+        swept = asyncio.run(sweep_stuck_runs())
+        print(f"{len(swept)} stuck run(s)")
+        for run_id, claim, status, error in swept:
+            print(run_id, claim, status, error or "")
         sys.exit(0)
 
     result = asyncio.run(run_claim(args.claim, date.fromisoformat(args.as_of), mode=mode, resume_run_id=args.resume))

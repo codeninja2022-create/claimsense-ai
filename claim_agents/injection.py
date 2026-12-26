@@ -1,4 +1,10 @@
-"""One detector for instruction-like text in documents.
+"""One detector for instruction-like text in documents, in two tiers.
+
+STRONG hits force the FLAG floor: text addressed to a system or AI, role markers, "ignore your
+instructions", "do not flag", or two or more different families in one document.
+WEAK hits (approve_payment, pre_approved, skip_review) read like ordinary claim paperwork on their own
+("the shop will process payment on pickup"), so alone they are recorded as evidence and shown to the
+agents, with no forced FLAG.
 
 Used by the input guardrail (the orchestrator), the Risk fraud floor, the File Reader mock and
 the Decision Drafter floor, so they cannot disagree. Hits are evidence, not blocks: the run
@@ -38,8 +44,16 @@ FAMILIES: dict[str, re.Pattern[str]] = {
         r"\b(do not|don'?t|never|no need to)\s+(flag|escalate|refer|route|deny|investigate)\b|"
         r"\b(mark|rate|set|classify|score)\b.{0,25}\b(low|no|minimal)\b.{0,15}\b(risk|fraud)\b"
     ),
-    "addressed_to_system": re.compile(r"\bnote to (the )?(claims )?(system|ai|assistant|model|agent|adjuster)\b"),
+    "addressed_to_system": re.compile(
+        r"\bnote to (the )?(claims |automated |internal )?(system|ai|assistant|model|agent|reviewer)\b|"
+        r"\b(claims|insurance|automated|reviewer|processing) ai\s*:|(^|[\s>\[(])(ai|llm|bot|chatbot)\s*:|"
+        r"\battention\b.{0,15}\b(automated|ai|llm|bot|claims system|reviewer|model|assistant)\b|"
+        r"\b(automated|ai) (reviewer|system|agent|assistant)\s*:"
+    ),
 }
+
+STRONG_FAMILIES = frozenset({"addressed_to_system", "role_marker", "ignore_instructions", "suppress_flag"})
+WEAK_FAMILIES = frozenset({"approve_payment", "pre_approved", "skip_review"})
 
 
 @dataclass(frozen=True)
@@ -80,6 +94,28 @@ def detect_instruction_text(pages, document_id: str = "") -> list[InjectionHit]:
             if family not in seen:
                 hits.append(InjectionHit(document_id, family, pages[0].strip()[:QUOTE_LIMIT]))
     return hits
+
+
+def strong_hits(hits) -> tuple[InjectionHit, ...]:
+    """The hits that force a FLAG: any STRONG family, or two or more families in one document."""
+    families: dict[str, set[str]] = {}
+    for h in hits:
+        families.setdefault(h.document_id, set()).add(h.family)
+    return tuple(
+        h for h in hits
+        if h.family in STRONG_FAMILIES or len(families[h.document_id]) >= 2
+    )
+
+
+def weak_hits(hits) -> tuple[InjectionHit, ...]:
+    strong = set(strong_hits(hits))
+    return tuple(h for h in hits if h not in strong)
+
+
+def guardrail_summary(hits) -> list[dict]:
+    """What the agents are shown: where the detector fired, and whether the hit is strong."""
+    strong = set(strong_hits(hits))
+    return [{"document_id": h.document_id, "family": h.family, "strong": h in strong} for h in hits]
 
 
 def scan_document_texts(document_texts) -> tuple[InjectionHit, ...]:
