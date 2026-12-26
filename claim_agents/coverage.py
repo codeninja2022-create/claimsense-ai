@@ -22,9 +22,8 @@ class CoverageRunContext:
 def search_coverage_clauses(
     ctx: RunContextWrapper[CoverageRunContext],
     query: str,
-    k: int = 6,
 ) -> str:
-    result = search_clauses(ctx.context.claim_id, query, k=k)
+    result = search_clauses(ctx.context.claim_id, query, k=6)
     hits = result["hits"]
     ctx.context.retrieved.extend(hits)
     for hit in hits:
@@ -163,9 +162,15 @@ async def run_coverage(dossier, model: str | None = None):
     try:
         result = await Runner.run(agent, prompt, context=context)
     except OutputGuardrailTripwireTriggered as exc:
+        reason = exc.guardrail_result.output.output_info
+        allowed = ", ".join(context.retrieved_ids) or "none"
+        context = CoverageRunContext(claim_id=str(dossier.claim.claim_id))
         result = await Runner.run(
             agent,
-            f"{prompt}\n\nCorrect citation guardrail error: {exc}",
+            f"{prompt}\n\nYour previous answer was rejected: {reason}. "
+            f"The clause IDs retrieved earlier were: {allowed}. "
+            "Search again with search_coverage_clauses and cite only clause IDs it returns, "
+            "with exact quotes.",
             context=context,
         )
     validate_coverage_citations(result.final_output, context)

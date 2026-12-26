@@ -99,10 +99,10 @@ async def test_search_coverage_tool_real_context():
         context=context,
         tool_name="search_coverage_clauses",
         tool_call_id="test-call",
-        tool_arguments='{"query":"pothole collision","k":6}',
+        tool_arguments='{"query":"pothole collision"}',
     )
 
-    result = await search_coverage_clauses.on_invoke_tool(wrapper, '{"query":"pothole collision","k":6}')
+    result = await search_coverage_clauses.on_invoke_tool(wrapper, '{"query":"pothole collision"}')
 
     assert context.retrieved_ids
     assert result
