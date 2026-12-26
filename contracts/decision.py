@@ -27,6 +27,7 @@ class RouteTarget(str, Enum):
     TOTAL_LOSS_DESK = "total_loss_desk"
     BODILY_INJURY_DESK = "bodily_injury_desk"
     LIABILITY_DESK = "liability_desk"
+    COVERAGE_REVIEW = "coverage_review"      # Coverage's line is "none" or disagrees with the code mapping
     DOCUMENTS_OUTSTANDING = "documents_outstanding"
     MANUAL_REVIEW = "manual_review"          # the only target the deterministic fallback may use
 

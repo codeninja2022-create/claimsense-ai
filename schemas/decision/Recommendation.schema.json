@@ -377,6 +377,7 @@
         "total_loss_desk",
         "bodily_injury_desk",
         "liability_desk",
+        "coverage_review",
         "documents_outstanding",
         "manual_review"
       ],

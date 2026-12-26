@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 from agents import RunContextWrapper, function_tool
 
+from claim_agents.coverage_line import code_coverage_line
 from contracts.coverage import CoverageCitation, CoverageOutput
 from rag.search import search_clauses
 
@@ -41,19 +42,8 @@ def normalize_quote(value: str) -> str:
     return " ".join(value.split())
 
 
-def coverage_line_for_claim(claim) -> str:
-    text = f"{claim.incident_type} {claim.incident_description}".lower()
-    comprehensive = (
-        "hail", "flood", "theft", "carjack", "animal", "deer", "fire",
-        "vandal", "keyed", "storm", "falling", "branch",
-    )
-    if any(token in text for token in comprehensive):
-        return "comprehensive"
-    return "collision"
-
-
 def query_for_claim(claim) -> str:
-    if coverage_line_for_claim(claim) == "comprehensive":
+    if code_coverage_line(claim) == "comprehensive":
         return f"{claim.incident_type} comprehensive coverage"
     return f"{claim.incident_type} collision coverage"
 
@@ -67,7 +57,7 @@ def mock_coverage(dossier) -> CoverageOutput:
         if hit["clause_id"] not in context.retrieved_ids:
             context.retrieved_ids.append(hit["clause_id"])
 
-    line = coverage_line_for_claim(claim)
+    line = code_coverage_line(claim)
     if line == "comprehensive":
         matching = next(
             (hit for hit in context.retrieved if hit["clause_id"].startswith("CLS-CMP")),

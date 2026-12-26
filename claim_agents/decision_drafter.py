@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from types import SimpleNamespace
 
+from claim_agents.coverage_line import code_coverage_line
 from claim_agents.file_reader import normalize_quote
 from claim_agents.risk import LEGACY_CLAIM_FIELDS, LEGACY_FACT_FIELDS, fraud_contradictions
 from contracts.decision import Citation, DraftDecision, Judgment, Outcome, RouteTarget
@@ -28,20 +29,23 @@ class Floor:
     fact_refs: tuple[str, ...]
 
 
-def outcome_floor(facts, coverage, risk, file_reader) -> Floor:
+def outcome_floor(dossier, coverage, risk, file_reader) -> Floor:
     """Precedence DENY > FLAG > ROUTE > APPROVE, from code facts and agent signals only."""
-    line = coverage.coverage_line
+    facts = dossier.facts
+    code_line = code_coverage_line(dossier.claim)
     carried = {"collision": facts.collision_carried, "comprehensive": facts.comprehensive_carried}
+    # Coverage's line counts only when it agrees with the deterministic mapping.
+    coverage_unresolved = coverage.coverage_line == "none" or coverage.coverage_line != code_line
     if not facts.in_force_on_incident_date:
         return Floor(
             Outcome.DENY, None,
             (f"The policy was not in force on the incident date ({facts.days_outside_term} days outside the term).",),
             ("in_force_on_incident_date", "days_outside_term"),
         )
-    if line == "none" or not carried[line]:
+    if not coverage_unresolved and not carried[code_line]:
         return Floor(
             Outcome.DENY, None,
-            (f"The policy does not carry the {line} coverage this loss falls under.",),
+            (f"The policy does not carry the {code_line} coverage this loss falls under.",),
             ("collision_carried", "comprehensive_carried"),
         )
     if risk.fraud.level == "high" or file_reader.tampering_signals:
@@ -52,9 +56,19 @@ def outcome_floor(facts, coverage, risk, file_reader) -> Floor:
     if risk.injury.level == "high":
         return Floor(Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK, ("Injury exposure is high.",), ())
     if risk.total_loss.level == "high":
+        if facts.exceeds_total_loss_threshold:
+            return Floor(
+                Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK,
+                ("Repair-to-ACV ratio is at or above the total-loss threshold.",), ("exceeds_total_loss_threshold",),
+            )
         return Floor(
             Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK,
-            ("Repair-to-ACV ratio is at or above the total-loss threshold.",), ("exceeds_total_loss_threshold",),
+            ("Risk raised total-loss exposure from document evidence.",), (),
+        )
+    if coverage_unresolved:
+        return Floor(
+            Outcome.ROUTE, RouteTarget.COVERAGE_REVIEW,
+            (f"Coverage line {coverage.coverage_line!r} is not confirmed by the code mapping ({code_line!r}).",), (),
         )
     if facts.documents_missing:
         return Floor(
@@ -85,7 +99,7 @@ def _citations_from(items) -> list[Citation]:
 def mock_draft(dossier, coverage, risk, file_reader) -> DraftDecision:
     """The mock returns exactly the floor. No claim IDs, no model."""
     facts = dossier.facts
-    floor = outcome_floor(facts, coverage, risk, file_reader)
+    floor = outcome_floor(dossier, coverage, risk, file_reader)
     clause_cites = _citations_from(c for c in coverage.citations if c.source == "clause")[:2]
     judgments = [Judgment(
         topic="coverage",
@@ -139,7 +153,7 @@ def validate_draft(draft: DraftDecision, dossier, coverage, risk, file_reader) -
     claim, facts = dossier.claim, dossier.facts
     if draft.claim_id != str(claim.claim_id):
         raise ValueError(f"claim_id mismatch: {draft.claim_id}")
-    floor = outcome_floor(facts, coverage, risk, file_reader)
+    floor = outcome_floor(dossier, coverage, risk, file_reader)
 
     # Outcome: at the floor, or an escalation to FLAG (never DENY) backed by a fraud judgment.
     if draft.outcome is not floor.outcome:
@@ -159,7 +173,7 @@ def validate_draft(draft: DraftDecision, dossier, coverage, risk, file_reader) -
     if draft.outcome is Outcome.ROUTE and draft.route_target is not floor.route_target:
         raise ValueError(
             f"route_target must be {floor.route_target.value if floor.route_target else None} "
-            "(priority: bodily_injury_desk, total_loss_desk, documents_outstanding)"
+            "(priority: bodily_injury_desk, total_loss_desk, coverage_review, documents_outstanding)"
         )
     if draft.outcome is Outcome.APPROVE and draft.coverage_line != coverage.coverage_line:
         raise ValueError("APPROVE coverage_line must match the Coverage output")
@@ -246,7 +260,7 @@ def build_drafter_agent(model: str | None = None):
 def drafter_prompt(dossier, coverage, risk, file_reader) -> str:
     facts = dossier.facts.model_dump(mode="json", exclude=LEGACY_FACT_FIELDS)
     facts["structured_contradictions"] = list(fraud_contradictions(dossier))
-    floor = outcome_floor(dossier.facts, coverage, risk, file_reader)
+    floor = outcome_floor(dossier, coverage, risk, file_reader)
     payload = {
         "claim_id": str(dossier.claim.claim_id),
         "facts": facts,

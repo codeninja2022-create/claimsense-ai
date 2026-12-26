@@ -6,6 +6,7 @@ import pytest
 
 from api.claimsense_api.ingest import ingest_all
 from claim_agents.coverage import mock_coverage
+from claim_agents.coverage_line import code_coverage_line
 from claim_agents.decision_drafter import mock_draft, run_drafter, validate_draft
 from claim_agents.file_reader import mock_file_reader
 from claim_agents.risk import mock_risk
@@ -62,6 +63,39 @@ def test_total_loss_routes_to_total_loss_desk_when_injury_is_not_high():
 
     assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK)
     validate_draft(draft, dossier, coverage, risk, reader)
+
+
+def test_line_not_carried_denies_only_when_coverage_agrees_with_code_mapping():
+    dossier, coverage, risk, reader = chain("CLM-2024-2019")  # code line comprehensive, not carried
+    assert code_coverage_line(dossier.claim) == coverage.coverage_line == "comprehensive"
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert draft.outcome is Outcome.DENY
+    validate_draft(draft, dossier, coverage, risk, reader)
+
+
+@pytest.mark.parametrize("claim_id, wrong_line", [("CLM-2024-2019", "collision"), ("CLM-2024-2019", "none"), ("CLM-2024-2895", "collision")])
+def test_coverage_disagreeing_with_code_routes_to_coverage_review_never_denies(claim_id, wrong_line):
+    dossier, coverage, risk, reader = chain(claim_id)
+    coverage = coverage.model_copy(update={"coverage_line": wrong_line})
+    draft = mock_draft(dossier, coverage, risk, reader)
+
+    assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.COVERAGE_REVIEW)
+    validate_draft(draft, dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="DENY is code-only"):
+        validate_draft(redraft(draft, outcome="DENY", route_target=None), dossier, coverage, risk, reader)
+
+
+def test_total_loss_reason_is_honest_when_threshold_not_exceeded():
+    dossier, coverage, risk, reader = chain("CLM-2024-2895")
+    assert not dossier.facts.exceeds_total_loss_threshold
+    risk = risk.model_copy(update={"total_loss": risk.total_loss.model_copy(update={"level": "high"})})
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert draft.route_target is RouteTarget.TOTAL_LOSS_DESK
+    assert "document evidence" in draft.reasoning and "threshold" not in draft.reasoning
+
+    dossier, coverage, risk, reader = chain("CLM-2024-1946")
+    risk = risk.model_copy(update={"injury": risk.injury.model_copy(update={"level": "low"})})
+    assert "at or above the total-loss threshold" in mock_draft(dossier, coverage, risk, reader).reasoning
 
 
 def test_deny_still_carries_fraud_judgment_when_fraud_high_or_injection_present():
