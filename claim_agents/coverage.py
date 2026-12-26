@@ -28,9 +28,14 @@ def mock_coverage(dossier, retrieval: dict[str, object]) -> CoverageOutput:
         return CoverageOutput(claim_id=str(claim.claim_id), findings=(finding,), retrieved_ids=retrieved_ids)
 
     if facts.collision_carried:
-        clause = next((hit for hit in hits if "collision" in hit["coverage_lines"]), None)
-        if clause is None:
-            clause = next((hit for hit in hits if hit["kind"] in {"insuring_agreement", "definition"}), hits[0])
+        clause = next(
+            (
+                hit for hit in hits
+                if "collision" in f"{hit['title']} {hit['text']}".lower()
+                or hit["kind"] in {"insuring_agreement", "definition"}
+            ),
+            hits[0],
+        )
         finding = CoverageFinding(
             coverage_line="collision",
             status="applies",
