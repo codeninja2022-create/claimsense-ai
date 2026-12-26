@@ -45,6 +45,13 @@ Entries marked *(draft: rewrite in my words)* were drafted with Claude and still
 - **Owner:** Dhanya
 - **Revisit when:** Bedrock access is granted.
 
+## 2026-12-26 · D-005 · Risk Assessor: levels, one-directional guardrails, no legacy fields
+- **Decision:** the Risk Assessor returns low/medium/high for fraud, injury and total loss, dossier only, on MODEL_SMALL. Code guardrails run one way: total loss must be high when the code threshold flag is true; injury cannot be low when injuries are reported; fraud cannot be low when a document contains instruction-like text. Below the threshold, total loss above low needs a document citation. `prior_claims_12mo_legacy`, `fraud_risk_score` and `claim_status` are never used for a level, shown to the model, or citable; fraud counts repeat claims from `prior_claims_12mo_computed` only. The mock cannot return total-loss "medium" (it has no document judgment to cite).
+- **Why:** code owns facts, so the model may raise a level on evidence but cannot lower one that code has established. The first live run on the ADV-01 injection claim rated fraud low, so the fraud rule was added after that failure.
+- **Alternatives considered:** a numeric score (rejected: false precision); passing File Reader output in (rejected: keeps 4.3 independently testable).
+- **Owner:** FDE
+- **Revisit when:** the 150-case evals show the levels are miscalibrated.
+
 ## 2026-12-03 · D-004 · Milestone 2 design decisions *(draft: rewrite in my words)*
 See `docs/DECISIONS_M2.md` for the eight Week 2 entries (in-force from dates, fixed agent order, code computes payout, fallback only routes, identical 403, pgvector in Postgres, total-loss threshold as config, pricing model).
 
