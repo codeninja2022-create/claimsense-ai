@@ -14,7 +14,7 @@ from contracts.coverage import CoverageCitation, CoverageOutput
 from rag.search import search_clauses
 
 logger = logging.getLogger(__name__)
-PROMPT_VERSION = "coverage-1"  # bump when instructions or prompt layout change; part of the checkpoint hash
+PROMPT_VERSION = "coverage-2"  # bump when instructions or prompt layout change; part of the checkpoint hash
 
 
 def resolve_model(model: str | None = None) -> str:
@@ -119,7 +119,9 @@ def validate_coverage_citations(output: CoverageOutput, context: CoverageRunCont
                 raise ValueError(f"Cited clause not retrieved: {citation.ref}")
             if citation.quote is not None:
                 if normalize_quote(citation.quote) not in normalize_quote(str(hits[citation.ref]["text"])):
-                    raise ValueError(f"Citation quote not exact: {citation.ref}")
+                    raise ValueError(
+                        f"Citation quote not exact: {citation.ref}. The exact clause text is: {str(hits[citation.ref]['text'])[:400]!r}"
+                    )
 
 
 def build_coverage_agent(model: str | None = None):
@@ -140,7 +142,8 @@ def build_coverage_agent(model: str | None = None):
         name="Coverage",
         instructions=(
             "Classify the loss from its wording and search policy coverage and exclusion wording "
-            "with search_clauses. Cite clause IDs with exact short quotes. Never decide policy "
+            "with search_coverage_clauses. Cite clause IDs with quotes copied character for character from the "
+            "retrieved clause text. Never decide policy "
             "purchase status, payout or outcome."
         ),
         output_type=CoverageOutput,

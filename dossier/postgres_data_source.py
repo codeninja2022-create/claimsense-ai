@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 import os
 from datetime import datetime
+from pathlib import Path
 
 import psycopg
 
@@ -9,6 +11,7 @@ from contracts.claims_system import GetClaimHistoryResponse
 from contracts.document_store import GetDocumentTextResponse, ListDocumentsResponse
 from contracts.policy_system import GetPolicyForClaimResponse
 from contracts.records import (
+    DocumentText,
     ClaimHistoryItem,
     ClaimRecord,
     DocumentRecord,
@@ -16,6 +19,8 @@ from contracts.records import (
 )
 from db.migrate import database_dsn
 from dossier.data_source import ClaimDataSource
+
+DOCUMENT_ROOT = Path(__file__).resolve().parents[1] / "data" / "documents" / "claims"
 
 
 class PostgresDataSource(ClaimDataSource):
@@ -143,5 +148,16 @@ class PostgresDataSource(ClaimDataSource):
         record = next((item for item in records.documents if item.document_id == document_id), None)
         if record is None:
             raise LookupError((claim_id, document_id))
-        # Module 2.3 supplies synthetic text. The 2.1 source therefore has no text yet.
-        return GetDocumentTextResponse(document_id=document_id, ocr_status=record.ocr_status, text=None)
+        # Synthetic document text from the local store (S3 in Module 6/12). Missing file -> no text.
+        path = DOCUMENT_ROOT / claim_id / f"{document_id}.json"
+        if not path.exists():
+            return GetDocumentTextResponse(document_id=document_id, ocr_status=record.ocr_status, text=None)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        text = DocumentText(
+            document_id=document_id,
+            claim_id=claim_id,
+            pages=tuple(payload["pages"]),
+            content_sha256=payload["content_sha256"],
+            extracted_at=datetime.fromisoformat(payload["extracted_at"]),
+        )
+        return GetDocumentTextResponse(document_id=document_id, ocr_status=record.ocr_status, text=text)

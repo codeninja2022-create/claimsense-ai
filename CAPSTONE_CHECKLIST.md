@@ -20,7 +20,7 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 
 ## Milestone 3: Production agents
 - [ ] Agent set on the OpenAI Agents SDK, strict typed outputs
-- [ ] Container build; stack starts with a single command
+- [x] Container build; stack starts with a single command (`make up`: Postgres, migrations + fixtures, API :8000, dashboard :5173; checked with `docker compose up -d --build`)
 - [ ] Retrieval over the policy corpus; coverage cites the clause IDs actually retrieved
 - [ ] CI where a failing eval gate blocks the image push
 - [ ] All four outcomes correct; model verdicts distinguishable from deterministic fallback
@@ -31,7 +31,8 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [x] Step 1.3: one-time relationship report added; it reports zero integrity errors and known fixture anomalies without mutating data.
 - [ ] Step 1.4: FastAPI claim list/detail endpoints implemented with local dev-user identity and assignment authorization; 5 focused API tests pass.
 - [x] Step 4.3: Risk Assessor (`claim_agents/risk.py`, `contracts/risk.py`): 6 mock/guardrail tests pass, 1 opt-in live test on ADV-01 (CLM-2024-1800) passes; approved.
-- [ ] Step 4.4: Decision Drafter (`claim_agents/decision_drafter.py`): `outcome_floor`, `validate_draft`, mock, 12 mock/validator tests pass, opt-in live test (2822 DENY, ADV-01 FLAG) passed 5 of 5 runs after a prompt fix; awaiting review.
+- [x] Step 4.4: Decision Drafter (`claim_agents/decision_drafter.py`): `outcome_floor`, `validate_draft`, mock, 12 mock/validator tests pass, opt-in live test (2822 DENY, ADV-01 FLAG) passed 5 of 5 runs after a prompt fix; awaiting review.
+- [ ] Module 5: orchestrator, checkpoints (migration 0005), shared injection detector, Decimal payout, fallback, `make up`, CI workflow; 136 mock tests pass; live end-to-end on CLM-2024-2895 (APPROVE, net $8,700.00) and ADV-01 CLM-2024-1800 (FLAG): `evidence/module5/`. The CI workflow has not run on GitHub yet. Awaiting review.
 - [ ] Module 2: deterministic dossier builder 2.1–2.4 implemented and approved; evidence pending final commit/review.
 
 ## Milestone 4: Integration and access control

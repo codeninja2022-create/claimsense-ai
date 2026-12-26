@@ -1,0 +1,163 @@
+{
+  "status": "succeeded",
+  "run_id": "794c18f2-bbb4-4531-be03-a98641a7e57b",
+  "error": null,
+  "steps": {
+    "coverage": {
+      "source": "ran",
+      "attempts": 1,
+      "tokens": 4976
+    },
+    "risk": {
+      "source": "ran",
+      "attempts": 1,
+      "tokens": 2504
+    },
+    "file_reader": {
+      "source": "ran",
+      "attempts": 2,
+      "tokens": 2447
+    },
+    "drafter": {
+      "source": "ran",
+      "attempts": 1,
+      "tokens": 2346
+    }
+  },
+  "recommendation": {
+    "claim_id": "CLM-2024-2895",
+    "run_id": "794c18f2-bbb4-4531-be03-a98641a7e57b",
+    "generated_by": "model",
+    "outcome": "APPROVE",
+    "route_target": null,
+    "coverage_line": "comprehensive",
+    "facts": {
+      "provenance": "code",
+      "as_of": "2024-12-31",
+      "in_force_on_incident_date": true,
+      "days_outside_term": 0,
+      "stored_status_disagrees": false,
+      "collision_carried": true,
+      "comprehensive_carried": true,
+      "collision_deductible_usd": "500.00",
+      "comprehensive_deductible_usd": "500.00",
+      "vehicle_acv_usd": "24500.00",
+      "repair_estimate_usd": "9200.00",
+      "repair_to_acv_ratio": "0.3755",
+      "total_loss_threshold": "0.750",
+      "exceeds_total_loss_threshold": false,
+      "prior_claims_12mo_computed": 0,
+      "prior_claims_12mo_legacy": 0,
+      "sibling_claims": [
+        "CLM-2024-1800"
+      ],
+      "documents_expected": [
+        "DAMAGE_PHOTOS",
+        "FNOL_FORM",
+        "POLICE_REPORT",
+        "REPAIR_ESTIMATE"
+      ],
+      "documents_missing": [],
+      "documents_ocr_pending": [
+        "DOC-00058",
+        "DOC-00059"
+      ],
+      "structured_contradictions": []
+    },
+    "judgments": [
+      {
+        "provenance": "model",
+        "topic": "coverage",
+        "finding": "The claim for storm damage is covered under the comprehensive line due to the nature of the incident (falling object during a named storm), consistent with covered events in comprehensive clauses.",
+        "confidence": "high",
+        "citations": [
+          {
+            "source": "clause",
+            "ref": "CLS-CMP-002",
+            "quote": "Comprehensive coverage applies to direct accidental loss other than collision, including hail, flood, fire, theft, vandalism, falling objects, and animal contact, subject to exclusions and the declarations."
+          },
+          {
+            "source": "clause",
+            "ref": "CLS-CMP-004",
+            "quote": "Comprehensive glass or windshield loss is covered only as provided by this policy and is subject to the comprehensive deductible unless an endorsement states otherwise."
+          }
+        ]
+      },
+      {
+        "provenance": "model",
+        "topic": "documents",
+        "finding": "All required documents for the claim are present except for those pending OCR processing, such as the repair estimate.",
+        "confidence": "medium",
+        "citations": [
+          {
+            "source": "document",
+            "ref": "DOC-00058",
+            "quote": "The repair estimate is USD 9200."
+          },
+          {
+            "source": "document",
+            "ref": "DOC-00059",
+            "quote": "The incident is recorded as Storm damage: Fallen oak branch during named storm event damaged vehicle."
+          }
+        ]
+      },
+      {
+        "provenance": "model",
+        "topic": "fraud",
+        "finding": "Medium fraud concern due to significant repair estimate, but mitigated by zero prior claims computation and consistent incident description.",
+        "confidence": "medium",
+        "citations": [
+          {
+            "source": "document",
+            "ref": "DOC-00057",
+            "quote": "The incident is recorded as Storm damage: Fallen oak branch during named storm event damaged vehicle. Damage described: Roof dents, windshield shattered, hood."
+          },
+          {
+            "source": "computed_fact",
+            "ref": "prior_claims_12mo_computed",
+            "quote": "0"
+          }
+        ]
+      },
+      {
+        "provenance": "model",
+        "topic": "total_loss",
+        "finding": "The repair estimate is 37.55% of the vehicle's ACV, which is below the total loss threshold.",
+        "confidence": "high",
+        "citations": [
+          {
+            "source": "document",
+            "ref": "DOC-00058",
+            "quote": "The repair estimate is USD 9200."
+          }
+        ]
+      }
+    ],
+    "responding_clauses": [
+      "CLS-CMP-002",
+      "CLS-CMP-004"
+    ],
+    "reasoning": "Comprehensive coverage applies due to storm damage from a falling object, aligning with policy clauses. No missing documents that prevent processing, and fraud risk is accounted for, with no previous claims mitigating concerns.",
+    "payout": {
+      "provenance": "code",
+      "basis": "repair",
+      "gross_usd": "9200.00",
+      "deductible_usd": "500.00",
+      "net_usd": "8700.00"
+    },
+    "validator_notes": [
+      "FLOOR APPROVE: In force, line carried, a clause responds, no referral trigger."
+    ],
+    "field_provenance": {
+      "outcome": "code",
+      "route_target": "code",
+      "coverage_line": "model",
+      "responding_clauses": "model",
+      "judgments": "model",
+      "reasoning": "model",
+      "payout": "code",
+      "facts": "code"
+    },
+    "requires_adjuster_confirmation": true
+  }
+}

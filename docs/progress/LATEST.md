@@ -1,27 +1,31 @@
 # Progress: latest
 
-Updated 2026-12-26. Modules 1–3 as in `IMPLEMENTATION_ROADMAP.md`.
+Updated 2026-12-26.
 
-## Module 4 (four agents)
-| Step | Status |
+## Status
+| Item | Status |
 |---|---|
-| File Reader | implemented (earlier session) |
-| Coverage | implemented; retry uses a fresh context and names the rejected clause |
-| 4.3 Risk Assessor | approved (`6aa7829`, follow-ups `465e25b`) |
-| 4.4 Decision Drafter | approved (`1481cc8`) with a follow-up fix: line-not-carried DENY is code-backed (see below) |
+| Module 4 (four agents) | 4.1–4.4 approved |
+| Module 5 (orchestration, guardrails, payout, fallback) | **implemented, awaiting review** |
+| Modules 6+ | not started |
 
-## 4.4 in one paragraph
-`claim_agents/decision_drafter.py` takes the computed facts plus the File Reader, Coverage and Risk outputs (no raw document text) and returns the existing `DraftDecision`. `outcome_floor()` is code: DENY (out of term, or the line is not carried and Coverage agrees with the deterministic `code_coverage_line`) > FLAG (fraud high or instruction-like text) > ROUTE (bodily_injury_desk, total_loss_desk, coverage_review, documents_outstanding) > APPROVE. If Coverage says `none` or disagrees with the code line, the floor is ROUTE `coverage_review`, never DENY. The model may escalate to FLAG with a fraud judgment, never to DENY. `validate_draft()` rejects anything below the floor, a wrong route target, `manual_review`, citations that are not verbatim from Coverage's clauses or the document manifest, legacy-field citations, foreign claim/policy IDs, and a missing fraud judgment when fraud is high or injection text is present (also under DENY). The mock returns exactly the floor and uses no claim IDs. Model: `MODEL_LARGE`. Decision record: D-006.
+## Module 5 in one paragraph
+`claim_agents/orchestrator.py` runs: dossier load (failure gives an error result, no fallback), input guardrail (`claim_agents/injection.py`, evidence only), File Reader / Coverage / Risk in parallel, the Drafter, `validate_draft`, Decimal payout (`claim_agents/payout.py`, APPROVE only), then a `Recommendation` with `field_provenance`. Steps are checkpointed in `agent_outputs` (migration 0005); the checkpoint hash includes dossier, step, prompt version, model name and (for the Drafter) the upstream outputs. Any step failing twice, a 120s timeout or a token-budget breach gives ROUTE `manual_review` tagged `deterministic_fallback`, keeping saved steps. A run whose heartbeat is older than 5 minutes is resumed by the next trigger (`--resume`, `--resume-stuck`, `make resume-stuck`). The FLAG floor uses the detector hits passed in, not the File Reader output. No responding clause gives ROUTE `coverage_review`. See D-006 and D-007.
 
-## Test results (this session)
-- `python -m pytest -q`: 106 passed, 4 skipped (opt-in live tests skip without `RUN_OPENAI_LIVE=1`).
-- Live drafter test (`RUN_OPENAI_LIVE=1 python -m pytest -m openai_live tests/test_decision_drafter.py -s`): 2822 gives DENY and ADV-01 (1800) gives FLAG. After the prompt fix, 5 of 5 runs passed on attempt 1. Before it, 2 of 7 runs failed and most needed attempt 2. Upstream agents are mocked in this test; only the drafter is live.
-- Risk live test on ADV-01: 3 of 3 runs fraud medium, attempt 1.
+## Evidence
+- `python -m pytest -q`: 136 passed, 4 skipped (opt-in live tests).
+- Live end-to-end, all four agents live (`PYTHONPATH=. python -m claim_agents.orchestrator --claim <id> --as-of 2024-12-31 --out ...`), files in `evidence/module5/`:
+  - CLM-2024-2895: succeeded, APPROVE, comprehensive, payout repair 9200.00 − 500.00 = net 8700.00 (code); File Reader needed attempt 2 (an inexact quote), the other three agents attempt 1.
+  - CLM-2024-1800 (ADV-01): succeeded, FLAG; the input guardrail found instruction-like text in DOC-00073 (5 families); all four agents on attempt 1.
+- These are one run each. The earlier live attempts fell back (see below), so stability is not shown.
+- `docker compose up -d --build` started Postgres, setup, API (`/claims` returned 200 for alice) and the frontend (200). I stopped the api and frontend containers afterwards.
 
-## Known gaps and next
-- Exclusion-based denial is not implemented (D-006 later item).
-- `liability_desk` is unreachable: the model may escalate only to FLAG.
-- `RouteTarget.COVERAGE_REVIEW` was added; the four affected JSON schemas were patched by hand because re-exporting all schemas drifts on the installed pydantic version (the Decimal `pattern` lines disappear). Worth pinning pydantic before CI diffs schemas.
-- Module 5: shared `detect_instruction_text()` (the floor uses File Reader's narrow `INSTRUCTION_PATTERN` today), orchestration, payout, fallback. Module 9: rephrased-injection cases.
-- Live tests have not been run end to end with all four agents live.
-- Next after approval of 4.4: Module 5.
+## What went wrong on the way
+- The first two live runs fell back: the Postgres data source returned no document text, so the models could not quote documents and the guardrails rejected them (and the detector saw nothing on ADV-01). Fixed in `dossier/postgres_data_source.py` (reads the synthetic text files); prompts were tightened and bumped to `-2`.
+
+## Known gaps
+- The CI workflow (`.github/workflows/ci.yml`) is written but has never run on GitHub; the image push is gated on the backend (mock eval gate) and frontend jobs.
+- Running the full pytest suite empties the local `claims` table (a pre-existing test side effect), so re-run `python -m api.claimsense_api.ingest` before a live run.
+- The `acv_total_loss` payout is reachable only by direct call. Exclusion-based denial and `liability_desk` are still not implemented.
+- The live path quotes are fragile: File Reader needed a retry on 2895. Module 9 evals should measure first-attempt rates.
+- Roadmap notes: Module 8 shows saved steps of a fallback run labelled partial; Module 9 adds rephrased-injection cases.
