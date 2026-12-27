@@ -1,7 +1,7 @@
 # Implementation roadmap
 
 Status: ⬜ not started · 🟡 in progress · ✅ done (tests pass + I confirmed understanding)
-Full module descriptions: `docs/IMPLEMENTATION_PLAN.md`. Change from that plan: authentication uses **Amazon Cognito** with token exchange, not Entra ID (see DECISIONS.md, 2026-12-22).
+Full module descriptions: `docs/IMPLEMENTATION_PLAN.md`. Change from that plan: authentication uses **Microsoft Entra ID** with on-behalf-of (OBO), not Amazon Cognito (see DECISIONS.md, D-011, 2026-12-27).
 
 Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 11 and the Entra variant are optional stretch goals.
 
@@ -39,7 +39,7 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 4 | Four agents (File Reader, Coverage, Risk, Decision Drafter), strict typed outputs | 4.3 Risk Assessor and 4.4 Decision Drafter approved (4.1, 4.2 as before) |
 | 5 | Orchestration, guardrails, validator, payout (Decimal), fallback | implemented; 136 tests pass; live end-to-end on 2895 and ADV-01 succeeded (evidence/module5/); awaiting review |
 | 6 | Governed MCP server for the 3 client systems | ✅ approved; follow-ups done (Coverage searches only via MCP, run_id before dossier load, `make up` loads the corpus); 176 tests pass |
-| 7 | Cognito auth, token exchange (OBO), RBAC, audit, two-user test | ⬜ |
+| 7 | Entra ID auth, on-behalf-of (OBO), RBAC, audit, two-user test | plan revised for Entra (D-011); `scripts/entra_spike.py` first; no auth code yet |
 | 8 | Human approval, write-back, durable idempotency, concurrency | ⬜ |
 | 9 | 150-case evals + Promptfoo + CI gates | ⬜ |
 | 10 | Tracing, metrics, dashboard, alarm | ⬜ |

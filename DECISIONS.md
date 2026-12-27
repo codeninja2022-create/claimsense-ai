@@ -3,6 +3,14 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2026-12-27 · D-011 · Authentication: Microsoft Entra ID with OBO (supersedes D-007)
+- **Decision:** users sign in with Microsoft Entra ID. The API exchanges the user's token for an MCP-only token with the OAuth 2.0 on-behalf-of flow (`jwt-bearer`, `requested_token_use=on_behalf_of`, via MSAL). MCP verifies issuer, audience, expiry and signature against the tenant JWKS, requires `azp` to be the API's client id, takes roles from the `roles` claim and maps `oid` to our `users`. Local mode (service token headers) stays for tests and CI.
+- **Why:** Cognito token exchange is not available on the IK AWS account (the D-007 revisit condition happened). OBO is mature and gives the same property: MCP can tell which user and which service.
+- **Alternatives considered:** Cognito token exchange (blocked); a self-signed delegation JWT (more code of ours to own); a service token plus a user-id header (MCP would trust the API's word about who the user is).
+- **Cost accepted:** a second cloud tenant and a client secret to rotate; Entra OBO tokens carry no `act` claim, so `azp` names the acting service.
+- **Owner:** Dhanya
+- **Revisit when:** the client's own IdP is chosen, or Cognito token exchange is enabled and AWS-only is preferred.
+
 ## 2026-12-24 · D-010 · Module 2 data source boundary
 - **Decision:** the Module 2 dossier builder reads local PostgreSQL through one `ClaimDataSource` interface whose methods mirror the planned MCP read tools: `get_claim`, `get_claim_history`, `get_policy_for_claim`, `list_documents`, and `get_document_text`. Module 2 implements `PostgresDataSource`; Module 6 will add `McpDataSource` and switch implementations without changing dossier-builder code.
 - **Why:** keeps claim-scoped retrieval behind one typed boundary now, while allowing the production MCP implementation to replace PostgreSQL access later.
@@ -30,6 +38,7 @@ Entries marked *(draft: rewrite in my words)* were drafted with Claude and still
 - **Alternatives considered:** Microsoft Entra ID with OBO (mature, but needs a tenant with credit-card verification and three app registrations); plain service-to-service key (rejected: the MCP server could not tell which user it acts for).
 - **Owner:** Dhanya
 - **Revisit when:** the client mandates Entra, or the course account can't use the Cognito plan that supports token exchange.
+- **Superseded 2026-12-27 by D-011** (Entra ID with OBO): the revisit condition happened.
 
 ## 2026-12-12 · D-006 · The door to the client systems is one MCP server *(draft: rewrite in my words)*
 - **Decision:** every read and write to the claims, policy and document systems goes through one governed MCP server.

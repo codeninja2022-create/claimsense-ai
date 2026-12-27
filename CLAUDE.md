@@ -28,7 +28,7 @@ You are an engineering mentor and implementation partner, not just a code genera
 - Commit author: `codeninja2022-create <reach2dhanya@gmail.com>`. Never use a placeholder email.
 
 ## Stack (decided; see DECISIONS.md)
-Python 3.12 + FastAPI · OpenAI Agents SDK (OpenAI models; Bedrock is the evaluated alternative) · PostgreSQL 16 + pgvector + full-text search · S3 for documents (local folder in dev) · one custom governed **MCP server** to the 3 client systems · **Amazon Cognito** with OAuth 2.0 token exchange (RFC 8693) for on-behalf-of · RBAC + claim-assignment authorization · React + TypeScript + Vite + Tailwind · Docker Compose locally · AWS ECS Fargate · OpenTelemetry + CloudWatch · GitHub Actions · Python eval harness + Promptfoo.
+Python 3.12 + FastAPI · OpenAI Agents SDK (OpenAI models; Bedrock is the evaluated alternative) · PostgreSQL 16 + pgvector + full-text search · S3 for documents (local folder in dev) · one custom governed **MCP server** to the 3 client systems · **Microsoft Entra ID** with the OAuth 2.0 on-behalf-of flow (MSAL) for on-behalf-of (Cognito is blocked on the IK account, D-011) · RBAC + claim-assignment authorization · React + TypeScript + Vite + Tailwind · Docker Compose locally · AWS ECS Fargate · OpenTelemetry + CloudWatch · GitHub Actions · Python eval harness + Promptfoo.
 
 ## Repo map (current)
 - `contracts/`: Pydantic contracts (records, client-system operations, decision, audit) and the in-memory idempotency reference
