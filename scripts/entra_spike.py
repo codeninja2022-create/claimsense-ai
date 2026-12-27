@@ -81,13 +81,13 @@ def checklist(user: dict, obo: dict, env: dict) -> list[tuple[str, bool, str]]:
     rows = [
         ("user token: iss is the v2 issuer of this tenant", user.get("iss") == f"https://login.microsoftonline.com/{tenant}/v2.0", f"iss={user.get('iss')}"),
         ("user token: aud is the API client id", user.get("aud") == env["ENTRA_API_CLIENT_ID"], f"aud={user.get('aud')}"),
-        ("user token: scp contains claims", "claims" in str(user.get("scp", "")).split(), f"scp={user.get('scp')}"),
+        ("user token: scp contains claims", "claims" in str(user.get("scp", "")).lower().split(), f"scp={user.get('scp')}"),
         ("user token: has roles", bool(user.get("roles")), f"roles={user.get('roles')}"),
         ("user token: has oid", bool(user.get("oid")), f"oid={user.get('oid')}"),
         ("OBO token: iss is the v2 issuer of this tenant", obo.get("iss") == f"https://login.microsoftonline.com/{tenant}/v2.0", f"iss={obo.get('iss')}"),
         ("OBO token: aud is the MCP client id", obo.get("aud") == env["ENTRA_MCP_CLIENT_ID"], f"aud={obo.get('aud')}"),
         ("OBO token: azp is the API client id (who acted)", obo.get("azp") == env["ENTRA_API_CLIENT_ID"], f"azp={obo.get('azp')}"),
-        ("OBO token: scp contains read", "read" in str(obo.get("scp", "")).split(), f"scp={obo.get('scp')}"),
+        ("OBO token: scp contains read", "read" in str(obo.get("scp", "")).lower().split(), f"scp={obo.get('scp')}"),
         ("OBO token: has roles", bool(obo.get("roles")), f"roles={obo.get('roles')}"),
         ("OBO token: same user (oid) as the user token", obo.get("oid") == user.get("oid") and bool(obo.get("oid")), ""),
     ]
