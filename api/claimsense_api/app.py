@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated
 
@@ -55,7 +56,18 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["X-Request-Id"],
 )
+
+
+@app.middleware("http")
+async def request_id_header(request: Request, call_next):
+    """One id per request: the audit rows at the API and at MCP carry it, and every response (200, 401, 403,
+    503) returns it in X-Request-Id so a caller can quote it."""
+    request.state.request_id = str(uuid.uuid4())
+    response = await call_next(request)
+    response.headers["X-Request-Id"] = request.state.request_id
+    return response
 
 
 @app.exception_handler(HTTPException)

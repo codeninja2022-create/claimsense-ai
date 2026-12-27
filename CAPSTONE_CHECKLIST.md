@@ -39,7 +39,7 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [x] Data access boundary (MCP server) deployed and callable (compose `mcp` service on :8100; `docker compose up -d --build` checked; evidence/module6/)
 - [x] Authorization on every route; no valid token → refused (Entra token verified at the API; 401 and an audit row for no token, bad token, expired, wrong audience, missing scope, unknown oid; `tests/test_api_auth.py`)
 - [x] Access control in code, executed before any agent (AZ-01..03 in `mcp_server/gateway.py`; refused reads end the run before any agent)
-- [~] Two-user access test recorded (both requests and responses, same claim): offline record in `evidence/module7/two_adjusters_offline.json` (local test key, faked exchange); live Entra record: run `scripts/live_two_adjusters.py` (script ready, needs the two interactive sign-ins)
+- [x] Two-user access test recorded (both requests and responses, same claim): **live Entra record** `evidence/module7/two_adjusters_live.json` (real device-code tokens, real on-behalf-of, `--mock` pipeline: alice 200, bob 403 identical to an unknown claim, API and MCP audit rows per request id); offline record `evidence/module7/two_adjusters_offline.json`
 - [x] Audit record for every call, granted or denied (user, action, resource): `audit_events`, append-only, fail-closed; reads only so far, writes in Module 8
 
 ## Milestone 5: Evaluation, observability, reliability, handover

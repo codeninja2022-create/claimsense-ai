@@ -154,6 +154,17 @@ def test_unauthenticated_requests_are_401_run_nothing_and_are_audited(api, label
     assert db("SELECT count(*) FROM audit_events WHERE source = 'api' AND decision = 'denied'")[0][0] == before + 1
 
 
+def test_every_response_returns_the_request_id_that_the_audit_rows_carry(api):
+    cases = [("alice 200", user_token("alice"), 200), ("bob 403", user_token("bob"), 403), ("no token 401", None, 401)]
+    for label, token, status in cases:
+        response = api.post(URL, headers=bearer(token) if token else {})
+        request_id = response.headers.get("X-Request-Id")
+        assert response.status_code == status and request_id, label
+        rows = db("SELECT source, decision FROM audit_events WHERE request_id = %s AND source = 'api'", request_id)
+        assert len(rows) == 1, label                       # the id in the header is the id in the API audit row
+    assert api.get("/claims", headers={}).headers.get("X-Request-Id")     # also on a GET
+
+
 def test_a_failing_api_audit_write_fails_closed_and_runs_no_agent(api, monkeypatch):
     monkeypatch.setattr(auth_module, "database_dsn", lambda: "postgresql://nobody@127.0.0.1:1/none")
     response = api.post(URL, headers=bearer(user_token("alice")))

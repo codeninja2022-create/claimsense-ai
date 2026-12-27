@@ -93,7 +93,7 @@ def current_principal(
     authorization: Annotated[str | None, Header()] = None,
     x_dev_user: Annotated[str | None, Header(alias="X-Dev-User")] = None,
 ) -> Principal:
-    request_id = str(uuid.uuid4())
+    request_id = getattr(request.state, "request_id", None) or str(uuid.uuid4())
     bearer = (authorization or "").removeprefix("Bearer ").strip()
     if bearer and bearer.count(".") == 2 and entra is not None:
         try:

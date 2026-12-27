@@ -1,0 +1,275 @@
+{
+  "note": "Live run against the real Entra tenant: real device-code tokens, real signature checks against the tenant keys, a real on-behalf-of exchange, real MCP server and API (APP_ENV=prod). No tokens, secrets or object ids are recorded.",
+  "mode": "mock (no model)",
+  "claim": "CLM-2024-1800",
+  "request": "POST /claims/{claim}/recommendation?as_of=2024-12-31",
+  "alice": {
+    "http_status": 200,
+    "body": {
+      "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04",
+      "status": "succeeded",
+      "outcome": "FLAG",
+      "route_target": null,
+      "coverage_line": null,
+      "generated_by": "model",
+      "responding_clauses": [
+        "CLS-COL-002"
+      ]
+    },
+    "request_id": "a25b0c12-5376-4555-994e-2e167c5cfaaa",
+    "audit_rows": [
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "iam.whoami",
+        "resource": "identity/self",
+        "decision": "granted",
+        "reason": "AZ-01 identity",
+        "acting_app": "claimsense-api",
+        "run_id": null
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "cms.check_access",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": null
+      },
+      {
+        "source": "api",
+        "user": "alice",
+        "action": "api.recommend",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "entitled; run starts",
+        "acting_app": null,
+        "run_id": null
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "cms.get_claim",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "pas.get_policy_for_claim",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "cms.get_claim_history",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "dms.list_documents",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "dms.get_document_text",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "dms.get_document_text",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "dms.get_document_text",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "dms.get_document_text",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "dms.get_document_text",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "dms.list_documents",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "pas.search_clauses",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+      }
+    ]
+  },
+  "bob": {
+    "http_status": 403,
+    "body": {
+      "detail": "Claim access refused"
+    },
+    "request_id": "e5357da0-5b71-484e-9102-4f9d6c88a5fb",
+    "audit_rows": [
+      {
+        "source": "mcp",
+        "user": "bob",
+        "action": "iam.whoami",
+        "resource": "identity/self",
+        "decision": "granted",
+        "reason": "AZ-01 identity",
+        "acting_app": "claimsense-api",
+        "run_id": null
+      },
+      {
+        "source": "mcp",
+        "user": "bob",
+        "action": "cms.check_access",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "denied",
+        "reason": "AZ-02 not assigned",
+        "acting_app": "claimsense-api",
+        "run_id": null
+      },
+      {
+        "source": "api",
+        "user": "bob",
+        "action": "api.recommend",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "denied",
+        "reason": "AZ-02 not entitled",
+        "acting_app": null,
+        "run_id": null
+      }
+    ]
+  },
+  "bob_unknown_claim": {
+    "http_status": 403,
+    "body": {
+      "detail": "Claim access refused"
+    },
+    "request_id": "5815b068-7248-4a5d-8e59-ec0cf506c9ee",
+    "audit_rows": [
+      {
+        "source": "mcp",
+        "user": "bob",
+        "action": "iam.whoami",
+        "resource": "identity/self",
+        "decision": "granted",
+        "reason": "AZ-01 identity",
+        "acting_app": "claimsense-api",
+        "run_id": null
+      },
+      {
+        "source": "mcp",
+        "user": "bob",
+        "action": "cms.check_access",
+        "resource": "claim/CLM-2024-9999",
+        "decision": "denied",
+        "reason": "NOT_FOUND",
+        "acting_app": "claimsense-api",
+        "run_id": null
+      },
+      {
+        "source": "api",
+        "user": "bob",
+        "action": "api.recommend",
+        "resource": "claim/CLM-2024-9999",
+        "decision": "denied",
+        "reason": "AZ-02 not entitled",
+        "acting_app": null,
+        "run_id": null
+      }
+    ]
+  },
+  "no_token": {
+    "http_status": 401,
+    "body": {
+      "detail": "Authentication required"
+    },
+    "request_id": "ec786fcd-4cee-4abe-9993-3f7305dbd609",
+    "audit_rows": [
+      {
+        "source": "api",
+        "user": "anonymous",
+        "action": "api.authenticate",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "denied",
+        "reason": "AZ-01 no valid identity",
+        "acting_app": null,
+        "run_id": null
+      }
+    ]
+  },
+  "bob_403_identical_to_unknown_claim": true,
+  "proof_bob_started_nothing": {
+    "run_claim_calls_by_user": [
+      "alice"
+    ],
+    "workflow_runs_started_for_bob": 0,
+    "agent_step_checkpoints_for_bob": 0,
+    "granted_mcp_reads_for_bob": 0,
+    "model_calls_for_bob": 0,
+    "alice_run_agent_steps_and_tokens": {
+      "steps": 4,
+      "tokens": 0
+    },
+    "model_proof_note": "no run and no agent step were created for bob, so no agent (and no model) ran for him (this run used --mock, so no model ran for anyone)"
+  }
+}
