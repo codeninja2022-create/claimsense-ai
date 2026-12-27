@@ -64,7 +64,7 @@ class EntraConfig:
         role_map = dict(DEFAULT_ROLES)
         for pair in filter(None, os.getenv("ENTRA_ROLE_MAP", "").split(",")):   # "AppRoleValue=our_role,..."
             key, _, value = pair.partition("=")
-            role_map[key.strip().lower()] = value.strip()
+            role_map[key.strip().lower().replace("-", "_")] = value.strip()
         return cls(
             tenant_id=os.environ["ENTRA_TENANT_ID"], api_client_id=os.environ["ENTRA_API_CLIENT_ID"],
             mcp_client_id=os.environ["ENTRA_MCP_CLIENT_ID"], web_client_id=os.getenv("ENTRA_WEB_CLIENT_ID", ""),
@@ -133,6 +133,9 @@ class EntraVerifier:
         if required_azp and azp != required_azp:
             raise TokenError("wrong acting application")
         raw_roles = claims.get("roles") or []
-        roles = tuple(sorted({self.config.role_map[r.lower()] for r in raw_roles
-                              if isinstance(r, str) and r.lower() in self.config.role_map}))
+        # app role values are compared lower-case with "-" read as "_": the API app's role for sam is
+        # "senior-adjuster" and the MCP app's is "senior_adjuster" in this tenant
+        norm = lambda r: r.lower().replace("-", "_")  # noqa: E731
+        roles = tuple(sorted({self.config.role_map[norm(r)] for r in raw_roles
+                              if isinstance(r, str) and norm(r) in self.config.role_map}))
         return Claims(oid=oid.lower(), roles=roles, scopes=scopes, azp=azp, audience=self.audience)

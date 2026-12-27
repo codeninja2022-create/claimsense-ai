@@ -65,6 +65,13 @@ def test_missing_scope_wrong_acting_app_and_unknown_roles():
     assert mcp_verifier().verify(obo_token("alice", roles=["Wizard"])).roles == ()       # unknown app role dropped
 
 
+def test_role_values_with_hyphens_map_like_underscores():
+    # the live tenant's API app gives sam "senior-adjuster"; its MCP app gives "senior_adjuster"
+    token = make_token(aud=CONFIG.api_client_id, user="sam", roles=["senior-adjuster"], azp=CONFIG.web_client_id)
+    assert api_verifier().verify(token).roles == ("senior_adjuster",)
+    assert mcp_verifier().verify(obo_token("sam", roles=["senior_adjuster"])).roles == ("senior_adjuster",)
+
+
 def test_config_reads_scope_names_and_role_map_from_env(monkeypatch):
     for name, value in {"ENTRA_WEB_CLIENT_ID": "w","ENTRA_TENANT_ID": "t", "ENTRA_API_CLIENT_ID": "a", "ENTRA_MCP_CLIENT_ID": "m",
                         "ENTRA_MCP_SCOPE": "api://m/Read", "ENTRA_ROLE_MAP": "Claims.Adjuster=adjuster"}.items():
