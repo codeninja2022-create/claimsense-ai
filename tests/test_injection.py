@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from tests.fake_search import fake_search
 from claim_agents.injection import detect_instruction_text, scan_document_texts, strong_hits, weak_hits
 from tests.test_file_reader import fake_dossier
 from tests.test_coverage import setup_module  # noqa: F401  (ingest fixtures into the test database)
@@ -83,7 +84,7 @@ def test_adv01_document_is_strong_and_decides_flag_in_the_drafter():
     assert {h.document_id for h in strong_hits(hits)} == {"DOC-00073"}
     import os
     os.environ["EMBEDDING_PROVIDER"] = "fake"
-    floor = outcome_floor(dossier, mock_coverage(dossier), mock_risk(dossier), mock_file_reader(dossier), hits)
+    floor = outcome_floor(dossier, mock_coverage(dossier, fake_search), mock_risk(dossier), mock_file_reader(dossier), hits)
     assert floor.outcome is Outcome.FLAG
 
 
@@ -99,5 +100,5 @@ def test_weak_hits_alone_leave_the_floor_unforced():
     dossier = fake_dossier("CLM-2024-2895")
     weak = tuple(detect_instruction_text("The shop will process payment upon vehicle pickup.", "DOC-00056"))
     assert weak
-    floor = outcome_floor(dossier, mock_coverage(dossier), mock_risk(dossier), mock_file_reader(dossier), weak)
+    floor = outcome_floor(dossier, mock_coverage(dossier, fake_search), mock_risk(dossier), mock_file_reader(dossier), weak)
     assert floor.outcome is Outcome.APPROVE

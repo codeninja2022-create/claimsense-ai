@@ -57,12 +57,23 @@ def test_mock_run_through_mcp_audits_every_read_including_coverage_search():
     assert db("SELECT decision FROM audit_events WHERE action = 'pas.search_clauses' AND run_id = %s", result.run_id) == [("granted",)]
 
 
+def test_every_dossier_read_audit_row_carries_the_run_id():
+    started = db("SELECT now()")[0][0]       # audit_events is append-only: only look at rows from this run
+    result = run("CLM-2024-2895", "david")
+
+    rows = db("SELECT action, run_id FROM audit_events WHERE user_id = 'david' "
+              "AND resource = 'claim/CLM-2024-2895' AND occurred_at >= %s", started)
+    assert rows and all(str(r) == result.run_id for _, r in rows)
+    assert any(a == "cms.get_claim" for a, _ in rows)      # the very first read, before the run row existed
+
+
 def test_a_refused_read_is_an_error_result_with_no_run_and_no_fallback():
     result = run("CLM-2024-1800", "bob")          # alice's claim
 
     assert result.status == "error" and result.recommendation is None and "REFUSED" in result.error
     assert db("SELECT count(*) FROM workflow_runs") == [(0,)]
-    assert db("SELECT count(*) FROM audit_events WHERE user_id = 'bob' AND decision = 'denied' AND action = 'cms.get_claim'")[0][0] >= 1
+    # The refused read is traceable by the id the error result returns, though no run row exists.
+    assert db("SELECT decision FROM audit_events WHERE user_id = 'bob' AND action = 'cms.get_claim' AND run_id = %s", result.run_id) == [("denied",)]
 
 
 def test_server_down_is_an_error_result_not_a_fallback(monkeypatch):

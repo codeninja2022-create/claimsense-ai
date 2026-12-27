@@ -11,7 +11,6 @@ from agents import RunContextWrapper, function_tool
 from claim_agents.runstats import TokenCounter, note
 from claim_agents.coverage_line import code_coverage_line
 from contracts.coverage import CoverageCitation, CoverageOutput
-from rag.search import search_clauses
 
 logger = logging.getLogger(__name__)
 PROMPT_VERSION = "coverage-3"  # bump when instructions or prompt layout change; part of the checkpoint hash
@@ -26,7 +25,7 @@ class CoverageRunContext:
     claim_id: str
     retrieved_ids: list[str] = field(default_factory=list)
     retrieved: list[dict[str, object]] = field(default_factory=list)
-    # async (claim_id, query) -> {"hits": [...]}; None means the in-process retriever (tests, no server)
+    # async (claim_id, query) -> {"hits": [...]}. The governed MCP search, or a fake injected by tests/mock mode.
     search: object = None
 
 
@@ -35,10 +34,9 @@ async def search_coverage_clauses(
     ctx: RunContextWrapper[CoverageRunContext],
     query: str,
 ) -> str:
-    if ctx.context.search is not None:
-        result = await ctx.context.search(ctx.context.claim_id, query)
-    else:
-        result = search_clauses(ctx.context.claim_id, query, k=6)
+    if ctx.context.search is None:
+        raise RuntimeError("Coverage has no search function: inject the MCP search (or a fake in mock mode)")
+    result = await ctx.context.search(ctx.context.claim_id, query)
     hits = result["hits"]
     ctx.context.retrieved.extend(hits)
     for hit in hits:
@@ -59,12 +57,12 @@ def query_for_claim(claim) -> str:
     return f"{claim.incident_type} collision coverage"
 
 
-def mock_coverage(dossier, search=None) -> CoverageOutput:
-    """`search` is a sync (claim_id, query) -> {"hits": [...]}; default is the in-process retriever."""
+def mock_coverage(dossier, search) -> CoverageOutput:
+    """`search` is a required sync (claim_id, query) -> {"hits": [...]}: the MCP call, or a fake."""
     claim = dossier.claim
     context = CoverageRunContext(claim_id=str(claim.claim_id))
     query = query_for_claim(claim)
-    result = search(str(claim.claim_id), query) if search else search_clauses(str(claim.claim_id), query, k=6)
+    result = search(str(claim.claim_id), query)
     for hit in result["hits"]:
         context.retrieved.append(hit)
         if hit["clause_id"] not in context.retrieved_ids:
@@ -161,7 +159,7 @@ def build_coverage_agent(model: str | None = None):
     )
 
 
-async def run_coverage(dossier, model: str | None = None, stats: dict | None = None, search=None):
+async def run_coverage(dossier, model: str | None = None, stats: dict | None = None, *, search):
     from agents import OutputGuardrailTripwireTriggered, Runner
 
     context = CoverageRunContext(claim_id=str(dossier.claim.claim_id), search=search)

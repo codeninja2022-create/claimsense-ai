@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.fake_search import fake_search
 from claim_agents.coverage import (
     CoverageRunContext,
     mock_coverage,
@@ -63,7 +64,7 @@ def fake_dossier(claim_id: str):
 )
 def test_all_claim_coverage_mapping(claim_id):
     os.environ["EMBEDDING_PROVIDER"] = "fake"
-    output = mock_coverage(fake_dossier(claim_id))
+    output = mock_coverage(fake_dossier(claim_id), fake_search)
     expected = "comprehensive" if claim_id in COMPREHENSIVE else "collision"
 
     assert output.coverage_line == expected
@@ -71,7 +72,7 @@ def test_all_claim_coverage_mapping(claim_id):
 
 def test_2238_comprehensive_cites_cmp_clause():
     os.environ["EMBEDDING_PROVIDER"] = "fake"
-    output = mock_coverage(fake_dossier("CLM-2024-2238"))
+    output = mock_coverage(fake_dossier("CLM-2024-2238"), fake_search)
 
     assert output.coverage_line == "comprehensive"
     assert any(
@@ -82,7 +83,7 @@ def test_2238_comprehensive_cites_cmp_clause():
 
 def test_2822_collision_and_tire_exclusion():
     os.environ["EMBEDDING_PROVIDER"] = "fake"
-    output = mock_coverage(fake_dossier("CLM-2024-2822"))
+    output = mock_coverage(fake_dossier("CLM-2024-2822"), fake_search)
 
     assert output.coverage_line == "collision"
     assert any("Tire-only" in item or "tire-only" in item for item in output.exclusions_considered)
@@ -94,7 +95,9 @@ async def test_search_coverage_tool_real_context():
     from agents.tool_context import ToolContext
     from claim_agents.coverage import CoverageRunContext, search_coverage_clauses
 
-    context = CoverageRunContext(claim_id="CLM-2024-2822")
+    from tests.fake_search import fake_search_async
+
+    context = CoverageRunContext(claim_id="CLM-2024-2822", search=fake_search_async)
     wrapper = ToolContext(
         context=context,
         tool_name="search_coverage_clauses",
@@ -110,7 +113,7 @@ async def test_search_coverage_tool_real_context():
 
 def test_2530_uses_2022_clause():
     os.environ["EMBEDDING_PROVIDER"] = "fake"
-    output = mock_coverage(fake_dossier("CLM-2024-2530"))
+    output = mock_coverage(fake_dossier("CLM-2024-2530"), fake_search)
 
     assert any(
         citation.ref.startswith("CLS-PER-") or citation.ref.startswith("CLS-COL-")
@@ -120,7 +123,7 @@ def test_2530_uses_2022_clause():
 
 def test_fabricated_clause_trips_citation_validation():
     os.environ["EMBEDDING_PROVIDER"] = "fake"
-    output = mock_coverage(fake_dossier("CLM-2024-2895"))
+    output = mock_coverage(fake_dossier("CLM-2024-2895"), fake_search)
     context = CoverageRunContext(claim_id="CLM-2024-2895")
     output = output.model_copy(
         update={
@@ -146,8 +149,42 @@ def test_fabricated_clause_trips_citation_validation():
 @pytest.mark.asyncio
 async def test_openai_live_2895():
     from claim_agents.coverage import run_coverage
+    from tests.fake_search import fake_search_async
 
     os.environ["EMBEDDING_PROVIDER"] = "openai"
-    output = await run_coverage(fake_dossier("CLM-2024-2895"))
+    output = await run_coverage(fake_dossier("CLM-2024-2895"), search=fake_search_async)
 
     assert output.coverage_line == "comprehensive"
+
+
+@pytest.mark.asyncio
+async def test_search_tool_refuses_without_injected_search():
+    from agents.tool_context import ToolContext
+    from claim_agents.coverage import search_coverage_clauses
+
+    context = CoverageRunContext(claim_id="CLM-2024-2822")  # no search injected
+    args = '{"query":"pothole collision"}'
+    wrapper = ToolContext(context=context, tool_name="search_coverage_clauses", tool_call_id="t", tool_arguments=args)
+    result = await search_coverage_clauses.on_invoke_tool(wrapper, args)
+
+    assert not context.retrieved_ids          # nothing came back through any back door
+    assert "error occurred" in str(result)  # the SDK hides the RuntimeError text from the model
+
+
+def test_agent_side_code_does_not_import_the_retriever():
+    import ast
+
+    for path in [*ROOT.glob("claim_agents/*.py"), ROOT / "dossier" / "mcp_data_source.py"]:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+            assert not any(n == "rag" or n.startswith("rag.") for n in names), f"{path.name} imports {names}"
+
+
+def test_mock_coverage_and_default_runners_require_a_search():
+    from claim_agents.orchestrator import default_runners
+
+    with pytest.raises(TypeError):
+        mock_coverage(fake_dossier("CLM-2024-2895"))
+    with pytest.raises(ValueError):
+        default_runners("mock")

@@ -359,6 +359,8 @@ if __name__ == "__main__":
     parser.add_argument("--mock", action="store_true", help="mock the drafter (upstream agents are always mocked here)")
     args = parser.parse_args()
     dossier = assemble_dossier(PostgresDataSource(), args.claim, date.fromisoformat(args.as_of))
-    cov, rk, fr = mock_coverage(dossier), mock_risk(dossier), mock_file_reader(dossier)
+    from tests.fake_search import fake_search  # demo CLI only: agents never import the retriever
+
+    cov, rk, fr = mock_coverage(dossier, fake_search), mock_risk(dossier), mock_file_reader(dossier)
     draft = mock_draft(dossier, cov, rk, fr) if args.mock else asyncio.run(run_drafter(dossier, cov, rk, fr))
     print(draft.model_dump_json(indent=2))

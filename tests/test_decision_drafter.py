@@ -5,6 +5,7 @@ import os
 import pytest
 
 from api.claimsense_api.ingest import ingest_all
+from tests.fake_search import fake_search
 from claim_agents.coverage import mock_coverage
 from claim_agents.coverage_line import code_coverage_line
 from claim_agents.injection import InjectionHit
@@ -23,7 +24,7 @@ def setup_module():
 def chain(claim_id: str):
     os.environ["EMBEDDING_PROVIDER"] = "fake"
     dossier = fake_dossier(claim_id)
-    return dossier, mock_coverage(dossier), mock_risk(dossier), mock_file_reader(dossier)
+    return dossier, mock_coverage(dossier, fake_search), mock_risk(dossier), mock_file_reader(dossier)
 
 
 def redraft(draft: DraftDecision, **update) -> DraftDecision:

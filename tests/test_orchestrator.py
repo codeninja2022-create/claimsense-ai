@@ -10,6 +10,7 @@ import pytest
 
 from api.claimsense_api.ingest import ingest_all
 from claim_agents import orchestrator
+from tests.fake_search import fake_search
 from claim_agents.orchestrator import default_runners, run_claim
 from claim_agents.workflow_store import WorkflowStore
 from contracts.common import Provenance
@@ -41,7 +42,8 @@ def loader(claim_id, as_of):
 
 
 def run(claim_id, **kw):
-    return asyncio.run(run_claim(claim_id, AS_OF, user_id="alice", mode="mock", dossier_loader=loader, **kw))
+    return asyncio.run(run_claim(claim_id, AS_OF, user_id="alice", mode="mock", dossier_loader=loader,
+                              **{"runners": default_runners("mock", fake_search=fake_search), **kw}))
 
 
 def counting(runners, fail=None):
@@ -81,7 +83,7 @@ def test_end_to_end_mock_approve_deny_flag():
 
 
 def test_rerun_after_failure_skips_saved_steps():
-    runners, calls = counting(default_runners("mock"), fail=lambda step, n: step == "risk" and n == 1)
+    runners, calls = counting(default_runners("mock", fake_search=fake_search), fail=lambda step, n: step == "risk" and n == 1)
     first = run("CLM-2024-2895", runners=runners)
     assert first.status == "fallback" and "risk" in first.error
     assert db("SELECT step, status FROM agent_outputs WHERE run_id = %s ORDER BY step", first.run_id) == [
@@ -95,7 +97,7 @@ def test_rerun_after_failure_skips_saved_steps():
 
 
 def test_changed_prompt_version_or_model_invalidates_checkpoints(monkeypatch):
-    runners, calls = counting(default_runners("mock"))
+    runners, calls = counting(default_runners("mock", fake_search=fake_search))
     first = run("CLM-2024-2895", runners=runners)
     assert first.status == "succeeded" and sum(calls.values()) == 4
     db("UPDATE workflow_runs SET status = 'fallback' WHERE run_id = %s", first.run_id)
@@ -121,7 +123,7 @@ def test_stuck_run_is_taken_over_only_after_the_heartbeat_timeout():
 
 @pytest.mark.parametrize("case", ["agent_fails_twice", "timeout", "budget", "invalid_draft"])
 def test_failures_end_in_deterministic_fallback_never_approve_or_deny(case, monkeypatch):
-    runners = default_runners("mock")
+    runners = default_runners("mock", fake_search=fake_search)
     claim = "CLM-2024-2895"
     if case == "agent_fails_twice":
         runners, _ = counting(runners, fail=lambda step, n: step == "coverage")
@@ -168,7 +170,7 @@ def test_dossier_load_failure_is_an_error_not_a_fallback():
 
 def test_tokens_from_failed_attempts_count_toward_the_budget(monkeypatch):
     monkeypatch.setenv("MAX_TOKENS_PER_CLAIM", "100")
-    runners = default_runners("mock")
+    runners = default_runners("mock", fake_search=fake_search)
 
     async def spends_then_fails(d, up, hits, stats):
         stats["tokens"] = 500  # tokens used by attempts that then failed validation
@@ -197,7 +199,8 @@ def test_sweep_resumes_only_stuck_runs():
     fresh_id, _ = store.begin("CLM-2024-2822", AS_OF, "h", "mock", 120, 300, triggered_by="alice")
     db("UPDATE workflow_runs SET heartbeat_at = now() - interval '10 minutes' WHERE run_id = %s", stuck_id)
 
-    swept = asyncio.run(orchestrator.sweep_stuck_runs(store=store, dossier_loader=loader))
+    swept = asyncio.run(orchestrator.sweep_stuck_runs(
+        store=store, dossier_loader=loader, runners=default_runners("mock", fake_search=fake_search)))
     assert [(r, c, s) for r, c, s, _ in swept] == [(stuck_id, "CLM-2024-2895", "succeeded")]
     assert db("SELECT status FROM workflow_runs WHERE run_id = %s", fresh_id) == [("running",)]
 

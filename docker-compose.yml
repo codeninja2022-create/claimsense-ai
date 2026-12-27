@@ -19,7 +19,7 @@ services:
   setup:
     build: .
     image: claimsense-api
-    command: sh -c "python -m db.migrate && python -m scripts.set_role_passwords && python -m api.claimsense_api.ingest"
+    command: sh -c "python -m db.migrate && python -m scripts.set_role_passwords && python -m api.claimsense_api.ingest && python -m rag.postgres_corpus"
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-claimsense}:${POSTGRES_PASSWORD:-claimsense}@postgres:5432/${POSTGRES_DB:-claimsense}
       MCP_DB_PASSWORD: ${MCP_DB_PASSWORD:-claimsense_mcp_dev}

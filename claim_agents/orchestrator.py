@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import uuid
 import logging
 import os
 import time
@@ -67,17 +68,25 @@ def _hash(*parts: str) -> str:
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
 
 
-def default_runners(mode: str, client=None) -> dict:
+def default_runners(mode: str, client=None, fake_search=None) -> dict:
     """step -> async fn(dossier, upstream: dict, hits, stats) -> output.
-    With an MCP `client`, Coverage retrieves clauses through the governed door."""
+    Coverage retrieves clauses only through the governed MCP `client`. Tests and mock runs
+    without a server inject `fake_search`, a sync (claim_id, query) -> {"hits": [...]}."""
     async def mcp_search(claim_id, query):
         return await client.acall("search_clauses", claim_id=claim_id, query=query)
 
     def mcp_search_sync(claim_id, query):
         return client.call("search_clauses", claim_id=claim_id, query=query)
 
-    search = mcp_search if client else None
-    search_sync = mcp_search_sync if client else None
+    async def fake_async(claim_id, query):
+        return await asyncio.to_thread(fake_search, claim_id, query)
+
+    if client:
+        search, search_sync = mcp_search, mcp_search_sync
+    elif fake_search:
+        search, search_sync = fake_async, fake_search
+    else:
+        raise ValueError("default_runners needs an MCP client or a fake_search")
     if mode == "mock":
         async def fr(d, up, hits, stats):
             stats["attempts"] = 1
@@ -183,7 +192,7 @@ def load_dossier_from_postgres(claim_id: str, as_of: date):
     return assemble_dossier(PostgresDataSource(), claim_id, as_of)
 
 
-def source_for(user_id: str):
+def source_for(user_id: str, run_id: str | None = None):
     """(dossier_loader, mcp_client) for this user. DATA_SOURCE=mcp (default) or postgres."""
     if os.getenv("DATA_SOURCE", "mcp") == "postgres":
         return load_dossier_from_postgres, None
@@ -191,7 +200,7 @@ def source_for(user_id: str):
     from dossier.mcp_data_source import McpDataSource
     from mcp_server.client import McpClient
 
-    client = McpClient(user_id)
+    client = McpClient(user_id, run_id=run_id)
     return (lambda claim_id, as_of: assemble_dossier(McpDataSource(client), claim_id, as_of)), client
 
 
@@ -209,19 +218,23 @@ async def run_claim(
     """Run the pipeline for `user_id` (required: every governed read is made on that user's behalf)."""
     store = store or WorkflowStore()
     client = None
+    # The id exists before the first read, so dossier-read audit rows carry it. A resumed run keeps its own id.
+    # (A takeover of a stuck run by claim finds its id only in begin(); its reads carry the new id.)
+    run_id = resume_run_id or str(uuid.uuid4())
     if dossier_loader is None:
-        dossier_loader, client = source_for(user_id)
+        dossier_loader, client = source_for(user_id, run_id)
 
-    try:  # no dossier means no facts: an error result, never a fallback ROUTE
+    try:  # no dossier means no facts: an error result, never a fallback ROUTE (and no run row)
         dossier = dossier_loader(claim_id, as_of)
     except Exception as exc:
-        logger.error("run claim=%s dossier load failed: %s", claim_id, exc)
-        return RunResult(status="error", error=f"dossier: {type(exc).__name__}: {exc}")
+        logger.error("run=%s claim=%s dossier load failed: %s", run_id, claim_id, exc)
+        return RunResult(status="error", run_id=run_id, error=f"dossier: {type(exc).__name__}: {exc}")
     dossier_hash = hashlib.sha256(dossier.model_dump_json().encode("utf-8")).hexdigest()
 
     try:
         run_id, resumed = store.begin(
-            claim_id, as_of, dossier_hash, mode, run_timeout(), stuck_after(), resume_run_id, triggered_by=user_id)
+            claim_id, as_of, dossier_hash, mode, run_timeout(), stuck_after(), resume_run_id, triggered_by=user_id,
+            run_id=run_id)
     except (RunBusy, RunNotResumable) as exc:
         return RunResult(status="error", error=f"{type(exc).__name__}: {exc}")
     except Exception as exc:  # database down

@@ -32,8 +32,9 @@ class WorkflowStore:
     def __init__(self, dsn: str | None = None):
         self.dsn = dsn or database_dsn()
 
-    def begin(self, claim_id, as_of, dossier_hash, mode, timeout_s, stuck_after_s, resume_run_id=None, triggered_by=None):
-        """Start a run, take over a stuck one, or resume a named one. Returns (run_id, resumed)."""
+    def begin(self, claim_id, as_of, dossier_hash, mode, timeout_s, stuck_after_s, resume_run_id=None, triggered_by=None, run_id=None):
+        """Start a run, take over a stuck one, or resume a named one. Returns (run_id, resumed).
+        `run_id` is the id the caller already used for its dossier reads (a new run keeps it)."""
         with psycopg.connect(self.dsn) as conn, conn.transaction():
             cur = conn.cursor()
             if resume_run_id:
@@ -56,7 +57,7 @@ class WorkflowStore:
                     raise RunBusy(f"claim {claim_id} has a live run {row[0]}")
                 self._revive(cur, str(row[0]), as_of, dossier_hash, timeout_s)
                 return str(row[0]), True
-            run_id = str(uuid.uuid4())
+            run_id = run_id or str(uuid.uuid4())
             try:
                 cur.execute(
                     "INSERT INTO workflow_runs (run_id, claim_id, as_of, mode, status, dossier_hash, deadline_at, triggered_by) "
