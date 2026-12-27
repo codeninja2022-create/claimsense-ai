@@ -1,0 +1,73 @@
+{
+  "note": "Offline demo: tokens signed with a local test key and Entra-shaped claims; the on-behalf-of exchange is faked. It proves our code paths, not Entra. The live Entra run is separate.",
+  "request": "POST /claims/CLM-2024-1800/recommendation?as_of=2024-12-31",
+  "alice": {
+    "status": 200,
+    "run_id": "83a654b1-d363-4e3a-aae5-63551b8ee91f",
+    "outcome": "FLAG"
+  },
+  "bob": {
+    "status": 403,
+    "body": {
+      "detail": "Claim access refused"
+    }
+  },
+  "bob_unknown_claim": {
+    "status": 403,
+    "body": {
+      "detail": "Claim access refused"
+    }
+  },
+  "agent_runs_started": [
+    "alice"
+  ],
+  "workflow_runs_for_bob": 0,
+  "granted_mcp_reads_for_bob": 0,
+  "audit_rows_for_the_claim": [
+    {
+      "user": "alice",
+      "source": "mcp",
+      "action": "cms.check_access",
+      "resource": "claim/CLM-2024-1800",
+      "decision": "granted",
+      "reason": "AZ-02 assigned adjuster",
+      "actor": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+    },
+    {
+      "user": "alice",
+      "source": "api",
+      "action": "api.recommend",
+      "resource": "claim/CLM-2024-1800",
+      "decision": "granted",
+      "reason": "entitled; run starts",
+      "actor": null
+    },
+    {
+      "user": "alice",
+      "source": "mcp",
+      "action": "cms.get_claim",
+      "resource": "claim/CLM-2024-1800",
+      "decision": "granted",
+      "reason": "AZ-02 assigned adjuster",
+      "actor": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+    },
+    {
+      "user": "bob",
+      "source": "mcp",
+      "action": "cms.check_access",
+      "resource": "claim/CLM-2024-1800",
+      "decision": "denied",
+      "reason": "AZ-02 not assigned",
+      "actor": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+    },
+    {
+      "user": "bob",
+      "source": "api",
+      "action": "api.recommend",
+      "resource": "claim/CLM-2024-1800",
+      "decision": "denied",
+      "reason": "AZ-02 not entitled",
+      "actor": null
+    }
+  ]
+}

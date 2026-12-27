@@ -6,28 +6,18 @@ import os
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from datetime import date
+
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
+
+from api.claimsense_api.auth import Principal, audit, current_principal, resource_for
 
 
 
 logger = logging.getLogger(__name__)
 APP_ENV = os.getenv("APP_ENV", "local")
-
-
-def dev_user(
-    request: Request,
-    x_dev_user: Annotated[str | None, Header(alias="X-Dev-User")] = None,
-) -> str:
-    env = os.getenv("APP_ENV", "local")
-    if not x_dev_user:
-        raise HTTPException(status_code=401, detail="Authentication required")
-    if env != "local":
-        raise HTTPException(status_code=401, detail="Authentication required")
-    if not request.url.hostname or request.url.hostname not in {"localhost", "127.0.0.1", "::1"}:
-        raise HTTPException(status_code=401, detail="Authentication required")
-    return x_dev_user
 
 
 def refused() -> JSONResponse:
@@ -63,7 +53,7 @@ app.add_middleware(
         "http://[::1]:5173",
     ],
     allow_credentials=False,
-    allow_methods=["GET", "OPTIONS"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -75,19 +65,13 @@ async def http_exception_handler(request: Request, exc: HTTPException):
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
 
-def mcp_client(user_id: str):
-    from mcp_server.client import McpClient
-
-    return McpClient(user_id)
-
-
-def governed(user_id: str, tool: str, **args):
+def governed(principal: Principal, tool: str, **args):
     """Every data read goes through the governed MCP server; this API holds no client-data credentials."""
     from contracts.common import ErrorCode
     from mcp_server.errors import McpError
 
     try:
-        return mcp_client(user_id).call(tool, **args)
+        return principal.client().call(tool, **args)
     except McpError as exc:
         if exc.code is ErrorCode.UNAUTHENTICATED:
             raise HTTPException(status_code=401, detail="Authentication required") from exc
@@ -96,11 +80,50 @@ def governed(user_id: str, tool: str, **args):
         return refused()          # REFUSED and VALIDATION share one body: IDs cannot be probed
 
 
+def audited_read(principal: Principal, request: Request, action: str, tool: str, **args):
+    """Read through MCP, then write the API's own audit row (granted or denied)."""
+    result = governed(principal, tool, **args)
+    decision = "denied" if isinstance(result, JSONResponse) else "granted"
+    audit(principal.request_id, principal.user_id, principal.roles, action, resource_for(request), decision,
+          "MCP refused" if decision == "denied" else "MCP allowed")
+    return result
+
+
 @app.get("/claims")
-def list_claims(user_id: Annotated[str, Depends(dev_user)]):
-    return governed(user_id, "list_assigned_claims")
+def list_claims(request: Request, principal: Annotated[Principal, Depends(current_principal)]):
+    return audited_read(principal, request, "api.list_claims", "list_assigned_claims")
 
 
 @app.get("/claims/{claim_id}")
-def get_claim(claim_id: str, user_id: Annotated[str, Depends(dev_user)]):
-    return governed(user_id, "get_claim_view", claim_id=claim_id)
+def get_claim(claim_id: str, request: Request, principal: Annotated[Principal, Depends(current_principal)]):
+    return audited_read(principal, request, "api.get_claim", "get_claim_view", claim_id=claim_id)
+
+
+@app.post("/claims/{claim_id}/recommendation")
+async def recommend(claim_id: str, as_of: date, request: Request,
+                    principal: Annotated[Principal, Depends(current_principal)]):
+    """Draft a recommendation for one claim. The order is the point:
+    1. the user is verified (dependency), 2. MCP says whether this user may touch this claim,
+    3. only then does the orchestrator start. A refusal runs no agent and returns no data."""
+    from claim_agents.orchestrator import run_claim
+
+    resource, action = resource_for(request), "api.recommend"
+    allowed = await asyncio.to_thread(governed, principal, "check_claim_access", claim_id=claim_id)
+    if isinstance(allowed, JSONResponse):                       # refused or unknown claim: same 403, nothing started
+        audit(principal.request_id, principal.user_id, principal.roles, action, resource, "denied", "AZ-02 not entitled")
+        return allowed
+    audit(principal.request_id, principal.user_id, principal.roles, action, resource, "granted", "entitled; run starts")
+    result = await run_claim(
+        claim_id, as_of, user_id=principal.user_id, mode=os.getenv("RECOMMENDATION_MODE", "mock"),
+        user_token=principal.mcp_token, request_id=principal.request_id)
+    if result.status == "error":
+        error = result.error or ""
+        if "REFUSED" in error:
+            return refused()
+        if "UNAUTHENTICATED" in error:
+            raise HTTPException(status_code=401, detail="Authentication required")
+        if "RunBusy" in error:
+            raise HTTPException(status_code=409, detail="A run for this claim is already in progress")
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    return {"status": result.status, "run_id": result.run_id,
+            "recommendation": result.recommendation.model_dump(mode="json")}
