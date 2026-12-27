@@ -1,6 +1,6 @@
 # Module 7 plan: real identity with Microsoft Entra ID (revised 2026-12-27)
 
-Status: **plan only; auth code not started.** Revised after the Cognito check: Cognito is blocked on the IK AWS account, so Module 7 uses **Microsoft Entra ID** with the OAuth 2.0 on-behalf-of (OBO) flow. The spike script `scripts/entra_spike.py` comes first. See D-011.
+Status: **approved and built 2026-12-27** (see D-012 and `LATEST.md`). Revised after the Cognito check: Cognito is blocked on the IK AWS account, so Module 7 uses **Microsoft Entra ID** with the OAuth 2.0 on-behalf-of (OBO) flow. The spike script `scripts/entra_spike.py` comes first. See D-011.
 
 ## 0. Folded in before Module 7 (done, commit `15b0204`, 176 passed, 4 skipped)
 - **(a)** `make up` loads the policy corpus (compose `setup` runs `python -m rag.postgres_corpus`).

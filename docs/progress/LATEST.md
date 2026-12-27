@@ -1,29 +1,33 @@
 # Progress: latest
 
-Updated 2026-12-26.
+Updated 2026-12-27.
 
 ## Status
 | Item | Status |
 |---|---|
-| Modules 1–5 | done / approved |
-| Module 6 (governed MCP server, reads) | **implemented, awaiting review** |
-| Modules 7+ | not started |
+| Modules 1–6 | done / approved |
+| Module 7 (Entra ID auth, on-behalf-of, audit at both ends) | **built and tested offline; awaiting review** |
+| Modules 8+ | not started |
 
-## Module 6 in one paragraph
-`mcp_server/` is a separate service (streamable HTTP, its own container) and the only reader of client data. Tools: get_claim, get_claim_history (minimal projection, authorised via the parent claim), get_policy_for_claim, list_documents, get_document_text, search_clauses (authorised server-side, `k` fixed at 6), list_assigned_claims and get_claim_view (dashboard composite). Each call: identify, authorise (AZ-01/02/03), write an append-only `audit_events` row (fail closed), then read. `McpDataSource` and the Coverage tool call it; the API dashboard calls it too. Migration 0006 creates two roles with no passwords (`claimsense_mcp`: client tables; `claimsense_app`: workflow tables only); `scripts/set_role_passwords.py` sets them. `--user` is required, `workflow_runs.triggered_by` stores it, and the startup sweep resumes as that user. See D-009 and `docs/progress/PLAN_M6.md`.
+## Module 7 in one paragraph
+The API verifies the user's Entra v2 token, trades it (MSAL on-behalf-of) for an MCP-only token, and MCP verifies that token itself: issuer, tenant, audience = MCP, scope `Read` (case-insensitive, name from config), `azp` = the API app, `oid` mapped to `users.idp_oid`, roles from the `roles` claim, drift against `users.roles` refused. New `POST /claims/{id}/recommendation?as_of=` asks MCP `check_claim_access` first; a refusal is a 403 identical to an unknown claim, with no run, no checkpoint and no model call. The API writes its own audit rows (allowed and denied, including 401s); MCP writes its rows with `actor` = the API app; both carry the request id. The sweep only marks stuck runs `abandoned`; the next authorised request takes the run over from its checkpoints. See D-011, D-012, `docs/progress/PLAN_M7.md` and `ENTRA_SETUP.md`.
+
+## Folded in first (commit `15b0204`)
+`make up` loads the policy corpus; `run_id` exists before the dossier load; Coverage searches only through MCP (fakes injected in tests and mock mode).
 
 ## Evidence
-- `python -m pytest -q`: 172 passed, 4 skipped (separate test database, run alone).
-- `tests/test_mcp.py`: the dossier through MCP equals the direct-database dossier (two claims); every claim-scoped tool, including `search_clauses`, refuses a non-assignee with a body identical to a non-existent claim; senior adjuster reads all, auditor/SIU/unknown user do not; wrong token is unauthenticated and audited as anonymous; history items have exactly five fields; validation and unreachable-server errors; an audit failure fails closed and returns no data.
-- `tests/test_roles_and_audit_table.py`: the migration sets no password; the app role gets permission denied on claims, policies, documents, clauses and audit; the MCP role cannot write client tables or touch workflow tables; audit UPDATE, DELETE and TRUNCATE fail for the MCP role and the owner.
-- `tests/test_mcp_orchestrator.py`: a mock run through MCP audits every read including Coverage's search (carrying the run id); a refused or unreachable read is an error result with no run row and no fallback; the sweep resumes a stuck run as its `triggered_by` user and leaves a run with no user alone.
-- Compose stack (`docker compose up -d --build`): postgres, setup, mcp, api, frontend. Through the API, alice got 200 on her claim; bob got 403 with an identical body for alice's claim and a non-existent claim; inside the `api` container, the app role could read `workflow_runs` and got `InsufficientPrivilege` on `claims`.
-- Live runs through the door (all four agents live, `--user david` and `--user alice`; files in `evidence/module6/`): CLM-2024-2895 APPROVE, net $8,700.00 (File Reader and Drafter each needed attempt 2); ADV-01 CLM-2024-1800 FLAG (all attempts 1). `audit_events` shows the granted reads per user.
+- `python -m pytest -q`: **215 passed, 4 skipped** (was 176). Run once at a time.
+- `tests/test_auth.py` (13): verifier matrix: valid; wrong issuer, tenant, audience; expired; bad signature; v1 token; no oid; garbage; `alg=none`; missing scope; wrong `azp`; unknown roles; config and scope names from env.
+- `tests/test_mcp_tokens.py` (14): MCP accepts a delegated token and the audit row names the acting app; bob is refused alice's claim and audited; nine bad-token cases are UNAUTHENTICATED (API-audience token, wrong or missing `azp`, missing scope, expired, no role, role drift, unknown oid, garbage); the local service token is refused outside local mode; senior reads any claim, SIU and auditor do not; refused and unknown claims are indistinguishable.
+- `tests/test_api_auth.py` (11): **two same-role adjusters on the same claim**: alice 200, bob 403 identical to an unknown claim; one agent run started (alice's), none for bob, no `workflow_runs` row for bob, no granted MCP read for bob; one denied API row and one denied MCP row share bob's request id; no token appears in the logs. Seven unauthenticated cases are 401 with an audit row each and no run; an API audit failure fails closed; SIU and auditor are refused; sweep abandons, next request resumes with reused checkpoints.
+- `evidence/module7/two_adjusters_offline.json`: the 200/403 demo with its audit rows. **It is offline evidence**: tokens signed with a local test key and the Entra exchange faked, so it proves our code paths, not Entra.
+- Live Entra spike (`scripts/entra_spike.py`, run by Dhanya): alice passed. User token: v2 issuer, `aud` = API client id, `scp` claims, `roles` ["adjuster"], `oid`. OBO token: `aud` = MCP client id, `azp` = API client id, same `oid`, `roles` ["adjuster"]. Token lifetime about 84 minutes; the OBO result includes a refresh token. The MCP scope is named `Read`, so scope comparison is case-insensitive and the names come from config.
 
 ## Honest notes
-- Earlier test failures and 10-minute hangs were my own: two pytest processes sharing one test database deadlocked. Run the suite once at a time.
-- The live Drafter needed a retry on 2895 this time (it chose ROUTE below the APPROVE floor, and the guardrail corrected it); live variance remains a Module 9 measurement.
-- Authorisation is real only on the MCP reads. The API routes still use the dev header until Module 7; AZ-04 (SIU), writes and idempotency come with Modules 7 and 8.
-- Audit rows carry no `latency_ms` and dossier-read rows carry no `run_id` (see D-009).
-- Policy corpus loading (`make corpus-db`) is still a separate step; `make up` does not load clauses.
-- The CI workflow runs the suite with the same conftest (it creates and migrates `claimsense_test` and sets role passwords); GitHub Actions run 52016026576 for `ce4a0c2` passed: backend (46 s), frontend (20 s) and image (33 s).
+- **sam's spike result was not in the approval message** (it contained a placeholder), so it is not recorded. The role map assumes the app role values are `adjuster`, `senior_adjuster`, `siu`, `auditor` (override with `ENTRA_ROLE_MAP`). Please send sam's claims.
+- **Nothing has run against the real tenant through the API yet.** The verifier and exchange are tested with a local key; the real tenant was exercised only by the spike. The next step is a live two-user run (alice and bob through the real API with real device-code tokens). It needs your `entra_oids.local.csv`; the live two-user item in the checklist stays unticked until then.
+- Tokens are never stored or logged (a test checks the logs), but MSAL keeps its token cache in process memory while the API runs, including the refresh token.
+- The synchronous POST can take up to the 120 s run limit (Module 12 note: ALB idle timeout or make it async).
+- API audit rows for unauthenticated requests are written for every attempt, which an anonymous caller could use to grow the table; rate limiting is a Module 12 item.
+- Compose: MCP no longer gets the whole `.env` (it must not see the API client secret). `docker compose config` validates, but I did not bring the stack up for this module.
+- CI for this push: result recorded below once checked.

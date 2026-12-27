@@ -39,10 +39,15 @@ services:
       MCP_DATABASE_URL: postgresql://claimsense_mcp:${MCP_DB_PASSWORD:-claimsense_mcp_dev}@postgres:5432/${POSTGRES_DB:-claimsense}
       MCP_SERVICE_TOKEN: ${MCP_SERVICE_TOKEN:-dev-service-token}
       MCP_HOST: 0.0.0.0
-      APP_ENV: local
-    env_file:
-      - path: .env
-        required: false
+      APP_ENV: ${APP_ENV:-local}
+      # Entra: MCP verifies tokens; it never gets the API client secret.
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      ENTRA_API_CLIENT_ID: ${ENTRA_API_CLIENT_ID:-}
+      ENTRA_MCP_CLIENT_ID: ${ENTRA_MCP_CLIENT_ID:-}
+      ENTRA_MCP_SCOPE: ${ENTRA_MCP_SCOPE:-}
+      ENTRA_ROLE_MAP: ${ENTRA_ROLE_MAP:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     volumes:
       - ./data/documents:/app/data/documents:ro
     ports:
@@ -58,9 +63,9 @@ services:
       DATABASE_URL: postgresql://claimsense_app:${APP_DB_PASSWORD:-claimsense_app_dev}@postgres:5432/${POSTGRES_DB:-claimsense}
       MCP_URL: http://mcp:8100/mcp
       MCP_SERVICE_TOKEN: ${MCP_SERVICE_TOKEN:-dev-service-token}
-      APP_ENV: local
+      APP_ENV: ${APP_ENV:-local}
     env_file:
-      - path: .env
+      - path: .env      # includes the ENTRA_* values the API needs (it holds the API client secret)
         required: false
     ports:
       - "127.0.0.1:8000:8000"

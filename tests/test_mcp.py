@@ -31,7 +31,8 @@ def client(url, user, **kw):
 
 
 def audit_rows(**where):
-    clause = " AND ".join(f"{k} = %s" for k in where)
+    clause = " AND ".join(f"{k} = %s" for k in {"source": "mcp", **where})
+    where = {"source": "mcp", **where}          # API rows share the table; these tests judge MCP's own
     with psycopg.connect(DATABASE_URL) as conn:
         return conn.execute(f"SELECT user_id, action, resource, decision, reason FROM audit_events WHERE {clause}",
                             tuple(where.values())).fetchall()

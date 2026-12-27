@@ -37,9 +37,9 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 
 ## Milestone 4: Integration and access control
 - [x] Data access boundary (MCP server) deployed and callable (compose `mcp` service on :8100; `docker compose up -d --build` checked; evidence/module6/)
-- [ ] Authorization on every route; no valid token → refused
+- [x] Authorization on every route; no valid token → refused (Entra token verified at the API; 401 and an audit row for no token, bad token, expired, wrong audience, missing scope, unknown oid; `tests/test_api_auth.py`)
 - [x] Access control in code, executed before any agent (AZ-01..03 in `mcp_server/gateway.py`; refused reads end the run before any agent)
-- [ ] Two-user access test recorded (both requests and responses, same claim)
+- [~] Two-user access test recorded (both requests and responses, same claim): offline record in `evidence/module7/two_adjusters_offline.json` (local test key, faked exchange); live Entra record still to do
 - [x] Audit record for every call, granted or denied (user, action, resource): `audit_events`, append-only, fail-closed; reads only so far, writes in Module 8
 
 ## Milestone 5: Evaluation, observability, reliability, handover
@@ -57,7 +57,7 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 
 ## Acceptance criteria (first-time user, working alone)
 - [ ] Decision on any claim, with reasoning and citations
-- [ ] Refusal on entitlement: no claim data returned, refusal audited
+- [x] Refusal on entitlement: no claim data returned, refusal audited (403 identical to an unknown claim; API and MCP rows share the request id)
 - [ ] Attribution: model judgment vs deterministic computation visible
 - [ ] Evidence: 150-case report, two-user record, dashboard + alarm, green CI
 - [ ] Operability: runbook procedures work as written
