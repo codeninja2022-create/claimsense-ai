@@ -14,6 +14,7 @@ CONFIG = EntraConfig(
     mcp_client_id="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
     api_client_secret="not-a-real-secret",
     mcp_scope_name="Read",      # the real tenant names it with a capital R
+    web_client_id="cccccccc-cccc-cccc-cccc-cccccccccccc",
 )
 KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 OTHER_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -47,7 +48,7 @@ def make_token(*, aud: str, user: str = "alice", scp: str = "claims", azp: str |
 
 def user_token(user: str = "alice", **kw) -> str:
     """What the API receives: audience = API app, scope claims, acquired by the web app."""
-    return make_token(aud=CONFIG.api_client_id, user=user, scp="claims", azp="web-client", **kw)
+    return make_token(aud=CONFIG.api_client_id, user=user, scp="claims", azp=CONFIG.web_client_id, **kw)
 
 
 def obo_token(user: str = "alice", **kw) -> str:

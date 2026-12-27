@@ -66,11 +66,11 @@ def test_missing_scope_wrong_acting_app_and_unknown_roles():
 
 
 def test_config_reads_scope_names_and_role_map_from_env(monkeypatch):
-    for name, value in {"ENTRA_TENANT_ID": "t", "ENTRA_API_CLIENT_ID": "a", "ENTRA_MCP_CLIENT_ID": "m",
+    for name, value in {"ENTRA_WEB_CLIENT_ID": "w","ENTRA_TENANT_ID": "t", "ENTRA_API_CLIENT_ID": "a", "ENTRA_MCP_CLIENT_ID": "m",
                         "ENTRA_MCP_SCOPE": "api://m/Read", "ENTRA_ROLE_MAP": "Claims.Adjuster=adjuster"}.items():
         monkeypatch.setenv(name, value)
     config = EntraConfig.from_env()
-    assert config.mcp_scope_name == "Read" and config.mcp_scope == "api://m/Read"
+    assert config.web_client_id == "w" and config.mcp_scope_name == "Read" and config.mcp_scope == "api://m/Read"
     assert config.role_map["claims.adjuster"] == "adjuster"
     assert "ENTRA_API_CLIENT_SECRET" not in repr(config) and "secret" not in repr(config).lower()
     monkeypatch.delenv("ENTRA_TENANT_ID")

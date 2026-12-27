@@ -141,6 +141,9 @@ def test_two_same_role_adjusters_one_gets_200_the_other_403_with_no_data_and_no_
     ("expired", bearer(user_token("alice", expires_in=-3600))),
     ("wrong audience (an MCP token sent to the API)", bearer(obo_token("alice"))),
     ("missing claims scope", bearer(make_token(aud=CONFIG.api_client_id, scp="other"))),
+    ("azp is another app, not claimsense-web", bearer(make_token(aud=CONFIG.api_client_id, scp="claims", azp="some-other-app"))),
+    ("azp is the API itself", bearer(make_token(aud=CONFIG.api_client_id, scp="claims", azp=CONFIG.api_client_id))),
+    ("no azp at all", bearer(make_token(aud=CONFIG.api_client_id, scp="claims"))),
     ("oid unknown to us", bearer(user_token("alice", oid="00000000-0000-0000-0000-00000000dead"))),
 ])
 def test_unauthenticated_requests_are_401_run_nothing_and_are_audited(api, label, headers):
@@ -180,3 +183,14 @@ def test_sweep_abandons_a_stuck_run_and_the_next_authorised_request_resumes_it(a
     assert again.status_code == 200 and again.json()["run_id"] == run_id
     notes = " ".join(again.json()["recommendation"]["validator_notes"])
     assert "RESUMED: reused saved steps: " in notes and all(s in notes for s in ("file_reader", "coverage", "risk"))
+
+
+def test_the_api_refuses_everyone_when_the_web_client_is_not_configured(api):
+    from dataclasses import replace
+
+    app.dependency_overrides[api_auth] = lambda: ApiAuth(
+        replace(CONFIG, web_client_id=""), EntraVerifier(replace(CONFIG, web_client_id=""), CONFIG.api_client_id, resolver),
+        fake_exchange)
+    response = api.post(URL, headers=bearer(user_token("alice")))
+    assert response.status_code == 401 and api.runs == []
+

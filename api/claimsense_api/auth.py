@@ -97,7 +97,10 @@ def current_principal(
     bearer = (authorization or "").removeprefix("Bearer ").strip()
     if bearer and bearer.count(".") == 2 and entra is not None:
         try:
-            entra.verifier.verify(bearer, required_scope=entra.config.api_scope_name)
+            # only our UI app (claimsense-web) may call the API: azp must be its client id. If it is not
+            # configured, nobody passes (fail closed).
+            entra.verifier.verify(bearer, required_scope=entra.config.api_scope_name,
+                                  required_azp=entra.config.web_client_id or "web-client-not-configured")
         except TokenError as exc:
             deny_unauthenticated(request, request_id, f"AZ-01 {exc.reason}")
         try:

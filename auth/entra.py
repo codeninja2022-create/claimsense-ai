@@ -31,6 +31,7 @@ class EntraConfig:
     api_client_secret: str = field(default="", repr=False)
     api_scope_name: str = "claims"      # scope names come from config; comparisons ignore case
     mcp_scope_name: str = "read"
+    web_client_id: str = ""             # the only app allowed to call the API (the token's azp); empty = nobody
     role_map: dict = field(default_factory=lambda: dict(DEFAULT_ROLES))   # app role value -> our role
 
     @property
@@ -66,7 +67,8 @@ class EntraConfig:
             role_map[key.strip().lower()] = value.strip()
         return cls(
             tenant_id=os.environ["ENTRA_TENANT_ID"], api_client_id=os.environ["ENTRA_API_CLIENT_ID"],
-            mcp_client_id=os.environ["ENTRA_MCP_CLIENT_ID"], api_client_secret=os.getenv("ENTRA_API_CLIENT_SECRET", ""),
+            mcp_client_id=os.environ["ENTRA_MCP_CLIENT_ID"], web_client_id=os.getenv("ENTRA_WEB_CLIENT_ID", ""),
+            api_client_secret=os.getenv("ENTRA_API_CLIENT_SECRET", ""),
             api_scope_name=scope_name("ENTRA_API_SCOPE", "ENTRA_API_SCOPE_NAME", "claims"),
             mcp_scope_name=scope_name("ENTRA_MCP_SCOPE", "ENTRA_MCP_SCOPE_NAME", "read"),
             role_map=role_map)

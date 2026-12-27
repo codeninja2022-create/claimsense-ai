@@ -27,5 +27,8 @@ audrey,<object id>
 ```
 then `make ingest` (or `python -m api.claimsense_api.ingest`). `python scripts/entra_spike.py` prints the `oid` of whoever signs in.
 
+## Hardening
+The API requires the user token's `azp` to equal `ENTRA_WEB_CLIENT_ID`, so only the claimsense-web app can call it (a token from any other app, or with no `azp`, is 401; if `ENTRA_WEB_CLIENT_ID` is unset nobody passes). MCP separately requires `azp` = the API app.
+
 ## Live check
-`pip install msal python-dotenv && python scripts/entra_spike.py` signs in by device code and does one on-behalf-of exchange. Result 2026-12-27: alice passed (v2 issuer, `aud` = API client id, `scp` claims, `roles` ["adjuster"]; OBO token `aud` = MCP client id, `azp` = API client id, same `oid`, `roles` ["adjuster"]); token lifetime about 84 minutes; the OBO result includes a refresh token. **sam's result was not included in the message that approved this build, so it is not recorded here.**
+`pip install msal python-dotenv && python scripts/entra_spike.py` signs in by device code and does one on-behalf-of exchange. Result 2026-12-27: alice passed (v2 issuer, `aud` = API client id, `scp` claims, `roles` ["adjuster"]; OBO token `aud` = MCP client id, `azp` = API client id, same `oid`, `roles` ["adjuster"]); token lifetime about 84 minutes; the OBO result includes a refresh token. **sam's result: still not recorded.** Both approval messages contained a placeholder (`[paste sam's roles line, checklist and RESULT here]`) instead of the output, so I have not written anything for sam. Paste the real lines and I will add them.
