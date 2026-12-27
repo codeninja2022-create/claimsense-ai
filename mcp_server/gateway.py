@@ -14,6 +14,7 @@ from pathlib import Path
 
 import psycopg
 
+from auth.entra import EntraConfig, EntraVerifier, TokenError
 from contracts.common import ErrorCode, ErrorEnvelope
 from db.roles import role_dsn
 from dossier.postgres_data_source import DOCUMENT_ROOT, PostgresDataSource
@@ -33,6 +34,7 @@ class Identity:
     licensed: bool
     request_id: uuid.UUID
     run_id: uuid.UUID | None
+    actor: str | None = None        # the acting application (the token's azp); None in local mode
 
 
 def _uuid(value: str | None) -> uuid.UUID | None:
@@ -44,26 +46,49 @@ def _uuid(value: str | None) -> uuid.UUID | None:
 
 class Gateway:
     def __init__(self, dsn: str | None = None, token: str | None = None,
-                 document_root: Path | None = None, app_env: str | None = None):
+                 document_root: Path | None = None, app_env: str | None = None,
+                 verifier: EntraVerifier | None = None, config: EntraConfig | None = None):
         self.dsn = dsn or role_dsn("mcp")
+        self.config = config or (verifier.config if verifier else EntraConfig.from_env())
+        self.verifier = verifier or (EntraVerifier(self.config, self.config.mcp_client_id) if self.config else None)
         self.token = token if token is not None else os.getenv("MCP_SERVICE_TOKEN", "")
         self.document_root = document_root
         self.app_env = app_env
         self.backend = PostgresDataSource(dsn=self.dsn)
 
-    # ---- identity (Module 7 replaces the body of this function with Cognito token verification) ----
+    # ---- identity: an Entra on-behalf-of token, or (APP_ENV=local only) the service token + user header ----
     def resolve_identity(self, headers) -> Identity:
         env = self.app_env or os.getenv("APP_ENV", "local")
         request_id = _uuid(headers.get("x-request-id")) or uuid.uuid4()
+        run_id = _uuid(headers.get("x-run-id"))
         presented = (headers.get("authorization") or "").removeprefix("Bearer ").strip()
         user_id = headers.get("x-claimsense-user")
-        if env != "local" or not self.token or not hmac.compare_digest(presented, self.token) or not user_id:
+        if env == "local" and self.token and user_id and hmac.compare_digest(presented, self.token):
+            with psycopg.connect(self.dsn) as conn:
+                row = conn.execute("SELECT roles, licensed FROM users WHERE user_id = %s", (user_id,)).fetchone()
+            if row is None:
+                raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 unknown user")
+            return Identity(user_id, tuple(row[0]), row[1], request_id, run_id)
+        if self.verifier is None or presented.count(".") != 2:
             raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 no valid identity")
+        return self._identity_from_token(presented, request_id, run_id)
+
+    def _identity_from_token(self, token: str, request_id, run_id) -> Identity:
+        try:   # signature, issuer, tenant, audience = MCP, expiry; scope Read; acting application = the API
+            claims = self.verifier.verify(
+                token, required_scope=self.config.mcp_scope_name, required_azp=self.config.api_client_id)
+        except TokenError as exc:
+            raise McpError(ErrorCode.UNAUTHENTICATED, reason=f"AZ-01 {exc.reason}") from None
         with psycopg.connect(self.dsn) as conn:
-            row = conn.execute("SELECT roles, licensed FROM users WHERE user_id = %s", (user_id,)).fetchone()
+            row = conn.execute("SELECT user_id, roles, licensed FROM users WHERE idp_oid = %s",
+                               (claims.oid,)).fetchone()
         if row is None:
-            raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 unknown user")
-        return Identity(user_id, tuple(row[0]), row[1], request_id, _uuid(headers.get("x-run-id")))
+            raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 unknown oid")
+        if not claims.roles:
+            raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 no recognised role")
+        if set(claims.roles) != set(row[1]):      # the token is the truth; the table is a drift tripwire
+            raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 role drift")
+        return Identity(row[0], claims.roles, row[2], request_id, run_id, actor=claims.azp)
 
     # ---- authorisation (code, before any read) ----
     def authorize_claim(self, identity: Identity, claim_id: str) -> tuple[bool, str]:
@@ -86,10 +111,10 @@ class Gateway:
             with psycopg.connect(self.dsn) as conn:
                 conn.execute(
                     "INSERT INTO audit_events (event_id, request_id, run_id, user_id, roles, action, resource, "
-                    "decision, reason) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                    "decision, reason, source, actor) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,'mcp',%s)",
                     (uuid.uuid4(), request_id, identity.run_id if identity else None,
                      identity.user_id if identity else "anonymous", list(identity.roles) if identity else [],
-                     action, resource, decision, reason[:120]))
+                     action, resource, decision, reason[:120], identity.actor if identity else None))
         except psycopg.Error as exc:  # fail closed: no audit row, no data
             logger.error("audit write failed: %s", exc)
             raise McpError(ErrorCode.UPSTREAM_UNAVAILABLE, retryable=True, reason="audit unavailable") from exc
@@ -132,6 +157,27 @@ class Gateway:
         envelope = ErrorEnvelope(code=exc.code, message=MESSAGES.get(exc.code, "Error"),
                                  request_id=request_id, retryable=exc.retryable)
         return {"ok": False, "error": envelope.model_dump(mode="json")}
+
+    # ---- identity and access checks (no claim data) ----
+    def whoami(self, headers):
+        """Who the token says the caller is, in our terms. Works for every authenticated role."""
+        request_id = _uuid(headers.get("x-request-id")) or uuid.uuid4()
+        try:
+            identity = self.resolve_identity(headers)
+        except McpError as exc:
+            self.audit(None, request_id, "iam.whoami", "identity/self", "denied", exc.reason)
+            return self.error(exc, request_id)
+        try:
+            self.audit(identity, request_id, "iam.whoami", "identity/self", "granted", "AZ-01 identity")
+        except McpError as exc:
+            return self.error(exc, request_id)
+        return {"ok": True, "data": {"user_id": identity.user_id, "roles": list(identity.roles),
+                                     "licensed": identity.licensed}}
+
+    def check_claim_access(self, headers, claim_id):
+        """Same AZ-02/AZ-03 decision as a read, but returns only {"allowed": true}. The API calls this
+        before it starts the orchestrator, so a refused request runs no agent."""
+        return self.call(headers, "cms.check_access", claim_id, lambda i: {"allowed": True})
 
     # ---- reads ----
     def get_claim(self, headers, claim_id):

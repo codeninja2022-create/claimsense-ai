@@ -26,6 +26,16 @@ def build_server(gateway: Gateway | None = None, host: str = "127.0.0.1", port: 
         return json.dumps(await anyio.to_thread.run_sync(fn, *args), default=str)
 
     @mcp.tool()
+    async def whoami(ctx: Context) -> str:
+        """The caller's user id and roles, from the verified token."""
+        return await run(gw.whoami, headers(ctx))
+
+    @mcp.tool()
+    async def check_claim_access(claim_id: str, ctx: Context) -> str:
+        """Is the caller entitled to this claim? Returns {"allowed": true} or the standard refusal. No claim data."""
+        return await run(gw.check_claim_access, headers(ctx), claim_id)
+
+    @mcp.tool()
     async def get_claim(claim_id: str, ctx: Context) -> str:
         """Read one claim the caller is entitled to."""
         return await run(gw.get_claim, headers(ctx), claim_id)

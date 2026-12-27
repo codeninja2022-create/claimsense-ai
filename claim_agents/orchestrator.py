@@ -192,7 +192,8 @@ def load_dossier_from_postgres(claim_id: str, as_of: date):
     return assemble_dossier(PostgresDataSource(), claim_id, as_of)
 
 
-def source_for(user_id: str, run_id: str | None = None):
+def source_for(user_id: str, run_id: str | None = None, user_token: str | None = None,
+               request_id: str | None = None):
     """(dossier_loader, mcp_client) for this user. DATA_SOURCE=mcp (default) or postgres."""
     if os.getenv("DATA_SOURCE", "mcp") == "postgres":
         return load_dossier_from_postgres, None
@@ -200,7 +201,7 @@ def source_for(user_id: str, run_id: str | None = None):
     from dossier.mcp_data_source import McpDataSource
     from mcp_server.client import McpClient
 
-    client = McpClient(user_id, run_id=run_id)
+    client = McpClient(user_id, run_id=run_id, user_token=user_token, request_id=request_id)
     return (lambda claim_id, as_of: assemble_dossier(McpDataSource(client), claim_id, as_of)), client
 
 
@@ -214,6 +215,8 @@ async def run_claim(
     dossier_loader=None,
     runners: dict | None = None,
     resume_run_id: str | None = None,
+    user_token: str | None = None,       # Entra on-behalf-of token for MCP (in memory only); None = local mode
+    request_id: str | None = None,       # the API request id, so audit rows at both ends correlate
 ) -> RunResult:
     """Run the pipeline for `user_id` (required: every governed read is made on that user's behalf)."""
     store = store or WorkflowStore()
@@ -222,7 +225,7 @@ async def run_claim(
     # (A takeover of a stuck run by claim finds its id only in begin(); its reads carry the new id.)
     run_id = resume_run_id or str(uuid.uuid4())
     if dossier_loader is None:
-        dossier_loader, client = source_for(user_id, run_id)
+        dossier_loader, client = source_for(user_id, run_id, user_token, request_id)
 
     try:  # no dossier means no facts: an error result, never a fallback ROUTE (and no run row)
         dossier = dossier_loader(claim_id, as_of)
