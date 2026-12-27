@@ -86,14 +86,14 @@ def test_server_down_is_an_error_result_not_a_fallback(monkeypatch):
     assert db("SELECT count(*) FROM workflow_runs") == [(0,)]
 
 
-def test_sweep_resumes_a_stuck_run_as_the_user_who_triggered_it():
+def test_sweep_abandons_a_stuck_run_without_touching_mcp():
     store = WorkflowStore()
     run_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300, triggered_by="david")
     db("UPDATE workflow_runs SET heartbeat_at = now() - interval '10 minutes' WHERE run_id = %s", run_id)
-    orphan, _ = store.begin("CLM-2024-1800", AS_OF, "h", "mock", 120, 300)       # no triggered_by
-    db("UPDATE workflow_runs SET heartbeat_at = now() - interval '10 minutes' WHERE run_id = %s", orphan)
+    before = db("SELECT count(*) FROM audit_events")[0][0]
 
     swept = asyncio.run(orchestrator.sweep_stuck_runs(store=store))
 
-    assert [(r, s) for r, _, s, _ in swept] == [(run_id, "succeeded")]            # resumed as david, through MCP
-    assert db("SELECT status FROM workflow_runs WHERE run_id = %s", orphan) == [("running",)]  # left for a user
+    assert swept == [(run_id, "CLM-2024-2895")]
+    assert db("SELECT status FROM workflow_runs WHERE run_id = %s", run_id) == [("abandoned",)]
+    assert db("SELECT count(*) FROM audit_events")[0][0] == before      # no read, no agent

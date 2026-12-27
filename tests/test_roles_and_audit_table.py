@@ -33,15 +33,15 @@ def test_migration_sets_no_passwords():
     assert not re.search(r"PASSWORD\s+('|=)", sql, re.IGNORECASE)  # no `PASSWORD '...'` in any statement
 
 
-def test_app_role_cannot_read_client_tables_or_write_audit():
+def test_app_role_cannot_read_client_tables_or_read_or_change_audit():
     app = role_dsn("app")
     assert exec_as(app, "SELECT count(*) FROM workflow_runs") is not None
     for statement in ("SELECT 1 FROM claims", "SELECT 1 FROM policies", "SELECT 1 FROM documents",
-                      "SELECT 1 FROM policy_clauses", "SELECT 1 FROM audit_events"):
+                      "SELECT 1 FROM policy_clauses", "SELECT 1 FROM audit_events",
+                      "UPDATE audit_events SET reason = 'x'", "DELETE FROM audit_events"):
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             exec_as(app, statement)
-    with pytest.raises(psycopg.errors.InsufficientPrivilege):
-        audit_insert(app)
+    audit_insert(app)          # Module 7: the API writes its own audit rows, INSERT only
 
 
 def test_mcp_role_reads_client_tables_but_cannot_write_them_or_touch_workflow_tables():

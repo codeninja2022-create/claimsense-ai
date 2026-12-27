@@ -35,13 +35,13 @@ def refused() -> JSONResponse:
 
 
 async def run_startup_sweep() -> None:
-    """Resume runs whose heartbeat went stale (a crashed or restarted process). Never blocks startup."""
+    """Mark runs whose heartbeat went stale (a crashed or restarted process) abandoned. Never blocks startup."""
     try:
         from claim_agents.orchestrator import sweep_stuck_runs
 
         swept = await sweep_stuck_runs()
         if swept:
-            logger.info("startup sweep resumed %d stuck run(s)", len(swept))
+            logger.info("startup sweep marked %d stuck run(s) abandoned", len(swept))
     except Exception:
         logger.exception("startup sweep failed")
 

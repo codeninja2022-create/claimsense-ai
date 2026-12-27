@@ -193,16 +193,33 @@ def test_token_counter_hook_adds_every_model_call():
     assert stats["tokens"] == 140
 
 
-def test_sweep_resumes_only_stuck_runs():
+def test_sweep_abandons_only_stuck_runs_and_runs_no_agents():
     store = WorkflowStore()
     stuck_id, _ = store.begin("CLM-2024-2895", AS_OF, "h", "mock", 120, 300, triggered_by="alice")
     fresh_id, _ = store.begin("CLM-2024-2822", AS_OF, "h", "mock", 120, 300, triggered_by="alice")
     db("UPDATE workflow_runs SET heartbeat_at = now() - interval '10 minutes' WHERE run_id = %s", stuck_id)
 
-    swept = asyncio.run(orchestrator.sweep_stuck_runs(
-        store=store, dossier_loader=loader, runners=default_runners("mock", fake_search=fake_search)))
-    assert [(r, c, s) for r, c, s, _ in swept] == [(stuck_id, "CLM-2024-2895", "succeeded")]
+    swept = asyncio.run(orchestrator.sweep_stuck_runs(store=store))
+    assert swept == [(stuck_id, "CLM-2024-2895")]
+    assert db("SELECT status FROM workflow_runs WHERE run_id = %s", stuck_id) == [("abandoned",)]
+    assert db("SELECT count(*) FROM agent_outputs WHERE run_id = %s", stuck_id) == [(0,)]   # nothing ran
     assert db("SELECT status FROM workflow_runs WHERE run_id = %s", fresh_id) == [("running",)]
+
+
+def test_next_request_takes_over_an_abandoned_run_and_reuses_its_checkpoints():
+    first = run("CLM-2024-2895")
+    assert first.status == "succeeded"
+    # simulate a crash after two steps: the run is stuck, then the sweep abandons it
+    db("UPDATE workflow_runs SET status = 'running', finished_at = NULL, heartbeat_at = now() - interval '10 minutes' "
+       "WHERE run_id = %s", first.run_id)
+    db("DELETE FROM agent_outputs WHERE run_id = %s AND step = 'drafter'", first.run_id)
+    asyncio.run(orchestrator.sweep_stuck_runs())
+    assert db("SELECT status FROM workflow_runs WHERE run_id = %s", first.run_id) == [("abandoned",)]
+
+    second = run("CLM-2024-2895")                       # the next authorised request, here as alice
+    assert second.run_id == first.run_id and second.status == "succeeded"
+    assert {s for s, i in second.steps.items() if i["source"] == "checkpoint"} == {"file_reader", "coverage", "risk"}
+    assert db("SELECT triggered_by FROM workflow_runs WHERE run_id = %s", first.run_id) == [("alice",)]
 
 
 def test_api_startup_runs_the_sweep(monkeypatch):

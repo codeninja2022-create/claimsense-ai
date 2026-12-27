@@ -69,6 +69,19 @@ def _validate_claims(path: Path):
     return records
 
 
+def _apply_local_oids(users: list[dict[str, object]], path: Path) -> None:
+    """Overlay Entra object ids from a gitignored local file (user_id,oid). No file: no Entra login works."""
+    if not path.is_file():
+        return
+    by_id = {u["user_id"]: u for u in users}
+    for row in _read_csv(path):
+        if row["user_id"] not in by_id:
+            raise IngestionError(f"{path.name}: unknown user {row['user_id']}")
+        if not row["oid"].strip():
+            raise IngestionError(f"{path.name}: empty oid for {row['user_id']}")
+        by_id[row["user_id"]]["idp_oid"] = row["oid"].strip().lower()
+
+
 def _validate_documents(path: Path):
     return [DocumentRecord(**row) for row in _read_csv(path)]
 
@@ -87,7 +100,7 @@ def _load_users(path: Path) -> list[dict[str, object]]:
                 "user_id": row["user_id"],
                 "roles": roles,
                 "licensed": licensed == "true",
-                "cognito_sub": row["cognito_sub"] or None,
+                "idp_oid": row["idp_oid"] or None,
             }
         )
     return users
@@ -142,6 +155,7 @@ def ingest_all(
     claims = _validate_claims(claims_path)
     documents = _validate_documents(documents_path)
     users = _load_users(users_path)
+    _apply_local_oids(users, supplementary_dir / "entra_oids.local.csv")
     forms = _load_policy_forms(forms_path)
     mapping = _load_policy_form_map(mapping_path)
 
@@ -167,12 +181,12 @@ def ingest_all(
                     for user in users:
                         cur.execute(
                             """
-                            INSERT INTO users(user_id, roles, licensed, cognito_sub)
-                            VALUES (%(user_id)s, %(roles)s, %(licensed)s, %(cognito_sub)s)
+                            INSERT INTO users(user_id, roles, licensed, idp_oid)
+                            VALUES (%(user_id)s, %(roles)s, %(licensed)s, %(idp_oid)s)
                             ON CONFLICT (user_id) DO UPDATE SET
                                 roles = EXCLUDED.roles,
                                 licensed = EXCLUDED.licensed,
-                                cognito_sub = EXCLUDED.cognito_sub
+                                idp_oid = EXCLUDED.idp_oid
                             """,
                             user,
                         )

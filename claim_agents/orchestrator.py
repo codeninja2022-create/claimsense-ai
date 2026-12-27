@@ -312,24 +312,15 @@ async def run_claim(
     return RunResult(status=status, run_id=run_id, recommendation=recommendation, error=reason, steps=steps_info)
 
 
-async def sweep_stuck_runs(store: WorkflowStore | None = None, dossier_loader=None, runners=None):
-    """Resume every run whose heartbeat is older than the stuck threshold, as the user who triggered
-    it (workflow_runs.triggered_by). Runs on API startup and from `make resume-stuck`.
-    Returns [(run_id, claim_id, status, error)]."""
+async def sweep_stuck_runs(store: WorkflowStore | None = None):
+    """Mark every run whose heartbeat went stale as `abandoned`. The sweep holds no user token, so it
+    never runs agents; the next authorised request for that claim resumes the run from its checkpoints.
+    Runs on API startup and from `make resume-stuck`. Returns [(run_id, claim_id)]."""
     store = store or WorkflowStore()
-    done = []
-    for run_id, claim_id in store.stuck_runs(stuck_after()):
-        row = store.get_run(run_id)
-        if not row["triggered_by"]:
-            logger.warning("sweep run=%s has no triggered_by; left for a user to resume", run_id)
-            continue
-        result = await run_claim(
-            claim_id, row["as_of"], user_id=row["triggered_by"], mode=row["mode"], store=store,
-            dossier_loader=dossier_loader, runners=runners, resume_run_id=run_id,
-        )
-        logger.info("sweep run=%s claim=%s -> %s", run_id, claim_id, result.status)
-        done.append((run_id, claim_id, result.status, result.error))
-    return done
+    abandoned = await asyncio.to_thread(store.abandon_stuck, stuck_after())
+    for run_id, claim_id in abandoned:
+        logger.info("sweep run=%s claim=%s abandoned (resumed by the next authorised request)", run_id, claim_id)
+    return abandoned
 
 
 if __name__ == "__main__":
@@ -347,16 +338,16 @@ if __name__ == "__main__":
     parser.add_argument("--as-of")
     parser.add_argument("--mock", action="store_true")
     parser.add_argument("--resume", help="resume a fallback or stuck run id")
-    parser.add_argument("--resume-stuck", action="store_true", help="resume every run whose heartbeat is stale")
+    parser.add_argument("--resume-stuck", action="store_true", help="mark runs with a stale heartbeat abandoned")
     parser.add_argument("--out", help="also write the result JSON to this path")
     args = parser.parse_args()
     mode = "mock" if args.mock else "live"
 
     if args.resume_stuck:
         swept = asyncio.run(sweep_stuck_runs())
-        print(f"{len(swept)} stuck run(s)")
-        for run_id, claim, status, error in swept:
-            print(run_id, claim, status, error or "")
+        print(f"{len(swept)} stuck run(s) marked abandoned; the next request for the claim resumes them")
+        for run_id, claim in swept:
+            print(run_id, claim)
         sys.exit(0)
 
     if not (args.claim and args.as_of and args.user):

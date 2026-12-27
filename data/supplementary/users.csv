@@ -1,4 +1,4 @@
-user_id,roles,licensed,cognito_sub
+user_id,roles,licensed,idp_oid
 alice,adjuster,true,
 bob,adjuster,true,
 carol,adjuster,true,

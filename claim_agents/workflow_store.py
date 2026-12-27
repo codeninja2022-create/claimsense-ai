@@ -46,7 +46,7 @@ class WorkflowStore:
                     raise RunNotResumable(f"no run {resume_run_id} for {claim_id}")
                 if row[1] == "succeeded" or (row[1] == "running" and row[2] <= stuck_after_s):
                     raise RunNotResumable(f"run {resume_run_id} is {row[1]} and not stuck")
-                self._revive(cur, resume_run_id, as_of, dossier_hash, timeout_s)
+                self._revive(cur, resume_run_id, as_of, dossier_hash, timeout_s, triggered_by)
                 return resume_run_id, True
             cur.execute(
                 "SELECT run_id, extract(epoch FROM now() - heartbeat_at) FROM workflow_runs "
@@ -55,7 +55,15 @@ class WorkflowStore:
             if row is not None:
                 if row[1] <= stuck_after_s:
                     raise RunBusy(f"claim {claim_id} has a live run {row[0]}")
-                self._revive(cur, str(row[0]), as_of, dossier_hash, timeout_s)
+                self._revive(cur, str(row[0]), as_of, dossier_hash, timeout_s, triggered_by)
+                return str(row[0]), True
+            # An abandoned run (marked by the sweep) is taken over by the next authorised request.
+            cur.execute(
+                "SELECT run_id FROM workflow_runs WHERE claim_id = %s AND status = 'abandoned' "
+                "ORDER BY started_at DESC LIMIT 1 FOR UPDATE", (claim_id,))
+            row = cur.fetchone()
+            if row is not None:
+                self._revive(cur, str(row[0]), as_of, dossier_hash, timeout_s, triggered_by)
                 return str(row[0]), True
             run_id = run_id or str(uuid.uuid4())
             try:
@@ -68,11 +76,12 @@ class WorkflowStore:
             return run_id, False
 
     @staticmethod
-    def _revive(cur, run_id, as_of, dossier_hash, timeout_s):
+    def _revive(cur, run_id, as_of, dossier_hash, timeout_s, triggered_by=None):
         cur.execute(
             "UPDATE workflow_runs SET status = 'running', as_of = %s, dossier_hash = %s, heartbeat_at = now(), "
-            "deadline_at = now() + make_interval(secs => %s), finished_at = NULL, error = NULL "
-            "WHERE run_id = %s", (as_of, dossier_hash, timeout_s, run_id))
+            "deadline_at = now() + make_interval(secs => %s), finished_at = NULL, error = NULL, "
+            "triggered_by = COALESCE(%s, triggered_by) WHERE run_id = %s",
+            (as_of, dossier_hash, timeout_s, triggered_by, run_id))
 
     def heartbeat(self, run_id):
         with psycopg.connect(self.dsn) as conn:
@@ -113,6 +122,15 @@ class WorkflowStore:
                 "FROM workflow_runs WHERE run_id = %s", (run_id,)).fetchone()
         keys = ("claim_id", "as_of", "mode", "status", "generated_by", "recommendation", "error", "triggered_by")
         return dict(zip(keys, row)) if row else None
+
+    def abandon_stuck(self, stuck_after_s) -> list[tuple[str, str]]:
+        """Mark runs with a stale heartbeat abandoned. No agent runs: the sweep holds no user token."""
+        with psycopg.connect(self.dsn) as conn:
+            rows = conn.execute(
+                "UPDATE workflow_runs SET status = 'abandoned', error = 'abandoned: no heartbeat' "
+                "WHERE status = 'running' AND now() - heartbeat_at > make_interval(secs => %s) "
+                "RETURNING run_id, claim_id", (stuck_after_s,)).fetchall()
+        return [(str(r[0]), r[1]) for r in rows]
 
     def stuck_runs(self, stuck_after_s) -> list[tuple[str, str]]:
         with psycopg.connect(self.dsn) as conn:

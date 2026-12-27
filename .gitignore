@@ -5,3 +5,6 @@ __pycache__/
 !.env.example
 *.pyc
 .venv/
+
+# Entra object ids of the test users (tenant data)
+data/supplementary/entra_oids.local.csv
