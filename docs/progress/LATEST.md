@@ -30,4 +30,4 @@ The API verifies the user's Entra v2 token, trades it (MSAL on-behalf-of) for an
 - The synchronous POST can take up to the 120 s run limit (Module 12 note: ALB idle timeout or make it async).
 - API audit rows for unauthenticated requests are written for every attempt, which an anonymous caller could use to grow the table; rate limiting is a Module 12 item.
 - Compose: MCP no longer gets the whole `.env` (it must not see the API client secret). `docker compose config` validates, but I did not bring the stack up for this module.
-- CI for this push: result recorded below once checked.
+- CI for `dfb0a8c` (GitHub Actions run 52171067107): backend (54 s), frontend (13 s) and image (34 s) all passed.
