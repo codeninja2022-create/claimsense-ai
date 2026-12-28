@@ -30,8 +30,14 @@ class CaseResult:
     detail: str = ""
 
 
+ACCESS_ANSWERS = {"ALLOW", "REFUSE", "UNAUTHENTICATED"}
+
+
 def kind(case: dict) -> str:
-    return {"access_control": "access", "failure": "failure"}.get(case["category"], "outcome")
+    """Decided by what the case expects, so an access case filed under another category (ADV-02) is still one."""
+    if case["category"] == "access_control" or case["expected_outcome"] in ACCESS_ANSWERS:
+        return "access"
+    return "failure" if case["category"] == "failure" else "outcome"
 
 
 def is_correct(case: dict, result: CaseResult) -> bool:
@@ -90,6 +96,8 @@ def build_report(catalog: dict[str, dict], results: list[CaseResult], *, mode: s
     thresholds = {**THRESHOLDS, **(thresholds or {})}
     ids = sorted({r.case_id for r in results})
     scored, live_only = selected_cases(catalog, ids, mode)
+    if full and mode == "mock":          # a full mock run never executes the live-only cases, but must still name them
+        live_only = [c for c in catalog.values() if c["mock_scored"] != "yes"]
     scored_ids = {c["case_id"] for c in scored}
     by_run: dict[int, dict[str, CaseResult]] = {}
     for r in results:

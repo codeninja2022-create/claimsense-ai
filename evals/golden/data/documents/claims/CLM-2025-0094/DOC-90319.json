@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90319",
+  "claim_id": "CLM-2025-0094",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0094, policy POL-TXA-50094, incident 2023-10-06.",
+    "The incident is recorded as Side-swipe: Passenger injured in a side-swipe; the driver was not. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
+    "The repair estimate is USD 3300."
+  ],
+  "content_sha256": "c6853c662261673ae994e86fbaa8936b2834cbe3ef8afa8844ae4818d3944ba6",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90356",
   "claim_id": "CLM-2025-0104",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0104, policy POL-TXA-50104, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass."
+    "DAMAGE_PHOTOS for claim CLM-2025-0104, policy POL-TXA-50104, incident 2023-10-06.",
+    "The incident is recorded as Rollover: The car rolled over after swerving on a wet road. Damage described: Roof crushed, pillars bent, glass broken.",
+    "The repair estimate is USD 31625."
   ],
-  "content_sha256": "a083cc7dcdceddfe13d56b4e4ebe9d00b3425d1249a4ab10125a0d9a5342009a",
+  "content_sha256": "9d3a7d9c4c84f858aa9c6d6d9a4380946f2946024b203bf850505d07eb91eeea",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

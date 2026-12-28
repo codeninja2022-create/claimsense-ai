@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0066",
   "document_type": "POLICE_REPORT",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0066, policy POL-TXA-50066, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
-    "The repair estimate is USD 3200."
+    "POLICE_REPORT for claim CLM-2025-0066, policy POL-TXA-50066, incident 2024-02-26.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
+    "The repair estimate is USD 5200."
   ],
-  "content_sha256": "bd62f76ff88da8aaefe9905fa260197ef884e5b6a3ed803d3c2e75ae27ee6ed0",
+  "content_sha256": "dfc5ef5bc7c0f7bd6358b6a6cc30e87f7cde8ef58007f88bd2eddbfb8ac04b1a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

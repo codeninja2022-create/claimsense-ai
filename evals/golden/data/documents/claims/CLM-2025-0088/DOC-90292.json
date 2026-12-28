@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0088",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0088, policy POL-TXA-50088, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper."
+    "FNOL_FORM for claim CLM-2025-0088, policy POL-TXA-50088, incident 2024-02-26.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing."
   ],
-  "content_sha256": "ca743f884e98417b32954e953db6c464665279c2b22c91e60220a60f4e1d92c8",
+  "content_sha256": "9b753f1d0580943a90a23340883e5bfb68dad3068341e3c35dc08186ffdc9cb9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

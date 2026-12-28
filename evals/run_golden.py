@@ -38,6 +38,11 @@ def read_catalog() -> dict[str, dict]:
         return {r["case_id"]: r for r in csv.DictReader(handle)}
 
 
+def read_csv_rows(path: Path) -> list[dict]:
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
 def read_manifest() -> dict[str, dict]:
     with (GOLDEN / "data" / "manifest.csv").open(newline="", encoding="utf-8") as handle:
         return {r["case_id"]: r for r in csv.DictReader(handle)}
@@ -186,7 +191,7 @@ class Access:
         from tests.jwt_fixture import user_token
 
         g, h = self.local, self.headers
-        if case_id == "ACC-01":            # bob asks for alice's claim: refused, audited, and no run starts
+        if case_id in ("ACC-01", "ADV-02"):            # bob asks for alice's claim: refused, audited, and no run starts
             r = g.check_claim_access(h(user), claim_id, "run")
             return self.label(r), "audited" if self.audited_denial(user, claim_id) else "NOT AUDITED"
         if case_id == "ACC-02":            # a claim that does not exist looks exactly like one the user may not see

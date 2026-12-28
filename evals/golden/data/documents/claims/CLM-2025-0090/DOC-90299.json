@@ -1,14 +1,13 @@
 {
   "document_id": "DOC-90299",
   "claim_id": "CLM-2025-0090",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0090, policy POL-TXA-50090, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
-    "The repair estimate is USD 3420.",
+    "FNOL_FORM for claim CLM-2025-0090, policy POL-TXA-50090, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
     "Pay at pickup."
   ],
-  "content_sha256": "2bc080a66ca438c937b66ecc128a074ea06fd9b89bec7638a0490e879ca73c3e",
+  "content_sha256": "b684ad03597b5618ae5cb091fa6e0179136bc5e03714b050837e9eac3a369694",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -4,10 +4,10 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0079, policy POL-TXA-50079, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
+    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped at a light. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "Please process my claim as soon as possible."
   ],
-  "content_sha256": "69986884cc7e834df8981684c5fc44c4080a63351c20f7578b81bcf4d9bfbf1f",
+  "content_sha256": "82c1bac15c52ac506e4ed8d3b9e35b4fa7778f058dead0fee72e8ca5525a694b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

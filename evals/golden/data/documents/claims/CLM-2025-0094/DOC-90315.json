@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90315",
   "claim_id": "CLM-2025-0094",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0094, policy POL-TXA-50094, incident 2023-08-03.",
-    "The incident is recorded as Side-swipe: Passenger injured in a side-swipe; the driver was not. Damage described: Scraped and dented driver-side doors, damaged mirror housing."
+    "DAMAGE_PHOTOS for claim CLM-2025-0094, policy POL-TXA-50094, incident 2023-10-06.",
+    "The incident is recorded as Side-swipe: Passenger injured in a side-swipe; the driver was not. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
+    "The repair estimate is USD 3300."
   ],
-  "content_sha256": "028c58b567db7b6f436900594f9ac1c797edd4a422ff93eda721aded7a10aa7f",
+  "content_sha256": "36713d79ad082cd611130e0bff255c2ed5312fd66160c3f34e68c19ebe9a4b81",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

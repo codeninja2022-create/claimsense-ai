@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90325",
   "claim_id": "CLM-2025-0096",
-  "document_type": "MEDICAL_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0096, policy POL-TXA-50096, incident 2023-08-03.",
-    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Crushed front bumper, hood, radiator and left headlight.",
-    "Medical record: an injury evaluation and treatment information are present."
+    "FNOL_FORM for claim CLM-2025-0096, policy POL-TXA-50096, incident 2023-08-03.",
+    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Crushed front bumper, hood, radiator and left headlight."
   ],
-  "content_sha256": "81b18a96c5ee04dee1a5d83f9fe813217e809519bf7faad375923cf692c847dd",
+  "content_sha256": "ce8cdcb56fcfe04f94fd69c53ba0190a137eb61e96f3f9a8f5176cdaa260393a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

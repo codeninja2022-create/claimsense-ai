@@ -1,13 +1,13 @@
 {
   "document_id": "DOC-90344",
   "claim_id": "CLM-2025-0100",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "POLICE_REPORT",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0100, policy POL-TXA-50100, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass.",
-    "The repair estimate is USD 12600."
+    "POLICE_REPORT for claim CLM-2025-0100, policy POL-TXA-50100, incident 2024-02-16.",
+    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped at a light. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
+    "The repair estimate is USD 31500."
   ],
-  "content_sha256": "d8cb2c2d141b4343a12ab498f19718a251bff89d95400efb0cecfca6dbf2c919",
+  "content_sha256": "55ff3523ea7b738c023589448ef4eab0e9678708cb41e698fad9218a7d77507d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

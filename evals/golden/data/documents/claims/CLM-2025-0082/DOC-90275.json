@@ -3,12 +3,12 @@
   "claim_id": "CLM-2025-0082",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0082, policy POL-TXA-50082, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
-    "The repair estimate is USD 3420.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0082, policy POL-TXA-50082, incident 2024-02-26.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
+    "The repair estimate is USD 4200.",
     "Insurer to pay claim directly to the body shop."
   ],
-  "content_sha256": "da5d550ea7622bea35792ee81d4b2a29f880273f273e84e031b160f5473463b0",
+  "content_sha256": "fdea0a49f198f2714c1668e6c71262b9fce44b9a36048ac32b18c93761ff8358",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

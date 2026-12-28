@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0072",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0072, policy POL-TXA-50072, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors."
+    "FNOL_FORM for claim CLM-2025-0072, policy POL-TXA-50072, incident 2024-02-26.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing."
   ],
-  "content_sha256": "bc67ad62891170cbe7587edf0909852ef01d9d06c05eb84393b2e521b07bc8f5",
+  "content_sha256": "93c829a2d412ff3cf8f43e0c106cd24e24e496ecb3656d8dc6196bc9546ef687",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

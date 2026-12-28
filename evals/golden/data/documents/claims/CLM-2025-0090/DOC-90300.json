@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90300",
+  "claim_id": "CLM-2025-0090",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0090, policy POL-TXA-50090, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
+    "The repair estimate is USD 4584."
+  ],
+  "content_sha256": "83b8e0db40fb9e0fa7e558c12fb8f69477e9a86cf9a291ba4d1cf472fa10d001",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

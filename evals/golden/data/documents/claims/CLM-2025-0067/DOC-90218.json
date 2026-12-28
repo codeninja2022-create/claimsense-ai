@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0067",
   "document_type": "POLICE_REPORT",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0067, policy POL-TXA-50067, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
-    "The repair estimate is USD 3200."
+    "POLICE_REPORT for claim CLM-2025-0067, policy POL-TXA-50067, incident 2023-07-29.",
+    "The incident is recorded as Pothole damage: Hit a pothole on a county road on the way to work; the front-right wheel and tire were damaged. Damage described: Bent front wheel rim, damaged tire sidewall, misaligned suspension arm.",
+    "The repair estimate is USD 3100."
   ],
-  "content_sha256": "245bfcef8cdede2d5010c27f6169c1f990aad45028a27f3a36bc42e55b599641",
+  "content_sha256": "6123f57683f0d7dbe070f955ce8178ec172b7fc6ee6ec93de6a02deb1d4e1642",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

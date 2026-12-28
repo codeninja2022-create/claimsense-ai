@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0065",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0065, policy POL-TXA-50065, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors."
+    "FNOL_FORM for claim CLM-2025-0065, policy POL-TXA-50065, incident 2022-08-01.",
+    "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge."
   ],
-  "content_sha256": "666a369d38abd0ee14c15822db488cbf4c60c7c22e6dcc5492d27d9b333fa720",
+  "content_sha256": "85a9c9ae3a305025980264dd89e691ff8e0da7af35fed0e51c5f4f3f12dadab2",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

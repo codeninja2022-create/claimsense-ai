@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90351",
   "claim_id": "CLM-2025-0102",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0102, policy POL-TXA-50102, incident 2024-04-09.",
-    "The incident is recorded as Flood damage: Vehicle parked in a low lot during a flash flood. Damage described: Water damage to carpets, door panels and electrical modules.",
-    "The repair estimate is USD 6720."
+    "FNOL_FORM for claim CLM-2025-0102, policy POL-TXA-50102, incident 2022-08-01.",
+    "The incident is recorded as Flood damage: Vehicle parked in a low lot during a flash flood. Damage described: Water damage to carpets, door panels and electrical modules."
   ],
-  "content_sha256": "698c2d05ca94c677362d9b760defbcf65b8e06bab78aaf12c5a683c1fa9be2b9",
+  "content_sha256": "58afa9eec1895654733ac56ca387cbe7c9de0ad2153f0f46f067e930360fdd30",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

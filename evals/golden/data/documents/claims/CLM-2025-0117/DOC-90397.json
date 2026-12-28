@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90397",
   "claim_id": "CLM-2025-0117",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0117, policy POL-TXA-50117, incident 2024-02-16.",
-    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped in traffic. Damage described: Rear bumper cover, trunk lid and tail lamp assembly."
+    "DAMAGE_PHOTOS for claim CLM-2025-0117, policy POL-TXA-50117, incident 2023-09-07.",
+    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
+    "The repair estimate is USD 3720."
   ],
-  "content_sha256": "ce00dbf813ff748813a2a90c6741c7e8ca7c2b220d68bbd8c5234ab7a1292a4f",
+  "content_sha256": "7db6ff837e10da80f02e678ef6d5ab9f432210aa7fa9a6c22943fe9c94ee0d7f",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

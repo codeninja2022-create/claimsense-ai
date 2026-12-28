@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90381",
   "claim_id": "CLM-2025-0113",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0113, policy POL-TXA-50113, incident 2024-08-18.",
-    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped in traffic. Damage described: Rear bumper cover, trunk lid and tail lamp assembly."
+    "DAMAGE_PHOTOS for claim CLM-2025-0113, policy POL-TXA-50113, incident 2024-03-09.",
+    "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge.",
+    "The repair estimate is USD 3720."
   ],
-  "content_sha256": "63d56caaf24ac5153761d62da6e99b60d81ed63c566762a42304e006c88e4dbf",
+  "content_sha256": "e4813e11d9706a23bc96b5b1b6fca188fb3bc6fd63a3bc17775129b84e505cd0",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

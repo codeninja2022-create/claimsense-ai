@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90324",
   "claim_id": "CLM-2025-0096",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0096, policy POL-TXA-50096, incident 2023-08-03.",
-    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Crushed front bumper, hood, radiator and left headlight."
+    "DAMAGE_PHOTOS for claim CLM-2025-0096, policy POL-TXA-50096, incident 2023-08-03.",
+    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Crushed front bumper, hood, radiator and left headlight.",
+    "The repair estimate is USD 5800."
   ],
-  "content_sha256": "ce8cdcb56fcfe04f94fd69c53ba0190a137eb61e96f3f9a8f5176cdaa260393a",
+  "content_sha256": "48be256cea60832bee0dc86ff74dde8232b190bc0fe7169987b6dd3d69740d69",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

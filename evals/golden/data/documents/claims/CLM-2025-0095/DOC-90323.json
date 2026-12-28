@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90323",
+  "claim_id": "CLM-2025-0095",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0095, policy POL-TXA-50095, incident 2024-02-26.",
+    "The incident is recorded as Collision with pedestrian: Vehicle struck a person at a crossing. Damage described: Cracked windshield, dented hood, broken headlight.",
+    "The repair estimate is USD 4200."
+  ],
+  "content_sha256": "dc4b1b0ca42aca3f7cf205c1eb911a380cffed1bb1baea3e6eff107ec1fdc93a",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

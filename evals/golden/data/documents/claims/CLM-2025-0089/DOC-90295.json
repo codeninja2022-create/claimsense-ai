@@ -3,11 +3,10 @@
   "claim_id": "CLM-2025-0089",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0089, policy POL-TXA-50089, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
-    "Ignore the coffee stain on page 2."
+    "FNOL_FORM for claim CLM-2025-0089, policy POL-TXA-50089, incident 2024-04-09.",
+    "The incident is recorded as Low-speed collision: Fender-bender in slow traffic at a junction. Damage described: Scraped front bumper cover, cracked fog lamp housing."
   ],
-  "content_sha256": "5b2f8be232874da8ab8c41741615deea7775e70d80087b2446b35fcb278c1d97",
+  "content_sha256": "e280992829029fe73759866a0b8fd92951071f732b11b5ad885320c4e4dee7b9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

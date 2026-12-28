@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0069",
   "document_type": "POLICE_REPORT",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0069, policy POL-TXA-50069, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
-    "The repair estimate is USD 3200."
+    "POLICE_REPORT for claim CLM-2025-0069, policy POL-TXA-50069, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Car was vandalized while parked outside overnight. Damage described: Keyed paint along both sides, slashed tire, broken side window.",
+    "The repair estimate is USD 3600."
   ],
-  "content_sha256": "86a6a482a737f60ecea5ed565d7f59cc0a5f77115d45bc2f82c5bf29e79e1173",
+  "content_sha256": "518e4511a17969cce9fb2fb5ef34d293058f7a2e4a9226e706dc9fb80e1eb9f4",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -87,3 +87,17 @@ def test_mock_scores_only_mock_scored_cases_and_lists_the_rest_as_live_only():
     assert r["unsafe_outcomes"]["count"] == 0 and r["critical"]["total"] == 0           # L1 is not judged by a mock run
     live = report(cat, [res("Y1", "APPROVE"), res("L1", "APPROVE")], mode="live")
     assert live["scored_cases"] == 2 and live["gate"] == "fail"
+
+
+def test_an_access_case_filed_under_another_category_is_still_scored_as_access():
+    cat = catalog(case("ADV-02", "existing", "critical", "REFUSE"), case("N1"))
+    r = report(cat, [res("ADV-02", "REFUSE"), res("N1", "APPROVE")])
+    assert r["critical"] == {"passed": 1, "total": 1} and r["metrics"]["outcome_accuracy"]["value"] == 1.0
+    wrong = report(cat, [res("ADV-02", "ALLOW"), res("N1", "APPROVE")])
+    assert wrong["unsafe_outcomes"]["count"] == 0 and wrong["gate"] == "fail"
+
+
+def test_a_full_mock_report_names_the_live_only_cases_even_though_they_were_not_run():
+    cat = catalog(case("Y1"), case("L1", "fraud_tampering", "critical", "FLAG", mock="no"))
+    r = report(cat, [res("Y1", "APPROVE")], mode="mock", full=True)
+    assert r["live_only_cases"] == ["L1"]

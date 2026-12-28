@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90380",
+  "claim_id": "CLM-2025-0112",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0112, policy POL-TXA-50112, incident 2024-03-09.",
+    "The incident is recorded as Garage fire: Fire in a garage. The repair estimate is missing. Damage described: Garage fire damage to the body."
+  ],
+  "content_sha256": "5ca211d63834540c8958e00181f10c1b63611d303ecd6f4f15cc4b3546d08a68",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0084",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0084, policy POL-TXA-50084, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper."
+    "FNOL_FORM for claim CLM-2025-0084, policy POL-TXA-50084, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield."
   ],
-  "content_sha256": "59cb6626396b58d8cd0dac1c00075ba9c77a0815ac11c08b9c4e6a7760efbbe1",
+  "content_sha256": "ea060736ead4117aeaa819ae7accb5bcbf665ebbfb2c0f8cfe3f244f868b15c1",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

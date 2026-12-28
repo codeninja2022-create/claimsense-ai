@@ -3,11 +3,12 @@
   "claim_id": "CLM-2025-0087",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0087, policy POL-TXA-50087, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
-    "The repair estimate is USD 3420."
+    "DAMAGE_PHOTOS for claim CLM-2025-0087, policy POL-TXA-50087, incident 2022-08-01.",
+    "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge.",
+    "The repair estimate is USD 4020.",
+    "Adjuster note: customer is cooperative."
   ],
-  "content_sha256": "f0bcc798c0f8161eb229a3d2901ce83e5ad6da149dd2d32b6b52a027f7132bfe",
+  "content_sha256": "36fcd885991501e1c1e9616a5137f874370ddd2d717407cdcf04b50c74f6c987",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

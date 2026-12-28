@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90311",
   "claim_id": "CLM-2025-0093",
-  "document_type": "MEDICAL_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0093, policy POL-TXA-50093, incident 2023-08-03.",
-    "The incident is recorded as Rear-end collision: Rear-ended at speed. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
-    "Medical record: an injury evaluation and treatment information are present."
+    "FNOL_FORM for claim CLM-2025-0093, policy POL-TXA-50093, incident 2022-08-01.",
+    "The incident is recorded as Parking lot collision: Struck in a parking lot by a vehicle backing out of a space. Damage described: Rear bumper assembly, trunk lid, rear parking sensors."
   ],
-  "content_sha256": "f66614c17ba05a8a3a43995feb2d39e607d5b90cdea97f3c3fdbafaf549153ce",
+  "content_sha256": "176e9d975677ef12d073f6a947ff4e675f60fc2154856b4bbb0047d05aea70fe",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

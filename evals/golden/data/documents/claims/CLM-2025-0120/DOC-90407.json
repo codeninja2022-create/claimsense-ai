@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90407",
   "claim_id": "CLM-2025-0120",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0120, policy POL-TXA-50120, incident 2024-02-16.",
-    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood."
+    "DAMAGE_PHOTOS for claim CLM-2025-0120, policy POL-TXA-50120, incident 2024-03-09.",
+    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood.",
+    "The repair estimate is USD 4584."
   ],
-  "content_sha256": "f8dc6689f907c8cd3525da240d5a7e93185071b4197ad91c3fb69e1a6e335bc6",
+  "content_sha256": "88ec3c664529da80fae52969d7f5326d09966e7663917e1be44c9ae6e970acb3",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

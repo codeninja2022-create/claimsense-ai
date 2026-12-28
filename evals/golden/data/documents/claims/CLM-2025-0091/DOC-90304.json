@@ -1,13 +1,13 @@
 {
   "document_id": "DOC-90304",
   "claim_id": "CLM-2025-0091",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "POLICE_REPORT",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0091, policy POL-TXA-50091, incident 2023-08-03.",
+    "POLICE_REPORT for claim CLM-2025-0091, policy POL-TXA-50091, incident 2023-08-03.",
     "The incident is recorded as Rear-end collision: Driver reports whiplash after being rear-ended. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "The repair estimate is USD 3480."
   ],
-  "content_sha256": "a4f98a5f0954c3d5fa6bc204f37d9f9e677c2af05bf58e05c4371490d0cf2f74",
+  "content_sha256": "f02a9f58031ede8336991bf9d1559d402ce18c1626606a93403429288f6eca1b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

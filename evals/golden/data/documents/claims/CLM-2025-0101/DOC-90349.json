@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-90349",
+  "claim_id": "CLM-2025-0101",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0101, policy POL-TXA-50101, incident 2023-07-27.",
+    "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight.",
+    "The repair estimate is USD 40800.",
+    "Inspection documents frame damage: the structure is bent and the vehicle may not be repairable."
+  ],
+  "content_sha256": "3b24c4022ed385929707f78497fde2d28e0e10bc3e8c146800d068b7a856969e",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

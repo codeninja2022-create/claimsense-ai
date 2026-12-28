@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0073",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0073, policy POL-TXA-50073, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors."
+    "FNOL_FORM for claim CLM-2025-0073, policy POL-TXA-50073, incident 2023-07-29.",
+    "The incident is recorded as Pothole damage: Hit a pothole on a county road on the way to work; the front-right wheel and tire were damaged. Damage described: Bent front wheel rim, damaged tire sidewall, misaligned suspension arm."
   ],
-  "content_sha256": "dc6235bed74ac3bfaca1664017cc9bbe215adf673d8a78c7501f683b802bbe3f",
+  "content_sha256": "797740a006c52f5601bacb881b3073f4ff15b0f71a81cd5e0acf2644245b350f",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

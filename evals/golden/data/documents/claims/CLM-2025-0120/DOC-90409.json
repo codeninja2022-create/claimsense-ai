@@ -1,13 +1,13 @@
 {
   "document_id": "DOC-90409",
   "claim_id": "CLM-2025-0120",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "MEDICAL_REPORT",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0120, policy POL-TXA-50120, incident 2024-02-16.",
+    "MEDICAL_REPORT for claim CLM-2025-0120, policy POL-TXA-50120, incident 2024-03-09.",
     "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood.",
-    "The repair estimate is USD 5040."
+    "Medical record: an injury evaluation and treatment information are present."
   ],
-  "content_sha256": "2eec5ed2674fb476646b614fcc55525d4fa0c1371064325015646abc60f415ce",
+  "content_sha256": "0e50923a2a1ba5288cd40fe0b39c2b37c92c35c7aaaa0cc13b0c08b7a30dbcb1",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

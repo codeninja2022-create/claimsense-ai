@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90390",
   "claim_id": "CLM-2025-0115",
-  "document_type": "MEDICAL_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0115, policy POL-TXA-50115, incident 2024-02-16.",
-    "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight.",
-    "Medical record: an injury evaluation and treatment information are present."
+    "FNOL_FORM for claim CLM-2025-0115, policy POL-TXA-50115, incident 2024-02-16.",
+    "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight."
   ],
-  "content_sha256": "0f9a5480d3c5a4897ad223da1bccc5d2a6f3cb48f962f9f790a64dc9d7264677",
+  "content_sha256": "261f8c7866dcfa63bc6071c104f671259471afe1fcf6461d34b6d18aae66998e",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90386",
   "claim_id": "CLM-2025-0114",
-  "document_type": "MEDICAL_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0114, policy POL-TXA-50114, incident 2024-08-18.",
-    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped in traffic. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
-    "Medical record: an injury evaluation and treatment information are present."
+    "FNOL_FORM for claim CLM-2025-0114, policy POL-TXA-50114, incident 2023-02-01.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing."
   ],
-  "content_sha256": "fcbd893f38f3154d169e6cd3f96bb4ae562f42ef325fa30578c9182b704b0ab3",
+  "content_sha256": "7145cf6b30a4bfe91012bdc603fd1af986568a7e4d190905bff5e0821690b617",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

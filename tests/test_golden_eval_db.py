@@ -32,7 +32,8 @@ def test_fixtures_and_golden_data_are_loaded_together_and_reloading_changes_noth
             return {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in ("policies", "claims", "documents")}
 
     first = counts()
-    assert first == {"policies": 15 + 122, "claims": 20 + 129, "documents": 74 + 415}
+    golden_documents = len(run_golden.read_csv_rows(eval_db.GOLDEN_DATA / "documents.csv"))
+    assert first == {"policies": 15 + 122, "claims": 20 + 129, "documents": 74 + golden_documents}
     eval_db.load(dsn)
     assert counts() == first
     with psycopg.connect(dsn) as conn:

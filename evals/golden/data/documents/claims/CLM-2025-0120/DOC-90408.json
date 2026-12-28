@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90408",
   "claim_id": "CLM-2025-0120",
-  "document_type": "MEDICAL_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0120, policy POL-TXA-50120, incident 2024-02-16.",
-    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood.",
-    "Medical record: an injury evaluation and treatment information are present."
+    "FNOL_FORM for claim CLM-2025-0120, policy POL-TXA-50120, incident 2024-03-09.",
+    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood."
   ],
-  "content_sha256": "500825fe79376c74d9d483da133322a9961c1810fc8aa438d53730260c6d8e28",
+  "content_sha256": "e508754d458d45a23bfbf39ca83103079b1b4f8fbd353d11e87b282f84beb6cf",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

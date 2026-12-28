@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90376",
   "claim_id": "CLM-2025-0111",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0111, policy POL-TXA-50111, incident 2023-09-07.",
-    "The incident is recorded as Hit and run: Hit and run in a parking lot. No police report was filed. Damage described: Driver-side door."
+    "DAMAGE_PHOTOS for claim CLM-2025-0111, policy POL-TXA-50111, incident 2023-09-07.",
+    "The incident is recorded as Hit and run: Hit and run in a parking lot. No police report was filed. Damage described: Driver-side door.",
+    "The repair estimate is USD 3720."
   ],
-  "content_sha256": "7c712e63ded96edd40730528bc52c1ed257ecf7434e96f927450ab96cd1af578",
+  "content_sha256": "b8c38ebc27453426bd22b85485417a730a59327afe8e4222a6b7250e7f5c228e",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

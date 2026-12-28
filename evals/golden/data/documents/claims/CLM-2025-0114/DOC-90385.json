@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90385",
   "claim_id": "CLM-2025-0114",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0114, policy POL-TXA-50114, incident 2024-08-18.",
-    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped in traffic. Damage described: Rear bumper cover, trunk lid and tail lamp assembly."
+    "DAMAGE_PHOTOS for claim CLM-2025-0114, policy POL-TXA-50114, incident 2023-02-01.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
+    "The repair estimate is USD 4020."
   ],
-  "content_sha256": "65e79683cad546e47d6bad6ad3201a6b0548f02a2f767cad8ab425ebf49ea220",
+  "content_sha256": "690ad25c32c1b47e926a1f610c01c1cf46d235cd5c24027db3e2b23db44b3fb9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0065",
   "document_type": "POLICE_REPORT",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0065, policy POL-TXA-50065, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
-    "The repair estimate is USD 3200."
+    "POLICE_REPORT for claim CLM-2025-0065, policy POL-TXA-50065, incident 2022-08-01.",
+    "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge.",
+    "The repair estimate is USD 2800."
   ],
-  "content_sha256": "078a56a7472a4d811b28702dcb73d4da2e0474533f55d1f7ebfd1aa218d79e65",
+  "content_sha256": "bf6227079fa5961d71d51bf91c832ad0983c2ca06a15764336c81ee594ca6cae",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

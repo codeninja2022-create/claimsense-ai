@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0068",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0068, policy POL-TXA-50068, incident 2024-02-14.",
-    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
-    "The repair estimate is USD 3200."
+    "DAMAGE_PHOTOS for claim CLM-2025-0068, policy POL-TXA-50068, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
+    "The repair estimate is USD 8800."
   ],
-  "content_sha256": "6ab207aba836c4a6bf170abd1fb6ae3260b7b5594b97ff9361b71bf7623c09ac",
+  "content_sha256": "9a418d17ee8e3c0b8372da9b217edcb4c237c28448d4d76bd97da95990d20f37",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

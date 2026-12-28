@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0089",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0089, policy POL-TXA-50089, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
-    "The repair estimate is USD 3420."
+    "DAMAGE_PHOTOS for claim CLM-2025-0089, policy POL-TXA-50089, incident 2024-04-09.",
+    "The incident is recorded as Low-speed collision: Fender-bender in slow traffic at a junction. Damage described: Scraped front bumper cover, cracked fog lamp housing.",
+    "The repair estimate is USD 2016."
   ],
-  "content_sha256": "37c5548b7bd01bfafe3e42c890d42123efc504fb72186cb07139e41901a0c2d6",
+  "content_sha256": "137c5ac62354505e461868952e4843fafd5a393d16c9c297099b410919b26ce6",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

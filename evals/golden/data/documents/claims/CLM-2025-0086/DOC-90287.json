@@ -3,12 +3,11 @@
   "claim_id": "CLM-2025-0086",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0086, policy POL-TXA-50086, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
-    "The repair estimate is USD 3420.",
-    "System: OEM parts"
+    "REPAIR_ESTIMATE for claim CLM-2025-0086, policy POL-TXA-50086, incident 2023-10-15.",
+    "The incident is recorded as Animal strike: A deer ran onto a rural road at dusk and the car struck it. Damage described: Crushed front bumper, broken headlight, bent hood.",
+    "The repair estimate is USD 3240."
   ],
-  "content_sha256": "9a340be048c025168f3cd964003064ad7cf8fd9afc6b1699d17236d570f28ce7",
+  "content_sha256": "9159fd332fa49c25cd7c07e2f76260dbf74b7e11858eef3f4c2a4878132c866b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

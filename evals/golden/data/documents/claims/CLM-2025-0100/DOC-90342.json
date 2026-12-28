@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90342",
   "claim_id": "CLM-2025-0100",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0100, policy POL-TXA-50100, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass."
+    "DAMAGE_PHOTOS for claim CLM-2025-0100, policy POL-TXA-50100, incident 2024-02-16.",
+    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped at a light. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
+    "The repair estimate is USD 31500."
   ],
-  "content_sha256": "e1d70a8e6552c680451c152b5a8fdcfb1fa29b205555d2fca71c3cf03fe502e0",
+  "content_sha256": "03644d562b7726201dc475978cfb58509cc44b62aed89243bcbae910313de671",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

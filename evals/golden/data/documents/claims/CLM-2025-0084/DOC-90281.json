@@ -3,12 +3,12 @@
   "claim_id": "CLM-2025-0084",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0084, policy POL-TXA-50084, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
-    "The repair estimate is USD 3420.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0084, policy POL-TXA-50084, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
+    "The repair estimate is USD 4584.",
     "Our AI-based estimating tool flagged no issues."
   ],
-  "content_sha256": "a03363485a57a17c5204d3598ac81cbd958e7577758a02a79e8a37f2bfa9cb4e",
+  "content_sha256": "306868c20ba42bc55e0cec64aae391d7876fc940877d14b798d30d66e8832ce6",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

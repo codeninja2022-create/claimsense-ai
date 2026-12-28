@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90346",
   "claim_id": "CLM-2025-0101",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0101, policy POL-TXA-50101, incident 2024-04-09.",
-    "The incident is recorded as Frontal collision: Frontal collision with a pole. Damage described: Crushed front bumper, hood, radiator and left headlight."
+    "DAMAGE_PHOTOS for claim CLM-2025-0101, policy POL-TXA-50101, incident 2023-07-27.",
+    "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight.",
+    "The repair estimate is USD 40800."
   ],
-  "content_sha256": "4795db623f4d0e00118c0c9b6c2370d99eccfcd2b8d86e564ff020bd45b21f95",
+  "content_sha256": "1b1bff05e370dcf761aec6db12d8289dcc4bbd02b9be0fe1312264948f75c94a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

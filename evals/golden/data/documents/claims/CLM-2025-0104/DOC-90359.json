@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90359",
+  "claim_id": "CLM-2025-0104",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0104, policy POL-TXA-50104, incident 2023-10-06.",
+    "The incident is recorded as Rollover: The car rolled over after swerving on a wet road. Damage described: Roof crushed, pillars bent, glass broken.",
+    "The repair estimate is USD 31625."
+  ],
+  "content_sha256": "3a4e7efeb086ca5c7ce191c89b55835fc33a8334b3867077df3e55e65f8eb7cd",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

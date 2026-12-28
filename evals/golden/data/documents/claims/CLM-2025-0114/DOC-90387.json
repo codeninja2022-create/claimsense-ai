@@ -1,13 +1,13 @@
 {
   "document_id": "DOC-90387",
   "claim_id": "CLM-2025-0114",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "MEDICAL_REPORT",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0114, policy POL-TXA-50114, incident 2024-08-18.",
-    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped in traffic. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
-    "The repair estimate is USD 5040."
+    "MEDICAL_REPORT for claim CLM-2025-0114, policy POL-TXA-50114, incident 2023-02-01.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
+    "Medical record: an injury evaluation and treatment information are present."
   ],
-  "content_sha256": "37a0d23d6232ab25a5710fab2e45cf027fef5894ae33b3624e13465ea4dfd2a8",
+  "content_sha256": "861a76f08e9149d39e69105169efbd0f6f7500bcb4378e308e7e4fa7dd7c7769",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

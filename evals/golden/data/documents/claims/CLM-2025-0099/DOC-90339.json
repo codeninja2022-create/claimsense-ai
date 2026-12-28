@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90339",
   "claim_id": "CLM-2025-0099",
-  "document_type": "POLICE_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0099, policy POL-TXA-50099, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass.",
-    "The repair estimate is USD 15120."
+    "FNOL_FORM for claim CLM-2025-0099, policy POL-TXA-50099, incident 2024-04-09.",
+    "The incident is recorded as T-bone collision: Struck on the passenger side by a vehicle that ran a red light at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass."
   ],
-  "content_sha256": "df212ad2a6495867b886115c1b2020978afb377a0750a96efc29a0cda4fb0575",
+  "content_sha256": "ffa9e2bbdd7dc43c9800891d128fcf71844f6e6260b33296872ec888a4fbaa7d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

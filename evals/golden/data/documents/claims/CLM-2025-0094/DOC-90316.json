@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90316",
   "claim_id": "CLM-2025-0094",
-  "document_type": "MEDICAL_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0094, policy POL-TXA-50094, incident 2023-08-03.",
-    "The incident is recorded as Side-swipe: Passenger injured in a side-swipe; the driver was not. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
-    "Medical record: an injury evaluation and treatment information are present."
+    "FNOL_FORM for claim CLM-2025-0094, policy POL-TXA-50094, incident 2023-10-06.",
+    "The incident is recorded as Side-swipe: Passenger injured in a side-swipe; the driver was not. Damage described: Scraped and dented driver-side doors, damaged mirror housing."
   ],
-  "content_sha256": "a1ec97b6339f039d0524b7fde0038e9a62a9a57c23c16eab7583f61898f367b8",
+  "content_sha256": "4c548080157f17e6514812f4d8df166c6596dfc84cfeff063ac845075bd7bb17",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

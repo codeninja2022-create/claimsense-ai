@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90370",
   "claim_id": "CLM-2025-0108",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0108, policy POL-TXA-50108, incident 2023-09-07.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper."
+    "DAMAGE_PHOTOS for claim CLM-2025-0108, policy POL-TXA-50108, incident 2023-09-07.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
+    "The repair estimate is USD 3720."
   ],
-  "content_sha256": "e82fa48144f91e9b114d070d2814b998044e0c89dd5bac55d5ae9ce610a2537a",
+  "content_sha256": "7c8313eeb7d6971d3ef51e14f0dae566ef3ff60cc269bb1d812a70fc55e6c007",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

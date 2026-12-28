@@ -1,13 +1,13 @@
 {
   "document_id": "DOC-90313",
   "claim_id": "CLM-2025-0093",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "POLICE_REPORT",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0093, policy POL-TXA-50093, incident 2023-08-03.",
-    "The incident is recorded as Rear-end collision: Rear-ended at speed. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
-    "The repair estimate is USD 3480."
+    "POLICE_REPORT for claim CLM-2025-0093, policy POL-TXA-50093, incident 2022-08-01.",
+    "The incident is recorded as Parking lot collision: Struck in a parking lot by a vehicle backing out of a space. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
+    "The repair estimate is USD 4020."
   ],
-  "content_sha256": "17a0bc62c429f36c42c948ea47f6c993050ca2da32e6263e4a0ef44ac4f1bb0f",
+  "content_sha256": "604612fb272eeb7ca55bb71016fc7d0420b8430f98d6b0e624ff4a17522e1d1e",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0080",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0080, policy POL-TXA-50080, incident 2023-11-22.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper."
+    "FNOL_FORM for claim CLM-2025-0080, policy POL-TXA-50080, incident 2023-10-15.",
+    "The incident is recorded as Animal strike: A deer ran onto a rural road at dusk and the car struck it. Damage described: Crushed front bumper, broken headlight, bent hood."
   ],
-  "content_sha256": "ec990a585dc969dac52b896825ff0b9d3cdaeb0b4c2fb24004a4de869ddb42b5",
+  "content_sha256": "a7309c30ccd409ead7643f55c4d70906a6ed96666c6ba6344629aa8b481f9a1c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

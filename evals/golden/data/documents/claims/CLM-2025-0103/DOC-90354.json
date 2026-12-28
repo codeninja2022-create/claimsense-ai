@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90354",
   "claim_id": "CLM-2025-0103",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0103, policy POL-TXA-50103, incident 2024-04-09.",
-    "The incident is recorded as Vehicle fire: Vehicle fire while parked. Damage described: Fire damage to engine compartment and cabin interior.",
-    "The repair estimate is USD 6720."
+    "FNOL_FORM for claim CLM-2025-0103, policy POL-TXA-50103, incident 2024-02-26.",
+    "The incident is recorded as Vehicle fire: Vehicle fire while parked. Damage described: Fire damage to engine compartment and cabin interior."
   ],
-  "content_sha256": "a06923a8b1c8f4110410db5344d04cdd9cc356726967ee16441ae6f5b438ad13",
+  "content_sha256": "a7a77fd19cc4a672370eebd7b94f06befd0321e6f49eec710e226d0055bacd2d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

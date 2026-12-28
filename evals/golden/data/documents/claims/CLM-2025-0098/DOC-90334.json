@@ -1,13 +1,12 @@
 {
   "document_id": "DOC-90334",
   "claim_id": "CLM-2025-0098",
-  "document_type": "MEDICAL_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0098, policy POL-TXA-50098, incident 2023-08-03.",
-    "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Scraped front bumper cover, cracked fog lamp housing.",
-    "Medical record: an injury evaluation and treatment information are present."
+    "FNOL_FORM for claim CLM-2025-0098, policy POL-TXA-50098, incident 2023-10-06.",
+    "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Scraped front bumper cover, cracked fog lamp housing."
   ],
-  "content_sha256": "952a0c2ff25abcbc8e14b98496c8d9909757d7592245f2ee63d3ff76780d6924",
+  "content_sha256": "306efa52d56999398aebbbff9127e288d946b1b3d7e7a6bc0c0347ccfb790fc9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

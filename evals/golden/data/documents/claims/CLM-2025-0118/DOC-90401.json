@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90401",
   "claim_id": "CLM-2025-0118",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0118, policy POL-TXA-50118, incident 2024-02-16.",
-    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield."
+    "DAMAGE_PHOTOS for claim CLM-2025-0118, policy POL-TXA-50118, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
+    "The repair estimate is USD 4584."
   ],
-  "content_sha256": "1b74e7d6829b1463dbe16400212d830db4134365e44b789671b1a67bb6a75316",
+  "content_sha256": "7e36f2423fd8536bcb87bf0d324cf5f7b4579fd2e2c7672c6a062dafec539c88",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

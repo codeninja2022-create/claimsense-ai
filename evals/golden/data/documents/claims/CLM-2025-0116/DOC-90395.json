@@ -1,13 +1,13 @@
 {
   "document_id": "DOC-90395",
   "claim_id": "CLM-2025-0116",
-  "document_type": "REPAIR_ESTIMATE",
+  "document_type": "POLICE_REPORT",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0116, policy POL-TXA-50116, incident 2024-02-16.",
-    "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight.",
-    "The repair estimate is USD 33600."
+    "POLICE_REPORT for claim CLM-2025-0116, policy POL-TXA-50116, incident 2023-08-03.",
+    "The incident is recorded as T-bone collision: Struck on the passenger side by a vehicle that ran a red light at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass.",
+    "The repair estimate is USD 23200."
   ],
-  "content_sha256": "52c9f598a9879f1a7af439f00cf136476a1fc7c9472be253ca78143574f1e4ea",
+  "content_sha256": "272024fbecda73a6be294d97de59a59449744fd3d7d10dd350165ce1a5074fca",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

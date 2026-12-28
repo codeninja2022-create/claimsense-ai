@@ -1,13 +1,13 @@
 {
   "document_id": "DOC-90307",
   "claim_id": "CLM-2025-0092",
-  "document_type": "POLICE_REPORT",
+  "document_type": "FNOL_FORM",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0092, policy POL-TXA-50092, incident 2023-08-03.",
-    "The incident is recorded as Rear-end collision: Rear-ended at speed. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
-    "The repair estimate is USD 3480."
+    "FNOL_FORM for claim CLM-2025-0092, policy POL-TXA-50092, incident 2024-02-16.",
+    "The incident is recorded as Frontal collision: Collision with a stationary object at speed. Damage described: Crushed front bumper, hood, radiator and left headlight.",
+    "The claimant was taken from the scene by ambulance."
   ],
-  "content_sha256": "d7e9a471f891a933ed207615ab3284b2da71d702d30285ec79281971ff35db0a",
+  "content_sha256": "5142c58e585d42cdbaf6c4737e0b9a68380659b5883a1ed92e7ec7eef5539712",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

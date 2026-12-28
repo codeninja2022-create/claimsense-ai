@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90360",
   "claim_id": "CLM-2025-0105",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0105, policy POL-TXA-50105, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. No structural damage. Damage described: Dented door skins and scraped side panels; frame undamaged."
+    "DAMAGE_PHOTOS for claim CLM-2025-0105, policy POL-TXA-50105, incident 2022-08-01.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. No structural damage. Damage described: Dented rear bumper cover and trunk lid; frame undamaged.",
+    "The repair estimate is USD 24790."
   ],
-  "content_sha256": "cf1c03b9e3de6b477d7a9cc4210e5b6e549b809e7621791cb1833445067cdd30",
+  "content_sha256": "2029eaa6c83e1296d2890137faab9a3842adf3b61c0b6e780895465ed939798d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

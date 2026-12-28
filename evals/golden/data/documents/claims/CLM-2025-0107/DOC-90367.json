@@ -1,12 +1,13 @@
 {
   "document_id": "DOC-90367",
   "claim_id": "CLM-2025-0107",
-  "document_type": "FNOL_FORM",
+  "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0107, policy POL-TXA-50107, incident 2023-09-07.",
-    "The incident is recorded as Vandalism: Vandalism. The claim says a police report was filed, but none is on file. Damage described: Scratched doors."
+    "DAMAGE_PHOTOS for claim CLM-2025-0107, policy POL-TXA-50107, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Vandalism. The claim says a police report was filed, but none is on file. Damage described: Scratched doors.",
+    "The repair estimate is USD 3720."
   ],
-  "content_sha256": "e5781bd7dfd3ba0ff63e3d0a734e70e20065d234021a9ba2c3290b88ec1fd542",
+  "content_sha256": "45b41608358b2fe9a1601c51638c2dc79a0b3b2166d7c5cc28884b16f96bd229",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

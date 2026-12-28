@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90297",
+  "claim_id": "CLM-2025-0089",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0089, policy POL-TXA-50089, incident 2024-04-09.",
+    "The incident is recorded as Low-speed collision: Fender-bender in slow traffic at a junction. Damage described: Scraped front bumper cover, cracked fog lamp housing.",
+    "The repair estimate is USD 2016."
+  ],
+  "content_sha256": "ca807fad1eccded1c3ac6b23176f626672efc33c02a118b7265095bdab3da0ab",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}
