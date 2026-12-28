@@ -44,6 +44,22 @@ def build_server(gateway: Gateway | None = None, host: str = "127.0.0.1", port: 
                          expected_claim_version, recommendation)
 
     @mcp.tool()
+    async def record_adjuster_decision(claim_id: str, idempotency_key: str, recommendation_id: str, action: str,
+                                       final_outcome: str, expected_claim_version: int, ctx: Context,
+                                       route_target: str | None = None, note: str | None = None,
+                                       override_category: str | None = None, agent_at_fault: str | None = None) -> str:
+        """WRITE (Decide scope; licensed adjuster only). Confirm or override the current recommendation. The only
+        tool that changes claim_status. The adjuster is the token's user."""
+        return await run(gw.record_adjuster_decision, headers(ctx), claim_id, idempotency_key, recommendation_id,
+                         action, final_outcome, route_target, expected_claim_version, note, override_category,
+                         agent_at_fault)
+
+    @mcp.tool()
+    async def get_decision_history(claim_id: str, ctx: Context) -> str:
+        """Decisions recorded on the claim, oldest first."""
+        return await run(gw.get_decision_history, headers(ctx), claim_id)
+
+    @mcp.tool()
     async def get_recommendation(claim_id: str, ctx: Context) -> str:
         """The claim's current recommendation, its decision if any, and the claim version."""
         return await run(gw.get_recommendation, headers(ctx), claim_id)

@@ -206,3 +206,102 @@ class WriteTools:
             return [{"claim_id": r[0], "incident_date": r[1].isoformat(), "incident_type": r[2], "claim_status": r[3]}
                     for r in rows if self.is_flagged(r[0])]
         return self.call(headers, "cms.list_flagged_claims", None, fetch, roles=("siu",))
+
+
+# ---- record_adjuster_decision (module 8.5) ----
+
+from claim_agents.payout import compute_payout  # noqa: E402
+from contracts.claims_system import RecordAdjusterDecisionRequest  # noqa: E402
+from contracts.common import Provenance  # noqa: E402
+from contracts.decision import OUTCOME_RANK, Outcome, claim_status_for  # noqa: E402
+
+
+class DecisionTools:
+    def record_adjuster_decision(self, headers, claim_id, idempotency_key, recommendation_id, action, final_outcome,
+                                 route_target, expected_claim_version, note=None, override_category=None,
+                                 agent_at_fault=None):
+        """The one place claim_status changes. Everything below is code; the model never reaches this tool
+        (its token has no Decide scope). The adjuster is the token's user, never a parameter."""
+        body = {"claim_id": claim_id, "recommendation_id": recommendation_id, "action": action,
+                "final_outcome": final_outcome, "route_target": route_target,
+                "expected_claim_version": expected_claim_version, "note": note,
+                "override_category": override_category, "agent_at_fault": agent_at_fault}
+
+        def handler(conn, identity, ctx):
+            try:
+                req = RecordAdjusterDecisionRequest(idempotency_key=idempotency_key or "x" * 16, claim_id=claim_id,
+                                                    **{k: v for k, v in body.items() if k != "claim_id"})
+            except (ValidationError, ValueError, TypeError):
+                raise McpError(ErrorCode.VALIDATION, reason="VALIDATION decision") from None
+            ctx["outcome"] = req.final_outcome.value
+            claim = conn.execute("SELECT row_version FROM claims WHERE claim_id = %s FOR UPDATE", (claim_id,)).fetchone()
+            rec = conn.execute("SELECT payload, status, claim_id FROM recommendations WHERE recommendation_id = %s",
+                               (str(req.recommendation_id),)).fetchone()
+            if rec is None or rec[2] != claim_id:
+                raise McpError(ErrorCode.REFUSED, reason="recommendation not found for this claim")
+            payload, status = rec[0], rec[1]
+            if status != "current":
+                raise McpError(ErrorCode.STATE_CONFLICT, reason="STATE_CONFLICT recommendation superseded")
+            if conn.execute("SELECT 1 FROM adjuster_decisions WHERE recommendation_id = %s",
+                            (str(req.recommendation_id),)).fetchone():
+                raise McpError(ErrorCode.STATE_CONFLICT, reason="STATE_CONFLICT already decided")
+            recommendation = Recommendation.model_validate(payload)
+            fallback = recommendation.generated_by is Provenance.DETERMINISTIC_FALLBACK
+            if req.action == "confirm":
+                if fallback:                    # a fallback is not a judgment: it can only be overridden
+                    raise McpError(ErrorCode.STATE_CONFLICT, reason="STATE_CONFLICT fallback cannot be confirmed")
+                if req.final_outcome is not recommendation.outcome or req.route_target != recommendation.route_target:
+                    raise McpError(ErrorCode.VALIDATION, reason="VALIDATION confirm differs from recommendation")
+            floor = recommendation.floor_outcome or recommendation.outcome
+            below_floor = OUTCOME_RANK[req.final_outcome] < OUTCOME_RANK[floor]
+            ctx["below_floor"] = below_floor
+            payout = None
+            if req.final_outcome is Outcome.APPROVE:
+                payout = recommendation.payout
+                if payout is None:              # override to APPROVE: money is recomputed in code (D4)
+                    if recommendation.coverage_line is None:
+                        raise McpError(ErrorCode.VALIDATION, reason="VALIDATION no coverage line for payout")
+                    try:
+                        payout = compute_payout(recommendation.facts, recommendation.coverage_line)
+                    except ValueError:
+                        raise McpError(ErrorCode.VALIDATION, reason="VALIDATION payout not computable") from None
+            new_status = claim_status_for(req.final_outcome, req.route_target)
+            version_before = req.expected_claim_version
+            updated = conn.execute(
+                "UPDATE claims SET claim_status = %s, row_version = row_version + 1 "
+                "WHERE claim_id = %s AND row_version = %s", (new_status, claim_id, version_before)).rowcount
+            if updated != 1 or claim[0] != version_before:
+                raise McpError(ErrorCode.VERSION_CONFLICT, reason="VERSION_CONFLICT stale claim version")
+            decision_id = uuid.uuid4()
+            conn.execute(
+                "INSERT INTO adjuster_decisions (decision_id, claim_id, recommendation_id, adjuster_id, action, "
+                "final_outcome, route_target, note, override_category, agent_at_fault, below_floor, payout, "
+                "claim_version_before, claim_version_after, new_claim_status) "
+                "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                (decision_id, claim_id, str(req.recommendation_id), identity.user_id, req.action,
+                 req.final_outcome.value, req.route_target.value if req.route_target else None,
+                 req.note.strip() if req.note else None,
+                 req.override_category.value if req.override_category else None,
+                 req.agent_at_fault.value if req.agent_at_fault else None, below_floor,
+                 json.dumps(payout.model_dump(mode="json")) if payout else None,
+                 version_before, version_before + 1, new_status))
+            ctx["reason"] = f"{req.action}: claim_status -> {new_status}"
+            return {"receipt": receipt(idempotency_key, str(decision_id), version_before + 1, "created"),
+                    "decision_id": str(decision_id), "new_claim_status": new_status,
+                    "claim_version_after": version_before + 1, "below_floor": below_floor}
+
+        return self.write(headers, "cms.record_decision", claim_id, "record_adjuster_decision",
+                          idempotency_key, body, handler)
+
+    def get_decision_history(self, headers, claim_id):
+        def fetch(i):
+            with psycopg.connect(self.dsn) as conn:
+                rows = conn.execute(
+                    "SELECT decision_id, recommendation_id, adjuster_id, action, final_outcome, route_target, note, "
+                    "override_category, agent_at_fault, below_floor, new_claim_status, decided_at "
+                    "FROM adjuster_decisions WHERE claim_id = %s ORDER BY decided_at", (claim_id,)).fetchall()
+            keys = ("decision_id", "recommendation_id", "adjuster_id", "action", "final_outcome", "route_target",
+                    "note", "override_category", "agent_at_fault", "below_floor", "new_claim_status", "decided_at")
+            return [{k: (str(v) if k in ("decision_id", "recommendation_id", "decided_at") else v)
+                     for k, v in zip(keys, r)} for r in rows]
+        return self.call(headers, "cms.get_decisions", claim_id, fetch)
