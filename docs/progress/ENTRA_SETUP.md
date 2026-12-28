@@ -40,3 +40,10 @@ The API requires the user token's `azp` to equal `ENTRA_WEB_CLIENT_ID`, so only 
 so open the frontend at `http://localhost:5173`, never at 127.0.0.1. `frontend/vite.config.ts` pins
 `host: "localhost"` and `strictPort: true`, and the MSAL `redirectUri` in the frontend (step 8.8) must be
 `http://localhost:5173`. Add the deployed https URL in Module 12.
+
+## Running the UI with Microsoft sign-in (Module 8.8)
+
+1. `frontend/.env.local` (gitignored; copy names from `frontend/.env.example`): `VITE_ENTRA_TENANT_ID`, `VITE_ENTRA_WEB_CLIENT_ID`, `VITE_ENTRA_API_CLIENT_ID`. Leave `VITE_AUTH_MODE` empty.
+2. Backend in a real posture: `APP_ENV=prod`, the `ENTRA_*` values in `.env`, MCP server on port 8100 and the API on port 8000 (both from `.env`/compose; never `setx`).
+3. `cd frontend && npm run dev`, then open **http://localhost:5173** (not 127.0.0.1). "Sign in with Microsoft" redirects to Entra and back.
+4. For the old development user picker: `VITE_AUTH_MODE=dev` with `npm run dev` and the API in `APP_ENV=local`. A production build never shows the picker.

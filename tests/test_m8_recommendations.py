@@ -204,16 +204,18 @@ def test_floor_is_recorded_on_a_model_recommendation():
     assert rec["partial_outputs"] == []
 
 
-def test_fallback_recommendation_carries_labelled_partial_outputs(monkeypatch):
-    from claim_agents import orchestrator
-    result = None
+def test_partial_outputs_label_steps_and_keep_only_the_error_class():
+    from types import SimpleNamespace
 
-    async def boom(*a, **kw):
-        raise RuntimeError("provider said https://secret.example/project-123")
-    monkeypatch.setattr(orchestrator.drafter_mod, "run_drafter", boom, raising=False)
-    result = asyncio.run(run_claim(CLAIM, AS_OF, user_id="david", mode="mock"))
-    if result.status != "fallback":
-        pytest.skip("drafter hook name differs; covered by unit test below")
-    parts = result.recommendation.partial_outputs
-    assert parts and all(p.error_class is None or ":" not in p.error_class for p in parts)
-    assert "secret.example" not in result.recommendation.model_dump_json()
+    from claim_agents.orchestrator import partial_outputs
+
+    saved = {
+        "file_reader": SimpleNamespace(status="ok", output={"documents": []}, error=None),
+        "coverage": SimpleNamespace(status="failed", output=None,
+                                    error="HTTPError: https://secret.example/project-123 said no"),
+    }
+    store = SimpleNamespace(get_step=lambda run_id, step: saved.get(step))
+    parts = partial_outputs(store, "run-1")
+    assert [(p.step, p.status) for p in parts] == [("file_reader", "ok"), ("coverage", "failed")]
+    assert parts[0].output == {"documents": []} and parts[1].output is None
+    assert parts[1].error_class == "HTTPError" and "secret.example" not in parts[1].model_dump_json()

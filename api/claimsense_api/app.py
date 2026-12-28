@@ -103,6 +103,13 @@ def audited_read(principal: Principal, request: Request, action: str, tool: str,
     return result
 
 
+@app.get("/me")
+def me(principal: Annotated[Principal, Depends(current_principal)]):
+    """Who the token says the caller is (roles come from MCP's whoami, not from the browser). Lets the UI hide
+    buttons a role cannot use; the server still enforces every rule."""
+    return {"user_id": principal.user_id, "roles": list(principal.roles)}
+
+
 @app.get("/claims")
 def list_claims(request: Request, principal: Annotated[Principal, Depends(current_principal)]):
     return audited_read(principal, request, "api.list_claims", "list_assigned_claims")

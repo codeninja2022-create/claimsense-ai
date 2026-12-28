@@ -1,7 +1,11 @@
-import { useEffect, useState } from "react";
-import { getClaim, listClaims, type ClaimDetail, type ClaimListItem } from "./api";
+import { useEffect, useMemo, useState } from "react";
+import { getClaim, getMe, listClaims, listFlagged, type ClaimDetail, type ClaimListItem, type Credentials } from "./api";
+import { accessToken, authSettings, currentAccount, devPickerAllowed, signIn, signOut } from "./auth";
+import Review from "./Review";
 
-const users = ["alice", "bob", "carol", "david", "eve", "frank"];
+const users = ["alice", "bob", "carol", "david", "eve", "frank", "sam", "siu_sue", "audrey"];
+const SIU = new Set(["siu_sue"]);
+const READ_ONLY = new Set(["siu_sue", "audrey"]);
 
 function field(detail: Record<string, unknown>, key: string) {
   const value = detail[key];
@@ -9,55 +13,79 @@ function field(detail: Record<string, unknown>, key: string) {
 }
 
 export default function App() {
+  const settings = useMemo(() => authSettings(), []);
+  const dev = devPickerAllowed();
   const [user, setUser] = useState("alice");
+  const [account, setAccount] = useState<string | null | undefined>(dev ? null : undefined);   // undefined = checking
   const [claims, setClaims] = useState<ClaimListItem[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [detail, setDetail] = useState<ClaimDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setSelected(null);
-    setDetail(null);
-    setError(null);
-    listClaims(user)
-      .then(setClaims)
-      .catch((reason: Error) => setError(reason.message));
-  }, [user]);
+    if (dev || !settings) return;
+    void currentAccount(settings).then((a) => setAccount(a ? a.username : null)).catch(() => setAccount(null));
+  }, [dev, settings]);
+
+  const creds: Credentials | null = useMemo(() => {
+    if (dev) return { kind: "dev", user };
+    if (settings && account) return { kind: "token", token: () => accessToken(settings) };
+    return null;
+  }, [dev, user, settings, account]);
+
+  const [roles, setRoles] = useState<string[]>([]);
+  useEffect(() => {
+    setRoles([]);
+    if (creds && !dev) getMe(creds).then((me) => setRoles(me.roles)).catch(() => setRoles([]));
+  }, [creds, dev]);
+  const readOnly = dev ? READ_ONLY.has(user) : !roles.some((r) => r === "adjuster" || r === "senior_adjuster");
+  const siu = dev ? SIU.has(user) : roles.includes("siu");
 
   useEffect(() => {
-    if (!selected) return;
-    setDetail(null);
-    setError(null);
-    getClaim(user, selected)
-      .then(setDetail)
-      .catch((reason: Error) => setError(reason.message));
-  }, [selected, user]);
+    setSelected(null); setDetail(null); setError(null); setClaims([]);
+    if (!creds) return;
+    (siu ? listFlagged(creds) : listClaims(creds)).then(setClaims).catch((reason: Error) => setError(reason.message));
+  }, [creds, siu]);
+
+  useEffect(() => {
+    if (!selected || !creds) return;
+    setDetail(null); setError(null);
+    getClaim(creds, selected).then(setDetail).catch((reason: Error) => setError(reason.message));
+  }, [selected, creds]);
+
+  if (!dev && !settings) {
+    return <main><h1>ClaimSense Dashboard</h1><p role="alert">Sign-in is not configured. Set the VITE_ENTRA_* values (see frontend/.env.example).</p></main>;
+  }
+  if (!dev && account === undefined) return <main><h1>ClaimSense Dashboard</h1><p>Checking sign-in…</p></main>;
+  if (!dev && !account && settings) {
+    return <main><h1>ClaimSense Dashboard</h1><p><button onClick={() => void signIn(settings)}>Sign in with Microsoft</button></p></main>;
+  }
 
   return (
     <main>
       <h1>ClaimSense Dashboard</h1>
-      <label>
-        Development user{" "}
-        <select value={user} onChange={(event) => setUser(event.target.value)}>
-          {users.map((candidate) => (
-            <option key={candidate} value={candidate}>{candidate}</option>
-          ))}
-        </select>
-      </label>
+      {dev ? (
+        <label>
+          Development user{" "}
+          <select value={user} onChange={(event) => setUser(event.target.value)}>
+            {users.map((candidate) => (<option key={candidate} value={candidate}>{candidate}</option>))}
+          </select>
+        </label>
+      ) : (
+        <p>Signed in as {account} <button onClick={() => settings && void signOut(settings)}>Sign out</button></p>
+      )}
       {error && <p role="alert">{error}</p>}
       <section>
-        <h2>Assigned claims</h2>
+        <h2>{siu ? "Flagged claims (read only)" : "Assigned claims"}</h2>
         <ul>
           {claims.map((claim) => (
             <li key={claim.claim_id}>
-              <button onClick={() => setSelected(claim.claim_id)}>
-                {claim.claim_id} — {claim.incident_type}
-              </button>
+              <button onClick={() => setSelected(claim.claim_id)}>{claim.claim_id} — {claim.incident_type}</button>
             </li>
           ))}
         </ul>
       </section>
-      {detail && (
+      {detail && creds && (
         <section>
           <h2>Claim detail</h2>
           <p><strong>Claim:</strong> {field(detail.claim, "claim_id")}</p>
@@ -80,6 +108,7 @@ export default function App() {
               </li>
             ))}
           </ul>
+          <Review creds={creds} claimId={selected!} canDecide={!readOnly} />
         </section>
       )}
     </main>

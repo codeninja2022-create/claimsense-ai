@@ -42,6 +42,10 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [x] Two-user access test recorded (both requests and responses, same claim): **live Entra record** `evidence/module7/two_adjusters_live.json` (real device-code tokens, real on-behalf-of, live model: alice 200, run succeeded with tokens; bob 403 identical to an unknown claim, API and MCP audit rows per request id); offline record `evidence/module7/two_adjusters_offline.json`
 - [x] Audit record for every call, granted or denied (user, action, resource): `audit_events`, append-only, fail-closed; reads only so far, writes in Module 8
 
+- [x] Human approval (offline evidence, Module 8): no auto-decision path. Saving a draft never changes `claim_status`; only `record_adjuster_decision` does, for a licensed entitled adjuster with a Decide-scoped token (`tests/test_m8_decisions.py`, 32 tests: confirm, override rules, below-floor flag, fallback cannot be confirmed, stale version 412, race, replay, immutability, refused callers, document requests)
+- [x] Writes audited in the same transaction as the change (`audit_events.outcome`, `below_floor`); durable idempotency in Postgres (`tests/test_idempotency_postgres.py`)
+- [ ] Live Module 8 record with Entra (Decide on-behalf-of, two users): `evidence/module8/decision_live.json` via `scripts/live_m8.py` (pending)
+
 ## Milestone 5: Evaluation, observability, reliability, handover
 - [ ] 150-case eval suite incl. prompt injection, cross-record leakage, forced auto-decision; gate passes with the model required
 - [ ] Dashboard: error rate, call volume, p95 latency; one alarm
