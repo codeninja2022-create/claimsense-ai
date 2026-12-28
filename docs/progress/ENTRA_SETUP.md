@@ -32,3 +32,11 @@ The API requires the user token's `azp` to equal `ENTRA_WEB_CLIENT_ID`, so only 
 
 ## Live check
 `pip install msal python-dotenv && python scripts/entra_spike.py` signs in by device code and does one on-behalf-of exchange. Result 2026-12-27: alice passed (v2 issuer, `aud` = API client id, `scp` claims, `roles` ["adjuster"]; OBO token `aud` = MCP client id, `azp` = API client id, same `oid`, `roles` ["adjuster"]); token lifetime about 84 minutes; the OBO result includes a refresh token. **sam (senior_adjuster) also passed**, all 11 checklist lines PASS. User token: `roles` ["senior-adjuster"] (hyphen, on the API app), `scp` claims, `aud` = API client id, `azp` = the web app. OBO token: `roles` ["senior_adjuster"] (underscore, on the MCP app), `scp` Read, `aud` = MCP client id, `azp` = API client id, same `oid`. Lifetimes: user token 5160 s (86 min), OBO 4475 s (75 min); refresh token present on the OBO result. **Finding:** the two app registrations spell the role differently, so role matching now treats `-` as `_` (test added). Cleaner fix in the portal: make the API app's role value `senior_adjuster` too.
+
+## Single-page app redirect URI (Module 8)
+
+`claimsense-web` → Authentication → Single-page application has exactly one local redirect URI:
+`http://localhost:5173`. Entra rejects `http://127.0.0.1:5173` (only https or `http://localhost` is allowed),
+so open the frontend at `http://localhost:5173`, never at 127.0.0.1. `frontend/vite.config.ts` pins
+`host: "localhost"` and `strictPort: true`, and the MSAL `redirectUri` in the frontend (step 8.8) must be
+`http://localhost:5173`. Add the deployed https URL in Module 12.
