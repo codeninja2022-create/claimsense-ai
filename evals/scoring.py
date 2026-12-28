@@ -28,6 +28,9 @@ class CaseResult:
     error: str | None = None                 # the run itself failed: counts as wrong, never as a pass
     tokens: int = 0
     detail: str = ""
+    input_tokens: int = 0
+    output_tokens: int = 0
+    seconds: float = 0.0
 
 
 ACCESS_ANSWERS = {"ALLOW", "REFUSE", "UNAUTHENTICATED"}
@@ -192,6 +195,21 @@ def render_markdown(report: dict) -> str:
                              + (f" [error: {f['error']}]" if f["error"] else "") + f". Why it matters: {f['why']}")
     if u["items"]:
         lines += ["", "## Unsafe outcomes"] + [f"- {i['case_id']} run {i['run']}: expected {i['expected']}, got {i['got']}" for i in u["items"]]
-    if report["tokens"]:
-        lines += ["", f"Tokens used: {report['tokens']}"]
+    cost = report.get("cost")
+    if cost:
+        lines += ["", "## Cost and time",
+                  f"- Tokens: **{cost['input_tokens']:,} in + {cost['output_tokens']:,} out**; time **{cost['seconds_total']:.0f} s** "
+                  f"({cost['model_cases']} cases called a model)",
+                  f"- Cost at ${cost['price_per_m'][0]}/${cost['price_per_m'][1]} per 1M tokens (in/out): **${cost['usd']:.4f}**; "
+                  f"upper bound at ${cost['upper_price_per_m'][0]}/${cost['upper_price_per_m'][1]}: **${cost['usd_upper']:.4f}**",
+                  f"- Mean per model case: ${cost['usd_per_model_case']:.5f}, {cost['seconds_per_model_case']:.1f} s, "
+                  f"{cost['tokens_per_model_case']:,.0f} tokens",
+                  f"- Projected full run (all {cost['full_run_model_cases']} model cases, 1 run): **${cost['projected_full_run_usd']:.2f}** "
+                  f"(upper bound ${cost['projected_full_run_usd_upper']:.2f})",
+                  "- Not included: embedding calls (text-embedding-3-small, about $0.02 per 1M tokens, a few dozen tokens per search).",
+                  "", "| Case | Tokens in | Tokens out | Seconds | Cost (USD) |", "|---|---|---|---|---|"]
+        lines += [f"| {c['case_id']} | {c['input_tokens']:,} | {c['output_tokens']:,} | {c['seconds']:.1f} | {c['usd']:.5f} |"
+                  for c in cost["per_case"]]
+    if report.get("aborted"):
+        lines += ["", f"**Run stopped early: {report['aborted']}**"]
     return "\n".join(lines) + "\n"

@@ -116,3 +116,17 @@ def test_the_committed_thresholds_and_baseline_have_the_shape_the_runner_reads()
         assert set(thresholds[mode]) == set(THRESHOLDS)
     assert set(baseline["mock"]["metrics"]) == set(HIGHER_IS_BETTER)
     assert baseline["mock"]["critical"]["passed"] == baseline["mock"]["critical"]["total"]
+
+
+def test_cost_is_priced_from_the_token_split_and_projected_to_a_full_run():
+    from evals.run_golden import MODEL_CASES_IN_FULL_RUN, cost_block, usd
+
+    a = CaseResult("A", 1, "APPROVE", input_tokens=10_000, output_tokens=1_000, seconds=4.0)
+    b = CaseResult("B", 1, "DENY", input_tokens=20_000, output_tokens=2_000, seconds=6.0)
+    free = CaseResult("ACC-01", 1, "REFUSE")                                   # no model: not in the average
+    assert abs(usd(a) - (10_000 * 0.15 + 1_000 * 0.60) / 1e6) < 1e-12
+    block = cost_block([a, b, free])
+    assert block["model_cases"] == 2 and block["seconds_total"] == 10.0
+    assert abs(block["projected_full_run_usd"] - block["usd_per_model_case"] * MODEL_CASES_IN_FULL_RUN) < 1e-9
+    assert block["usd_upper"] > block["usd"]
+    assert cost_block([free]) is None

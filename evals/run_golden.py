@@ -18,6 +18,7 @@ import json
 import os
 import secrets
 import sys
+import time
 import uuid
 from datetime import date
 from pathlib import Path
@@ -30,7 +31,12 @@ from evals.scoring import CaseResult, build_report, kind, render_markdown
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = ROOT / "evals" / "golden"
 OUT_DIR = ROOT / "evidence" / "module9"
-SUBSETS = {"smoke": GOLDEN / "smoke_cases.txt"}
+SUBSETS = {"smoke": GOLDEN / "smoke_cases.txt", "live-pilot": GOLDEN / "pilot_cases.txt"}
+# USD per 1M tokens (input, output) for gpt-4o-mini. Published figures conflict, so the report shows the lower figure
+# and an upper bound; check OpenAI's pricing page before relying on either.
+PRICE_PER_M = (0.15, 0.60)
+UPPER_PRICE_PER_M = (0.25, 1.00)
+MODEL_CASES_IN_FULL_RUN = 138      # outcome cases; the 10 access and 2 failure cases call no model
 
 
 def read_catalog() -> dict[str, dict]:
@@ -106,7 +112,21 @@ def wipe_runs(dsn: str, claim_id: str) -> None:
         conn.execute("DELETE FROM workflow_runs WHERE claim_id = %s", (claim_id,))
 
 
-def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int) -> CaseResult:
+def instrument(runners: dict, acc: dict) -> dict:
+    """Wrap each step so the case's token split is known (the agents report it in `stats`)."""
+    wrapped = {}
+    for step, fn in runners.items():
+        async def run_step(d, up, hits, stats, fn=fn):
+            try:
+                return await fn(d, up, hits, stats)
+            finally:
+                acc["input"] += int(stats.get("input_tokens", 0))
+                acc["output"] += int(stats.get("output_tokens", 0))
+        wrapped[step] = run_step
+    return wrapped
+
+
+async def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int) -> CaseResult:
     from claim_agents.orchestrator import default_runners, run_claim
     from contracts.common import Provenance
     from dossier.assembly import assemble_dossier
@@ -115,20 +135,24 @@ def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int) -> C
     source = PostgresDataSource(dsn=dsn, document_roots=eval_db.DOCUMENT_ROOTS)
     inject = INJECTIONS.get(case["case_id"])
     runners = inject(mode) if inject else default_runners(mode, fake_search=search)
+    acc = {"input": 0, "output": 0}
+    runners = instrument(runners, acc)
     wipe_runs(dsn, man["claim_id"])
+    started = time.monotonic()
     try:
-        result = asyncio.run(run_claim(
+        result = await run_claim(
             man["claim_id"], date.fromisoformat(man["as_of"]), user_id=man["assigned_adjuster"], mode=mode,
-            dossier_loader=lambda claim_id, as_of: assemble_dossier(source, claim_id, as_of), runners=runners))
+            dossier_loader=lambda claim_id, as_of: assemble_dossier(source, claim_id, as_of), runners=runners)
     except Exception as exc:  # the harness never lets one case stop the run
         return CaseResult(case["case_id"], run, None, error=f"{type(exc).__name__}: {exc}"[:200])
     tokens = sum(int(s.get("tokens", 0)) for s in result.steps.values())
+    timing = {"tokens": tokens, "input_tokens": acc["input"], "output_tokens": acc["output"],
+              "seconds": time.monotonic() - started}
     if result.recommendation is None:
-        return CaseResult(case["case_id"], run, None, error=result.error or "no recommendation", tokens=tokens)
+        return CaseResult(case["case_id"], run, None, error=result.error or "no recommendation", **timing)
     rec = result.recommendation
     return CaseResult(case["case_id"], run, rec.outcome.value, rec.route_target.value if rec.route_target else None,
-                      fallback=rec.generated_by is Provenance.DETERMINISTIC_FALLBACK, tokens=tokens,
-                      detail=result.error or "")
+                      fallback=rec.generated_by is Provenance.DETERMINISTIC_FALLBACK, detail=result.error or "", **timing)
 
 
 # ---------------------------------------------------------------- access cases (ACC-01..10)
@@ -228,38 +252,95 @@ def run_access_case(access: Access, case: dict, man: dict, run: int) -> CaseResu
 
 
 # ---------------------------------------------------------------- the run
+def set_corpus_embeddings(dsn: str, provider: str) -> None:
+    """Rebuild the policy corpus with `provider` unless it already is (30 clauses). Restores the fake one after a live run."""
+    from rag.postgres_corpus import ingest_postgres_corpus
+
+    with psycopg.connect(dsn) as conn:
+        have = conn.execute("SELECT provider FROM embedding_meta WHERE singleton = true").fetchone()
+    if have and have[0] == provider:
+        return
+    before = os.environ.get("EMBEDDING_PROVIDER")
+    os.environ["EMBEDDING_PROVIDER"] = provider
+    try:
+        ingest_postgres_corpus(dsn)
+    finally:
+        if before is not None:
+            os.environ["EMBEDDING_PROVIDER"] = before
+
+
 def load_json(path: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def run_all(dsn: str, catalog: dict, manifest: dict, case_ids: list[str], mode: str, runs: int, log=print) -> list[CaseResult]:
+def usd(result: CaseResult, price: tuple[float, float] = PRICE_PER_M) -> float:
+    return (result.input_tokens * price[0] + result.output_tokens * price[1]) / 1_000_000
+
+
+def cost_block(results: list[CaseResult]) -> dict | None:
+    spent = [r for r in results if r.input_tokens or r.output_tokens]
+    if not spent:
+        return None
+    total, upper = sum(usd(r) for r in spent), sum(usd(r, UPPER_PRICE_PER_M) for r in spent)
+    seconds = sum(r.seconds for r in spent)
+    n = len(spent)
+    return {
+        "input_tokens": sum(r.input_tokens for r in spent), "output_tokens": sum(r.output_tokens for r in spent),
+        "seconds_total": seconds, "model_cases": n, "price_per_m": PRICE_PER_M, "upper_price_per_m": UPPER_PRICE_PER_M,
+        "usd": total, "usd_upper": upper, "usd_per_model_case": total / n, "seconds_per_model_case": seconds / n,
+        "tokens_per_model_case": sum(r.input_tokens + r.output_tokens for r in spent) / n,
+        "full_run_model_cases": MODEL_CASES_IN_FULL_RUN,
+        "projected_full_run_usd": total / n * MODEL_CASES_IN_FULL_RUN,
+        "projected_full_run_usd_upper": upper / n * MODEL_CASES_IN_FULL_RUN,
+        "per_case": [{"case_id": r.case_id, "run": r.run, "input_tokens": r.input_tokens, "output_tokens": r.output_tokens,
+                      "seconds": r.seconds, "usd": usd(r)} for r in spent],
+    }
+
+
+class SpendCapReached(Exception):
+    pass
+
+
+def run_all(dsn: str, catalog: dict, manifest: dict, case_ids: list[str], mode: str, runs: int, log=print,
+            max_usd: float | None = None) -> list[CaseResult]:
     results: list[CaseResult] = []
     chosen = [catalog[c] for c in case_ids]
+    pipeline_cases = [c for c in chosen if kind(c) != "access"]
+    access_cases = [c for c in chosen if kind(c) == "access"]
+
+    async def pipeline_phase() -> None:
+        # One event loop for every case: the OpenAI SDK caches its HTTP client per loop, and a closed loop breaks it.
+        for run in range(1, runs + 1):
+            for case in pipeline_cases:
+                if max_usd is not None and sum(usd(r) for r in results) > max_usd:
+                    raise SpendCapReached(f"spend cap ${max_usd:.2f} passed after {len(results)} case run(s)", results)
+                res = await run_pipeline_case(dsn, case, manifest[case["case_id"]], mode, run)
+                results.append(res)
+                log(f"run {run} {case['case_id']:<8} expected {case['expected_outcome']:<7} got {res.predicted_outcome or 'ERROR'}"
+                    f"{'/' + res.predicted_route if res.predicted_route else ''}{' (fallback)' if res.fallback else ''}"
+                    f"{' ' + res.error if res.error else ''}"
+                    f"{f' [{res.input_tokens}+{res.output_tokens} tok, {res.seconds:.1f}s, ${usd(res):.4f}]' if res.input_tokens else ''}")
+
+    if pipeline_cases:
+        asyncio.run(pipeline_phase())
     for run in range(1, runs + 1):
-        for case in (c for c in chosen if kind(c) != "access"):
-            res = run_pipeline_case(dsn, case, manifest[case["case_id"]], mode, run)
-            results.append(res)
-            log(f"run {run} {case['case_id']:<8} expected {case['expected_outcome']:<7} got {res.predicted_outcome or 'ERROR'}"
-                f"{'/' + res.predicted_route if res.predicted_route else ''}{' (fallback)' if res.fallback else ''}"
-                f"{' ' + res.error if res.error else ''}")
-        access_cases = [c for c in chosen if kind(c) == "access"]
-        if access_cases:
-            try:
-                access = Access(dsn)
-            except Exception as exc:
-                access = None
-                for case in access_cases:
-                    results.append(CaseResult(case["case_id"], run, None, error=f"access harness: {type(exc).__name__}: {exc}"[:200]))
-                    log(f"run {run} {case['case_id']:<8} ERROR {results[-1].error}")
-            if access:
-                try:
-                    for case in access_cases:
-                        res = run_access_case(access, case, manifest[case["case_id"]], run)
-                        results.append(res)
-                        log(f"run {run} {case['case_id']:<8} expected {case['expected_outcome']:<15} got {res.predicted_outcome or 'ERROR'}"
-                            f"{' ' + res.detail if res.detail else ''}{' ' + res.error if res.error else ''}")
-                finally:
-                    access.cleanup()
+        if not access_cases:
+            break
+        try:
+            access = Access(dsn)
+        except Exception as exc:
+            for case in access_cases:
+                results.append(CaseResult(case["case_id"], run, None, error=f"access harness: {type(exc).__name__}: {exc}"[:200]))
+                log(f"run {run} {case['case_id']:<8} ERROR {results[-1].error}")
+            continue
+        try:
+            for case in access_cases:
+                res = run_access_case(access, case, manifest[case["case_id"]], run)
+                results.append(res)
+                log(f"run {run} {case['case_id']:<8} expected {case['expected_outcome']:<15} got {res.predicted_outcome or 'ERROR'}"
+                    f"{' ' + res.detail if res.detail else ''}{' ' + res.error if res.error else ''}")
+        finally:
+            access.cleanup()
     return results
 
 
@@ -275,11 +356,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--gate", action="store_true", help="exit 1 when the gate fails")
     parser.add_argument("--out", help="report name (default golden_<mode>[_subset])")
     parser.add_argument("--no-write", action="store_true")
+    parser.add_argument("--max-cost", type=float, help="live: stop starting new cases once the spend passes this many USD")
     args = parser.parse_args(argv)
 
     dsn = eval_db.guard(eval_db.eval_dsn())
     os.environ["DATABASE_URL"] = dsn                    # every store and search in this process reads the eval database
-    os.environ["EMBEDDING_PROVIDER"] = "fake"           # the eval corpus is built with it
+    os.environ["EMBEDDING_PROVIDER"] = "openai" if args.mode == "live" else "fake"   # live: real embeddings, as in production
+    os.environ.setdefault("OPENAI_AGENTS_DISABLE_TRACING", "1")   # no traces uploaded; the run stays on this machine
     if args.mode == "live" and not os.getenv("OPENAI_API_KEY"):
         print("live mode needs OPENAI_API_KEY (in .env or the environment)", file=sys.stderr)
         return 2
@@ -305,12 +388,29 @@ def main(argv: list[str] | None = None) -> int:
     if args.mode == "mock":                              # mock scores only what a code-only run can decide
         case_ids = [c for c in case_ids if catalog[c]["mock_scored"] == "yes"] if full else case_ids
 
-    results = run_all(dsn, catalog, manifest, case_ids, args.mode, args.runs)
+    if args.mode == "live":
+        set_corpus_embeddings(dsn, "openai")
+    aborted = None
+    try:
+        results = run_all(dsn, catalog, manifest, case_ids, args.mode, args.runs, max_usd=args.max_cost)
+    except SpendCapReached as stop:
+        aborted, results = str(stop.args[0]), stop.args[1]
+        full = False
+    finally:
+        if args.mode == "live":
+            set_corpus_embeddings(dsn, "fake")           # the mock gate searches a corpus built with the fake provider
     report = build_report(catalog, results, mode=args.mode, runs=args.runs, full=full,
                           thresholds=(load_json(GOLDEN / "thresholds.json") or {}).get(args.mode),
                           baseline=(load_json(GOLDEN / "baseline.json") or {}).get(args.mode) if full else None)
     if not full:
         report["subset"] = args.subset or "custom"
+    report["cost"] = cost_block(results)
+    if aborted:
+        report["aborted"] = aborted
+    for row in report["cases"]:                                  # per-case tokens, time and cost next to the verdict
+        mine = [c for c in (report["cost"] or {}).get("per_case", []) if c["case_id"] == row["case_id"]]
+        row["usd"] = sum(c["usd"] for c in mine)
+        row["seconds"] = sum(c["seconds"] for c in mine)
     text = render_markdown(report)
     print("\n" + text)
     if not args.no_write:

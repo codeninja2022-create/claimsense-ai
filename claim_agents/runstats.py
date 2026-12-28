@@ -20,3 +20,6 @@ class TokenCounter(RunHooks):
         if self.stats is not None:
             usage = getattr(response, "usage", None)
             self.stats["tokens"] = self.stats.get("tokens", 0) + int(getattr(usage, "total_tokens", 0) or 0)
+            # The split is what a price is computed from (the eval harness reads it; nothing in the pipeline depends on it).
+            self.stats["input_tokens"] = self.stats.get("input_tokens", 0) + int(getattr(usage, "input_tokens", 0) or 0)
+            self.stats["output_tokens"] = self.stats.get("output_tokens", 0) + int(getattr(usage, "output_tokens", 0) or 0)
