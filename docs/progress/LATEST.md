@@ -7,18 +7,19 @@ Updated 2026-12-27.
 |---|---|
 | Modules 1–6 | done / approved |
 | Module 7 (Entra ID auth, on-behalf-of, audit at both ends) | **done** (live Entra run with the model: PASS) |
-| Module 8 (human approval, write-back, idempotency, concurrency) | **built and tested offline**; browser sign-in and review screen built; live checks (8.9) are next |
+| Module 8 (human approval, write-back, idempotency, concurrency) | **built; scripted live run PASS**; browser sign-in not yet tried live |
 | Modules 9+ | not started |
 
 ## Module 8 in one paragraph
 A recommendation is only a draft: saving it never changes `claim_status`. `record_adjuster_decision` is the one writer. It needs the `Decide` scope (the pipeline only ever holds `Read`; the API makes a second on-behalf-of exchange for writes), a licensed adjuster or senior adjuster entitled to the claim, a matching expected claim version, and for an override a category and a note of at least 30 characters. One transaction holds the status change, the immutable decision row, the audit row and the stored idempotency receipt. Overrides below the code floor are allowed but flagged; an override to APPROVE gets a code-computed payout; a fallback draft can only be overridden. SIU reads FLAG claims only. `request_documents` drafts requests for types the code lists as missing (sends nothing). The recommendation route is now asynchronous (202, poll `/runs/{id}`, 429 when four runs are active). See D-013 and `PLAN_M8.md`.
 
-Steps: 8.1 schema (migration 0008) · 8.2 Postgres idempotency · 8.3 Decide scope · 8.4 write framework, `submit_recommendation`, review queue, SIU, floor and partial outputs (migration 0009) · 8.5 `record_adjuster_decision` and history · 8.6 `request_documents` · 8.7 async run and API routes · 8.8 frontend: Microsoft sign-in (MSAL, `http://localhost:5173`), review screen, dev picker only in `npm run dev` with `VITE_AUTH_MODE=dev` · 8.9 live checks: `scripts/live_m8.py` (not yet run).
+Steps: 8.1 schema (migration 0008) · 8.2 Postgres idempotency · 8.3 Decide scope · 8.4 write framework, `submit_recommendation`, review queue, SIU, floor and partial outputs (migration 0009) · 8.5 `record_adjuster_decision` and history · 8.6 `request_documents` · 8.7 async run and API routes · 8.8 frontend: Microsoft sign-in (MSAL, `http://localhost:5173`), review screen, dev picker only in `npm run dev` with `VITE_AUTH_MODE=dev` · 8.9 live checks: `scripts/live_m8.py` **PASS** (`evidence/module8/decision_live.json`; live Entra, live model; verified from the file).
 
 ### Module 8 evidence so far
 - `python -m pytest -q`: **300 passed, 5 skipped** (before the last small test change; the frontend suite is separate). New files: `test_m8_schema` (8), `test_idempotency_postgres` (8), `test_scopes` (6), `test_m8_recommendations` (17), `test_m8_decisions` (32), `test_m8_api` (8). Module 7 API tests now poll the run.
 - `npm test` (vitest): 6 passed. `npm run build`: passes.
-- Not yet shown live: the Decide on-behalf-of exchange against Entra, and the browser sign-in. Both need your sign-in (see the steps in the hand-off message).
+- Live (Entra + model, scripted): Decide on-behalf-of works; two-user decision flow passes (see the checklist line). **Browser sign-in (8.8) has not been tried live yet.**
+- Found live: the dev database was unmigrated, and a database error inside an MCP tool came back as plain text (fixed: always a JSON envelope, test added); run errors now name their cause.
 
 ## Module 7 in one paragraph
 The API verifies the user's Entra v2 token, trades it (MSAL on-behalf-of) for an MCP-only token, and MCP verifies that token itself: issuer, tenant, audience = MCP, scope `Read` (case-insensitive, name from config), `azp` = the API app, `oid` mapped to `users.idp_oid`, roles from the `roles` claim, drift against `users.roles` refused. New `POST /claims/{id}/recommendation?as_of=` asks MCP `check_claim_access` first; a refusal is a 403 identical to an unknown claim, with no run, no checkpoint and no model call. The API writes its own audit rows (allowed and denied, including 401s); MCP writes its rows with `actor` = the API app; both carry the request id. The sweep only marks stuck runs `abandoned`; the next authorised request takes the run over from its checkpoints. See D-011, D-012, `docs/progress/PLAN_M7.md` and `ENTRA_SETUP.md`.

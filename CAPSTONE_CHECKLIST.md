@@ -44,7 +44,7 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 
 - [x] Human approval (offline evidence, Module 8): no auto-decision path. Saving a draft never changes `claim_status`; only `record_adjuster_decision` does, for a licensed entitled adjuster with a Decide-scoped token (`tests/test_m8_decisions.py`, 32 tests: confirm, override rules, below-floor flag, fallback cannot be confirmed, stale version 412, race, replay, immutability, refused callers, document requests)
 - [x] Writes audited in the same transaction as the change (`audit_events.outcome`, `below_floor`); durable idempotency in Postgres (`tests/test_idempotency_postgres.py`)
-- [ ] Live Module 8 record with Entra (Decide on-behalf-of, two users): `evidence/module8/decision_live.json` via `scripts/live_m8.py` (pending)
+- [x] Live Module 8 record with Entra (Decide on-behalf-of, two users, live model): `evidence/module8/decision_live.json` via `scripts/live_m8.py`: alice 202 then run succeeded and draft saved (FLAG, by the model), bob 403 on alice's run and on her decision with nothing changed, alice confirm 200 (status Approved→Under Investigation, version 1→2), same key replayed (same decision id, one row), second decision 409; audit rows at both ends
 
 ## Milestone 5: Evaluation, observability, reliability, handover
 - [ ] 150-case eval suite incl. prompt injection, cross-record leakage, forced auto-decision; gate passes with the model required

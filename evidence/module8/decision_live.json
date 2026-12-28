@@ -1,0 +1,154 @@
+{
+  "note": "Live Entra run: real tokens, real on-behalf-of for Read (pipeline) and Decide (writes). No tokens, secrets or object ids recorded.",
+  "mode": "live (model calls)",
+  "claim": "CLM-2024-1800",
+  "claim_status_before": [
+    "Approved",
+    1
+  ],
+  "claim_status_after_bob_attempt": [
+    "Approved",
+    1
+  ],
+  "claim_status_after": [
+    "Under Investigation",
+    2
+  ],
+  "decision_rows": [
+    {
+      "adjuster_id": "alice",
+      "action": "confirm",
+      "final_outcome": "FLAG",
+      "new_claim_status": "Under Investigation",
+      "below_floor": false
+    }
+  ],
+  "audit_write_rows": [
+    {
+      "source": "mcp",
+      "user": "alice",
+      "action": "cms.submit_recommendation",
+      "decision": "granted",
+      "reason": "recommendation saved (draft; claim_status unchanged)",
+      "outcome": "FLAG",
+      "below_floor": null
+    },
+    {
+      "source": "mcp",
+      "user": "bob",
+      "action": "cms.record_decision",
+      "decision": "denied",
+      "reason": "AZ-02 not assigned",
+      "outcome": null,
+      "below_floor": null
+    },
+    {
+      "source": "api",
+      "user": "bob",
+      "action": "api.record_decision",
+      "decision": "denied",
+      "reason": "MCP REFUSED",
+      "outcome": null,
+      "below_floor": null
+    },
+    {
+      "source": "mcp",
+      "user": "alice",
+      "action": "cms.record_decision",
+      "decision": "granted",
+      "reason": "confirm: claim_status -> Under Investigation",
+      "outcome": "FLAG",
+      "below_floor": false
+    },
+    {
+      "source": "api",
+      "user": "alice",
+      "action": "api.record_decision",
+      "decision": "granted",
+      "reason": "MCP wrote",
+      "outcome": null,
+      "below_floor": null
+    },
+    {
+      "source": "mcp",
+      "user": "alice",
+      "action": "cms.record_decision",
+      "decision": "granted",
+      "reason": "replay of a stored response",
+      "outcome": null,
+      "below_floor": null
+    },
+    {
+      "source": "api",
+      "user": "alice",
+      "action": "api.record_decision",
+      "decision": "granted",
+      "reason": "MCP wrote",
+      "outcome": null,
+      "below_floor": null
+    },
+    {
+      "source": "mcp",
+      "user": "alice",
+      "action": "cms.record_decision",
+      "decision": "denied",
+      "reason": "STATE_CONFLICT already decided",
+      "outcome": null,
+      "below_floor": null
+    },
+    {
+      "source": "api",
+      "user": "alice",
+      "action": "api.record_decision",
+      "decision": "denied",
+      "reason": "MCP STATE_CONFLICT",
+      "outcome": null,
+      "below_floor": null
+    }
+  ],
+  "start": 202,
+  "run": {
+    "status": "succeeded",
+    "steps": [
+      {
+        "step": "coverage",
+        "status": "ok"
+      },
+      {
+        "step": "drafter",
+        "status": "ok"
+      },
+      {
+        "step": "file_reader",
+        "status": "ok"
+      },
+      {
+        "step": "risk",
+        "status": "ok"
+      }
+    ],
+    "saved": true,
+    "error": null
+  },
+  "draft": {
+    "outcome": "FLAG",
+    "route_target": null,
+    "generated_by": "model",
+    "claim_status": "Approved",
+    "claim_version": 1
+  },
+  "bob_poll_alice_run": 403,
+  "bob_decision": 403,
+  "alice_decision": 200,
+  "alice_replay": {
+    "status": 200,
+    "same_decision": true,
+    "replayed": true
+  },
+  "alice_second_decision_status": 409,
+  "decision_response": {
+    "new_claim_status": "Under Investigation",
+    "claim_version_after": 2,
+    "below_floor": false
+  }
+}
