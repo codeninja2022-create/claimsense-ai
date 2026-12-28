@@ -184,8 +184,10 @@ class Gateway(WriteTools, DecisionTools, DocumentTools):
                 return {"ok": True, "data": fetch(identity)}
             except LookupError:
                 raise McpError(ErrorCode.REFUSED, reason="not found in claim") from None
-            except psycopg.OperationalError as exc:
-                raise McpError(ErrorCode.UPSTREAM_UNAVAILABLE, retryable=True, reason="database") from exc
+            except psycopg.Error as exc:     # down, or a missing table (unmigrated database): never a raw traceback
+                logger.error("%s failed: %s", action, type(exc).__name__)
+                raise McpError(ErrorCode.UPSTREAM_UNAVAILABLE, retryable=isinstance(exc, psycopg.OperationalError),
+                               reason=f"database {type(exc).__name__}") from exc
         except McpError as exc:
             return self.error(exc, request_id)
 

@@ -47,3 +47,12 @@ so open the frontend at `http://localhost:5173`, never at 127.0.0.1. `frontend/v
 2. Backend in a real posture: `APP_ENV=prod`, the `ENTRA_*` values in `.env`, MCP server on port 8100 and the API on port 8000 (both from `.env`/compose; never `setx`).
 3. `cd frontend && npm run dev`, then open **http://localhost:5173** (not 127.0.0.1). "Sign in with Microsoft" redirects to Entra and back.
 4. For the old development user picker: `VITE_AUTH_MODE=dev` with `npm run dev` and the API in `APP_ENV=local`. A production build never shows the picker.
+
+## Before the live Module 8 check (`scripts/live_m8.py`)
+
+```
+docker compose up -d postgres     # the compose service is named `postgres` (or: make db-up)
+python -m db.migrate              # or: make migrate. Applies 0008 and 0009; the script stops with a clear message if they are missing
+python -m scripts.live_m8         # add --mock to skip the model; add --reset to repeat the run on the same claim
+```
+Run the script as a module (`python -m scripts.live_m8`) from the repository root. It changes `claim_status` for the chosen claim in your dev database; decisions cannot be edited or deleted, so a repeat needs `--reset` (dev only, uses the database owner).

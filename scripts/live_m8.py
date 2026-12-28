@@ -1,6 +1,8 @@
 """Live Module 8 check against the real Entra tenant (and the live model unless --mock).
 
-    python scripts/live_m8.py [--claim CLM-2024-1800] [--as-of 2024-12-31] [--mock] [--reset]
+    docker compose up -d postgres     # the compose service is `postgres` (also: make db-up)
+    python -m db.migrate              # applies migrations 0008 and 0009 (make migrate); the script checks this first
+    python -m scripts.live_m8 [--claim CLM-2024-1800] [--as-of 2024-12-31] [--mock] [--reset]
 
 You sign in twice by device code (alice, then bob). The script runs the real MCP server and API in this process
 (APP_ENV=prod: no dev header, no local service token) with real token checks and real on-behalf-of exchanges for
@@ -37,6 +39,30 @@ from env_config import load_env  # noqa: E402
 from scripts.live_two_adjusters import REQUIRED, free_port, serve, sign_in, step  # noqa: E402
 
 
+class LiveError(Exception):
+    pass
+
+
+def need(resp, label: str, *allowed: int):
+    """Stop with one clear line (status and a short body) instead of a KeyError further down."""
+    if resp.status_code not in allowed:
+        raise LiveError(f"{label}: expected HTTP {'/'.join(map(str, allowed))}, got {resp.status_code}: "
+                        f"{resp.text[:200]!r}")
+    return resp.json()
+
+
+def preflight(dsn: str) -> None:
+    with psycopg.connect(dsn) as conn:
+        missing = [t for t in ("recommendations", "adjuster_decisions", "document_requests", "idempotency_keys")
+                   if conn.execute("SELECT to_regclass(%s)", (t,)).fetchone()[0] is None]
+        if not conn.execute("SELECT 1 FROM information_schema.columns WHERE table_name = 'audit_events' "
+                            "AND column_name = 'below_floor'").fetchone():
+            missing.append("audit_events.below_floor")
+    if missing:
+        sys.exit(f"[live] the database is not migrated for Module 8 (missing: {', '.join(missing)}). "
+                 "Run `python -m db.migrate` (or `make migrate`), then run this script again.")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--claim", default="CLM-2024-1800", help="a claim assigned to alice")
@@ -63,6 +89,7 @@ def main() -> int:
     from mcp_server.gateway import Gateway
 
     dsn = database_dsn()
+    preflight(dsn)
     with psycopg.connect(dsn, autocommit=True) as conn:
         if args.reset:
             conn.execute("ALTER TABLE adjuster_decisions DISABLE TRIGGER USER")
@@ -103,16 +130,20 @@ def main() -> int:
             step("alice starts a draft ...")
             post = http.post(f"/claims/{args.claim}/recommendation?as_of={args.as_of}", headers=bearer("alice"))
             log["start"] = post.status_code
-            run_id = post.json()["run_id"]
+            run_id = need(post, "start the draft", 202)["run_id"]
             for _ in range(120):
-                run = http.get(f"/runs/{run_id}", headers=bearer("alice")).json()
+                run = need(http.get(f"/runs/{run_id}", headers=bearer("alice")), "poll the run", 200)
                 if run["status"] not in ("queued", "running"):
                     break
                 time.sleep(2)
             log["run"] = {"status": run["status"], "steps": run["steps"], "saved": bool(run["recommendation_id"]),
                           "error": run["error"]}
             step(f"  run {run['status']}")
-            current = http.get(f"/claims/{args.claim}/recommendation", headers=bearer("alice")).json()
+            current = need(http.get(f"/claims/{args.claim}/recommendation", headers=bearer("alice")),
+                           "read the saved draft", 200)
+            if current.get("recommendation") is None:
+                raise LiveError(f"no draft was saved (run status {run['status']}, error {run['error']}); "
+                                "see the server log above")
             payload = current["recommendation"]["payload"]
             log["draft"] = {"outcome": payload["outcome"], "route_target": payload["route_target"],
                             "generated_by": payload["generated_by"], "claim_status": current["claim_status"],
@@ -132,12 +163,17 @@ def main() -> int:
             step("alice records her decision ...")
             first = http.post(f"/claims/{args.claim}/decision", json=body, headers={**bearer("alice"), "Idempotency-Key": key})
             log["alice_decision"] = first.status_code
+            need(first, "alice's decision", 200)
             replay = http.post(f"/claims/{args.claim}/decision", json=body, headers={**bearer("alice"), "Idempotency-Key": key})
             log["alice_replay"] = {"status": replay.status_code, "same_decision": replay.json().get("decision_id") == first.json().get("decision_id"),
                                    "replayed": replay.json().get("receipt", {}).get("replayed")}
             again = http.post(f"/claims/{args.claim}/decision", json=body, headers={**bearer("alice"), "Idempotency-Key": "live-" + uuid.uuid4().hex})
             log["alice_second_decision_status"] = again.status_code
             log["decision_response"] = {k: first.json().get(k) for k in ("new_claim_status", "claim_version_after", "below_floor")}
+    except LiveError as exc:
+        step(f"STOPPED: {exc}")
+        log["stopped"] = str(exc)
+        return 1
     finally:
         api_server.should_exit = mcp_server.should_exit = True
         api_thread.join(timeout=5)

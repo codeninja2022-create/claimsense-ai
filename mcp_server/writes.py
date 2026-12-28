@@ -6,6 +6,7 @@ scope is necessary, never sufficient. The agent pipeline's token only ever has `
 from __future__ import annotations
 
 import json
+import logging
 import re
 import uuid
 from datetime import datetime, timezone
@@ -21,6 +22,7 @@ from contracts.idempotency import IdempotencyError
 from mcp_server.errors import McpError
 from mcp_server.idempotency import PostgresIdempotencyStore
 
+logger = logging.getLogger(__name__)
 CLAIM_ID = re.compile(r"^CLM-\d{4}-\d{4}$")
 WRITER_ROLES = ("adjuster", "senior_adjuster")
 
@@ -92,8 +94,10 @@ class WriteTools:
             except McpError as exc:
                 self.audit(identity, request_id, action, resource, "denied", exc.reason or exc.code.value)
                 raise
-            except psycopg.OperationalError as exc:
-                raise McpError(ErrorCode.UPSTREAM_UNAVAILABLE, retryable=True, reason="database") from exc
+            except psycopg.Error as exc:
+                logger.error("%s failed: %s", action, type(exc).__name__)
+                raise McpError(ErrorCode.UPSTREAM_UNAVAILABLE, retryable=isinstance(exc, psycopg.OperationalError),
+                               reason=f"database {type(exc).__name__}") from exc
             if replayed:
                 response = json.loads(json.dumps(response))
                 response["receipt"]["replayed"] = True

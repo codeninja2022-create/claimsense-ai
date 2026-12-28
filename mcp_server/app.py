@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
+import uuid
 
 import anyio
 from mcp.server.fastmcp import Context, FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
+from contracts.common import ErrorCode
+from mcp_server.errors import McpError
 from mcp_server.gateway import Gateway
 
 
@@ -23,7 +27,13 @@ def build_server(gateway: Gateway | None = None, host: str = "127.0.0.1", port: 
         return {k.lower(): v for k, v in ctx.request_context.request.headers.items()}
 
     async def run(fn, *args) -> str:
-        return json.dumps(await anyio.to_thread.run_sync(fn, *args), default=str)
+        """Always a JSON envelope. An unexpected failure becomes UPSTREAM_UNAVAILABLE (class logged, no detail), never
+        the framework's plain-text error, which a client cannot parse."""
+        try:
+            return json.dumps(await anyio.to_thread.run_sync(fn, *args), default=str)
+        except Exception as exc:
+            logging.getLogger(__name__).error("%s failed: %s", getattr(fn, "__name__", "tool"), type(exc).__name__)
+            return json.dumps(Gateway.error(McpError(ErrorCode.UPSTREAM_UNAVAILABLE, retryable=True), uuid.uuid4()))
 
     @mcp.tool()
     async def whoami(ctx: Context) -> str:
