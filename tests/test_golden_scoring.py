@@ -101,3 +101,18 @@ def test_a_full_mock_report_names_the_live_only_cases_even_though_they_were_not_
     cat = catalog(case("Y1"), case("L1", "fraud_tampering", "critical", "FLAG", mock="no"))
     r = report(cat, [res("Y1", "APPROVE")], mode="mock", full=True)
     assert r["live_only_cases"] == ["L1"]
+
+
+def test_the_committed_thresholds_and_baseline_have_the_shape_the_runner_reads():
+    import json
+    from pathlib import Path
+
+    from evals.scoring import HIGHER_IS_BETTER, THRESHOLDS
+
+    golden = Path(__file__).resolve().parents[1] / "evals" / "golden"
+    thresholds = json.loads((golden / "thresholds.json").read_text(encoding="utf-8"))
+    baseline = json.loads((golden / "baseline.json").read_text(encoding="utf-8"))
+    for mode in ("mock", "live"):
+        assert set(thresholds[mode]) == set(THRESHOLDS)
+    assert set(baseline["mock"]["metrics"]) == set(HIGHER_IS_BETTER)
+    assert baseline["mock"]["critical"]["passed"] == baseline["mock"]["critical"]["total"]

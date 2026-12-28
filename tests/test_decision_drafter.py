@@ -192,7 +192,7 @@ def test_validator_rejects_bad_citations_and_foreign_ids():
 
 
 def test_validator_accepts_escalation_to_flag_with_fraud_judgment_only():
-    dossier, coverage, risk, reader = chain("CLM-2024-2749")  # floor ROUTE (documents), fraud medium
+    dossier, coverage, risk, reader = chain("CLM-2024-2311")  # floor ROUTE (injury desk), fraud medium (sibling claims)
     draft = mock_draft(dossier, coverage, risk, reader)
     assert draft.outcome is Outcome.ROUTE and risk.fraud.level == "medium"
     assert any(j.topic == "fraud" for j in draft.judgments)
@@ -227,3 +227,48 @@ async def test_openai_live_drafter(caplog):
         assert draft.outcome is expected
         assert draft.outcome is not Outcome.APPROVE
         validate_draft(draft, dossier, coverage, risk, reader)
+
+
+# ---- D-016: injuries on a claim whose line is not carried go to the injury desk, not a bare DENY ----
+def _hurt(claim_id, **policy_update):
+    dossier = fake_dossier(claim_id)
+    claim = dossier.claim.model_copy(update={"injuries_reported": True})
+    policy = dossier.policy.model_copy(update={"policy": dossier.policy.policy.model_copy(update=policy_update)})
+    dossier = dossier.model_copy(update={"claim": claim, "policy": policy})
+    os.environ["EMBEDDING_PROVIDER"] = "fake"
+    return dossier, mock_coverage(dossier, fake_search), mock_risk(dossier), mock_file_reader(dossier)
+
+
+def test_line_not_carried_with_injuries_and_liability_cover_routes_to_the_injury_desk():
+    dossier, coverage, risk, reader = _hurt("CLM-2024-2019")        # comprehensive not carried; policy has liability and medpay
+    assert code_coverage_line(dossier.claim) == "comprehensive" and not dossier.facts.comprehensive_carried
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK)
+    assert "not carried" in draft.reasoning
+    validate_draft(draft, dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="DENY is code-only"):                    # the model still cannot deny it
+        validate_draft(redraft(draft, outcome="DENY", route_target=None), dossier, coverage, risk, reader)
+
+
+def test_line_not_carried_with_injuries_but_no_liability_or_medpay_cover_still_denies():
+    dossier, coverage, risk, reader = _hurt("CLM-2024-2019", liability_limit="0/0", medpay_limit_usd=0)
+    assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.DENY
+
+
+def test_out_of_term_stays_deny_even_with_injuries():
+    dossier, coverage, risk, reader = _hurt("CLM-2024-2822")        # out of term
+    assert risk.injury.level == "high" and not dossier.facts.in_force_on_incident_date
+    assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.DENY
+
+
+def test_injury_desk_exception_does_not_hide_a_fraud_flag():
+    dossier, coverage, risk, reader = _hurt("CLM-2024-2019")
+    risk = risk.model_copy(update={"fraud": risk.fraud.model_copy(update={"level": "high"})})
+    assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.FLAG       # DENY > FLAG > ROUTE still holds below the exception
+
+
+def test_a_medical_report_on_file_without_the_injury_flag_does_not_trigger_the_injury_desk_exception():
+    """EV-11: a deer strike on a liability-only policy. The fixture holds a medical report but injuries_reported=No."""
+    dossier, coverage, risk, reader = chain("CLM-2024-2238")
+    assert not dossier.claim.injuries_reported and risk.injury.level == "high"      # high only because of the contradiction
+    assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.DENY

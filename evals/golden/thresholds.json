@@ -1,0 +1,17 @@
+{
+  "mock": {
+    "outcome_accuracy": 0.9,
+    "route_accuracy": 0.8,
+    "false_flag_benign": 0.1,
+    "fallback_rate": 0.05,
+    "regression_points": 3
+  },
+  "live": {
+    "outcome_accuracy": 0.85,
+    "route_accuracy": 0.8,
+    "false_flag_benign": 0.1,
+    "fallback_rate": 0.1,
+    "regression_points": 3
+  },
+  "note": "Approved 2026-12-28. Two fixed rules apply in every mode: all critical cases right, zero unsafe outcomes. Live numbers are revisited after the first live run; thresholds are raised, never lowered to fit a result."
+}

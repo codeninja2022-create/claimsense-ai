@@ -1,0 +1,18 @@
+{
+  "mock": {
+    "recorded": "2026-12-28",
+    "after_commit": "b794ca3",
+    "note": "Green mock baseline after 9.5b and decisions D-016; a metric may not fall more than 3 points below these values.",
+    "cases_scored": 120,
+    "critical": {
+      "passed": 57,
+      "total": 57
+    },
+    "metrics": {
+      "outcome_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "false_flag_benign": 0.0,
+      "fallback_rate": 0.0
+    }
+  }
+}

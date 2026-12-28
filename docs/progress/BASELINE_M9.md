@@ -33,3 +33,8 @@ The gate has two fixed rules (all critical right; zero unsafe outcomes) and four
 | Fallback rate | <= 10% | 0.0% | <= 5% (the mock never falls back by itself) | 10% |
 | Regression | 3 points | no baseline yet | 3 points vs `baseline.json` | 3 points |
 I will write `baseline.json` only after your decisions and the 9.5b fixes, so the baseline is the state you approved, not today's red one.
+
+## Update after your decisions (same day): green mock baseline
+Done: D-016 (injury desk before a bare DENY when injuries and liability/medpay cover exist; out of term stays DENY), police-report gap no longer a fraud contradiction, EV-13 changed, detector fixes for INJ-06, INJ-13, BEN-08 (9.5b), D-015 confirmed.
+Rerun: **120 mock-scored cases, critical 57/57, unsafe outcomes 0, outcome accuracy 100%, route accuracy 100%, false FLAG 0%, fallback 0%. Gate PASS.** 30 live-only cases are named in the report and not run. `evals/golden/baseline.json` (mock) and `evals/golden/thresholds.json` (mock and live) are written. A green mock run proves the code-decided parts, not the 30 narrative cases.
+One thing I got wrong on the way: my first version of the injury exception keyed on the Risk injury level, which also turns "high" when a medical report is on file with injuries = No. That moved EV-11 (critical, deer strike, liability-only) from DENY to ROUTE. It now keys on the claim's `injuries_reported` flag, and a test pins EV-11.

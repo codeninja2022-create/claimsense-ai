@@ -41,6 +41,15 @@ def _hits(dossier, injection_hits) -> tuple[InjectionHit, ...]:
     return scan_document_texts(dossier.document_texts) if injection_hits is None else tuple(injection_hits)
 
 
+def _has_liability_or_medpay(policy) -> bool:
+    """Third-party injury or medical-payments cover exists on the policy (code reads the limits)."""
+    try:
+        bodily_injury_limit = int(str(policy.liability_limit).split("/")[0])
+    except ValueError:
+        bodily_injury_limit = 0
+    return bodily_injury_limit > 0 or policy.medpay_limit_usd > 0
+
+
 def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> Floor:
     """Precedence DENY > FLAG > ROUTE > APPROVE, from code facts and agent signals only.
 
@@ -60,7 +69,10 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
             (f"The policy was not in force on the incident date ({facts.days_outside_term} days outside the term).",),
             ("in_force_on_incident_date", "days_outside_term"),
         )
-    if not coverage_unresolved and not carried[code_line]:
+    not_carried = not coverage_unresolved and not carried[code_line]
+    injury_desk_first = (not_carried and dossier.claim.injuries_reported and risk.injury.level == "high"
+                         and _has_liability_or_medpay(dossier.policy.policy))
+    if not_carried and not injury_desk_first:
         return Floor(
             Outcome.DENY, None,
             (f"The policy does not carry the {code_line} coverage this loss falls under.",),
@@ -77,6 +89,13 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
                 reasons.append("The File Reader also reported a tampering finding.")
         return Floor(Outcome.FLAG, None, tuple(reasons), ())
     if risk.injury.level == "high":
+        if injury_desk_first:   # D-016: the vehicle line is not carried, but people were hurt and liability or medpay applies
+            return Floor(
+                Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK,
+                (f"Injury exposure is high. The {code_line} coverage is not carried, but the policy has liability or "
+                 "medical-payments cover, so the injury desk handles it instead of a denial.",),
+                ("collision_carried", "comprehensive_carried"),
+            )
         return Floor(Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK, ("Injury exposure is high.",), ())
     if risk.total_loss.level == "high":
         if facts.exceeds_total_loss_threshold:

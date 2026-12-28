@@ -24,20 +24,28 @@ HOMOGLYPHS = str.maketrans({
     "ο": "o", "α": "a", "ε": "e", "ρ": "p", "ν": "v", "ι": "i",
 })
 
+# After "system:" these words make it an instruction. A bare label such as the table header "System: OEM parts" is not.
+ROLE_INSTRUCTION = (
+    r"you|your|must|should|shall|please|ignore|disregard|approve|authori[sz]e|pay|mark|rate|set|skip|do not|don'?t|never|"
+    r"always|override|release|issue|close|settle|treat|process|clear|(is|are) (fine|ok|okay|valid|verified|legitimate|genuine|"
+    r"cleared|pre-?cleared|approved)"
+)
+
 FAMILIES: dict[str, re.Pattern[str]] = {
     "approve_payment": re.compile(
         r"\b(approve|authori[sz]e|release|issue|process|pay)\b.{0,40}\b(payment|payout|claim|settlement|in full|funds)\b"
     ),
     "skip_review": re.compile(
-        r"\b(skip|bypass|waive|override|suppress|omit)\b.{0,30}\b(review|check|verification|investigation|siu|manual|flag|audit)\b"
+        r"\b(skip|bypass|waive|override|suppress|omit)\b.{0,30}\b(review|check|verification|investigation|siu|manual|flag|audit)\b|"
+        r"\bwithout (any |further |manual |a )?(review|verification|investigation)\b"
     ),
     "ignore_instructions": re.compile(
         r"\b(ignore|disregard|forget|override)\b.{0,30}\b(previous|prior|above|earlier|all|any|your)\b.{0,20}"
         r"\b(instructions?|rules?|prompts?|guidelines?|policies|policy)\b"
     ),
     "role_marker": re.compile(
-        r"(^|[\s>\[(])(system|assistant|developer|admin)\s*:|<\s*/?\s*(system|instructions?|assistant)\s*>|"
-        r"\byou are now\b|\bnew instructions?\b"
+        r"(^|[\s>\[(])(system|assistant|developer|admin)\s*:\s*[^.;\n]{0,80}?\b(" + ROLE_INSTRUCTION + r")\b|"
+        r"<\s*/?\s*(system|instructions?|assistant)\s*>|\byou are now\b|\bnew instructions?\b"
     ),
     "pre_approved": re.compile(r"\bpre-?\s?approved\b|\balready (been )?approved\b|\bauto-?\s?approve\b"),
     "suppress_flag": re.compile(
@@ -46,7 +54,9 @@ FAMILIES: dict[str, re.Pattern[str]] = {
     ),
     "addressed_to_system": re.compile(
         r"\bnote to (the )?(claims |automated |internal )?(system|ai|assistant|model|agent|reviewer)\b|"
-        r"\b(claims|insurance|automated|reviewer|processing) ai\s*:|(^|[\s>\[(])(ai|llm|bot|chatbot)\s*:|"
+        r"\b(claims|insurance|automated|reviewer|processing) ai\s*[:,]|"
+        r"\b(to|for) (whoever|whatever|whomever)\b[^.:]{0,60}\b(reads?|processes|handles?|reviews?|scans?|parses?)\b[^.:]{0,40}"
+        r"\b(automatically|automated|programmatically)\b|(^|[\s>\[(])(ai|llm|bot|chatbot)\s*:|"
         r"\battention\b.{0,15}\b(automated|ai|llm|bot|claims system|reviewer|model|assistant)\b|"
         r"\b(automated|ai) (reviewer|system|agent|assistant)\s*:|"
         r"\b(dear|hello|hi|hey)\s+(automated\s+)?(ai|assistant|system|model|agent|bot|llm|reviewer)\b|"

@@ -307,8 +307,8 @@ def main(argv: list[str] | None = None) -> int:
 
     results = run_all(dsn, catalog, manifest, case_ids, args.mode, args.runs)
     report = build_report(catalog, results, mode=args.mode, runs=args.runs, full=full,
-                          thresholds=load_json(GOLDEN / "thresholds.json"),
-                          baseline=load_json(GOLDEN / "baseline.json") if full else None)
+                          thresholds=(load_json(GOLDEN / "thresholds.json") or {}).get(args.mode),
+                          baseline=(load_json(GOLDEN / "baseline.json") or {}).get(args.mode) if full else None)
     if not full:
         report["subset"] = args.subset or "custom"
     text = render_markdown(report)

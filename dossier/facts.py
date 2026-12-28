@@ -81,8 +81,7 @@ def document_facts(
     contradictions = []
     if DocumentType.MEDICAL_REPORT in present and not claim.injuries_reported:
         contradictions.append("MEDICAL_REPORT on file but injuries_reported=No")
-    if claim.police_report_filed and DocumentType.POLICE_REPORT not in present:
-        contradictions.append("police_report_filed=Yes but no POLICE_REPORT on file")
+    # "Police report filed but none on file" is a documents gap (documents_missing, request it), not a contradiction (D-016).
     if DocumentType.POLICE_REPORT in present and not claim.police_report_filed:
         contradictions.append("POLICE_REPORT on file but police_report_filed=No")
     return {
