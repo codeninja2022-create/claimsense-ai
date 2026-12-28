@@ -14,6 +14,7 @@ from datetime import date
 
 import psycopg
 
+from auth.obo import OboError
 from contracts.common import ErrorCode
 from db.migrate import database_dsn
 from mcp_server.errors import McpError
@@ -98,12 +99,16 @@ async def execute(principal, record: dict, as_of: date, mode: str) -> None:
         if result.status == "error":
             error = result.error or ""
             record.update(status="error", error="refused" if "REFUSED" in error else
-                          "busy" if "RunBusy" in error else "unavailable")
+                          "busy" if "RunBusy" in error else f"pipeline_failed: {error.split(':')[0][:60]}")
             return
         record["recommendation_id"] = await asyncio.to_thread(_save, principal, record["claim_id"], result)
         record["status"] = result.status                         # succeeded | fallback
+    except OboError as exc:                                      # the Decide token could not be obtained: say so
+        logger.error("run %s: Decide on-behalf-of failed: %s", record["run_id"], exc.reason)
+        record.update(status="error", error=f"decide_exchange_failed: {exc.reason}"[:120])
     except McpError as exc:
-        record.update(status="error", error=exc.code.value.lower())
+        logger.error("run %s: saving the draft failed: %s %s", record["run_id"], exc.code.value, exc.reason)
+        record.update(status="error", error=f"save_failed: {exc.code.value}"[:120])
     except Exception as exc:                                     # class only: provider text can hold ids and URLs
         logger.error("run %s failed: %s", record["run_id"], type(exc).__name__)
-        record.update(status="error", error="unavailable")
+        record.update(status="error", error=f"unexpected: {type(exc).__name__}"[:120])

@@ -142,8 +142,10 @@ def main() -> int:
             current = need(http.get(f"/claims/{args.claim}/recommendation", headers=bearer("alice")),
                            "read the saved draft", 200)
             if current.get("recommendation") is None:
-                raise LiveError(f"no draft was saved (run status {run['status']}, error {run['error']}); "
-                                "see the server log above")
+                steps = ", ".join(f"{s['step']}={s['status']}" for s in run["steps"]) or "none"
+                raise LiveError(f"no draft was saved. run status: {run['status']}; error: {run['error']}; "
+                                f"agent steps: {steps}. (decide_exchange_failed = Entra refused the Decide token: check "
+                                "the Decide scope and the API app's permission and admin consent; save_failed = the MCP write was refused)")
             payload = current["recommendation"]["payload"]
             log["draft"] = {"outcome": payload["outcome"], "route_target": payload["route_target"],
                             "generated_by": payload["generated_by"], "claim_status": current["claim_status"],

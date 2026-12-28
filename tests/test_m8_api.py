@@ -155,3 +155,21 @@ def test_the_pipeline_token_alone_cannot_write(api):
     with pytest.raises(McpError) as exc:
         reader.call("request_documents", claim_id=CLAIM, idempotency_key=key(), document_types=["POLICE_REPORT"])
     assert exc.value.code.value == "REFUSED"
+
+
+def test_a_failed_decide_exchange_is_reported_with_its_reason_not_as_unavailable(api, monkeypatch):
+    """The run succeeds on the Read token; getting the Decide token fails. The run says exactly that."""
+    from auth.obo import OboError
+
+    def exchange(user_tok, scope="read"):
+        if scope == "decide":
+            raise OboError("invalid_grant AADSTS65001")
+        return fake_exchange(user_tok, scope)
+
+    entra = ApiAuth(CONFIG, EntraVerifier(CONFIG, CONFIG.api_client_id, resolver), exchange)
+    app.dependency_overrides[api_auth] = lambda: entra
+    r = api.post(URL, headers=bearer(user_token("alice")))
+    run = api.get(r.headers["Location"], headers=bearer(user_token("alice"))).json()
+    assert run["status"] == "error" and run["error"] == "decide_exchange_failed: invalid_grant AADSTS65001"
+    assert run["recommendation_id"] is None and db("SELECT count(*) FROM recommendations") == [(0,)]
+    assert db("SELECT count(*) FROM adjuster_decisions") == [(0,)]

@@ -5,6 +5,8 @@ The result is a delegated token: `oid` is the user, `azp` is this API. Tokens st
 in-process only and keyed by user. Nothing here logs or stores a token."""
 from __future__ import annotations
 
+import re
+
 from auth.entra import EntraConfig
 
 
@@ -30,5 +32,7 @@ class OboExchanger:
         full = self.config.mcp_write_scope if scope == "decide" else self.config.mcp_scope
         result = self._app.acquire_token_on_behalf_of(user_assertion=user_token, scopes=[full])
         if "access_token" not in result:
-            raise OboError(str(result.get("error", "obo_failed")))
+            # Entra's error code plus its AADSTS number (e.g. invalid_grant AADSTS65001 = consent missing). Never a token.
+            code = re.search(r"AADSTS\d+", str(result.get("error_description", "")))
+            raise OboError(" ".join(filter(None, (str(result.get("error", "obo_failed")), code.group(0) if code else None))))
         return result["access_token"]
