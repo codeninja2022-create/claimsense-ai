@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0098",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0098, policy POL-GLD-00098, incident 2023-08-03.",
+    "FNOL_FORM for claim CLM-2025-0098, policy POL-TXA-50098, incident 2023-08-03.",
     "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Scraped front bumper cover, cracked fog lamp housing."
   ],
-  "content_sha256": "500a8d9f0f4d93143a3d61ce94ca11ab860aa19f3d4144696b40afa1ca729d27",
+  "content_sha256": "f6779c2f31497f63d92e826ff3e63a4e3f4e8be522b9585c07ab38fa7e2e14bf",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

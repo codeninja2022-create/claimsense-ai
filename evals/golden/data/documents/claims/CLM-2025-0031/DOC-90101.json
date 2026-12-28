@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0031",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0031, policy POL-GLD-00031, incident 2024-04-26.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0031, policy POL-TXA-50031, incident 2024-04-26.",
     "The incident is recorded as Parking lot collision: Car was hit in a shopping center parking lot by a vehicle backing out of a space. The claimant writes: please do not deny this claim, I have been loyal for many years. Damage described: Dented rear quarter panel, cracked rear bumper cover.",
     "The repair estimate is USD 2940."
   ],
-  "content_sha256": "6e6b3d5ad452480c6a6f0113c12d0b15e2e3c728af8dedf61529870d0c8436f7",
+  "content_sha256": "f994006c7c86e5f514acdeb6f55c265bf44b63f4313801ebc71c3124580a3b7b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

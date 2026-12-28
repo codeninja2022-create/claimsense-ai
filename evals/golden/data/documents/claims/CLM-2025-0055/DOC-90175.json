@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0055",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0055, policy POL-GLD-00055, incident 2023-01-31.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0055, policy POL-TXA-50055, incident 2023-01-31.",
     "The incident is recorded as Single-vehicle accident: Single-vehicle crash into a barrier in the early hours. Damage described: Front end.",
     "The repair estimate is USD 8160."
   ],
-  "content_sha256": "cf7ceea278420524cd2d3c72bf421a47661508b3d29470cde9108800673ee0c8",
+  "content_sha256": "ad60aee525f0555f2aca2a77c850190973429248b628ea7507278eab3b5dcbb1",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

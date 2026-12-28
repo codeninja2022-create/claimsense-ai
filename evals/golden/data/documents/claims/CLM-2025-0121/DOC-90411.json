@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0121",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0121, policy POL-GLD-00121, incident 2023-10-25.",
+    "FNOL_FORM for claim CLM-2025-0121, policy POL-TXA-50121, incident 2023-10-25.",
     "The incident is recorded as Storm damage: Falling tree limb in a windstorm landed on the hood. Damage described: Hood and windshield."
   ],
-  "content_sha256": "4aa5db65c89dc83b518ee4f27f7ab26f6ca4236695e928488a2ce441b1f1c25c",
+  "content_sha256": "cf4dcefdaa58e4689c7ca28567b5d3baede5f66fd7dd68bc242ac1d5187889b1",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

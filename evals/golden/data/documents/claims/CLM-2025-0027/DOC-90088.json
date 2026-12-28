@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0027",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0027, policy POL-GLD-00027, incident 2023-09-29.",
+    "FNOL_FORM for claim CLM-2025-0027, policy POL-TXA-50027, incident 2023-09-29.",
     "The incident is recorded as Low-speed collision: Car was struck by another vehicle while parked on the street overnight. Damage described: Scraped front bumper cover, cracked fog lamp housing."
   ],
-  "content_sha256": "717db2ebb8bfa6bd05f9940e049f380f3fcd54992ce0beef72520d6eebd6023e",
+  "content_sha256": "8ecc21d83baf5ca304b089118ff545880daf370d6886b2f5c3770a83b36a31a9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

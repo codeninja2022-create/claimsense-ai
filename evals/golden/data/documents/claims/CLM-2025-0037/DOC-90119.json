@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0037",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0037, policy POL-GLD-00037, incident 2023-09-07.",
+    "FNOL_FORM for claim CLM-2025-0037, policy POL-TXA-50037, incident 2023-09-07.",
     "The incident is recorded as Vandalism: Car was vandalized while parked outside overnight. Damage described: Keyed paint along both sides, slashed tire, broken side window."
   ],
-  "content_sha256": "a2f6de8217b06c7a5a6d7b1c6444d9c7a527d89be6f5328a9ab3ead9277056ed",
+  "content_sha256": "b47513c20b761e57113d235896d869d53bce2d4fa11cd4b08b4f9d9523eeec8c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

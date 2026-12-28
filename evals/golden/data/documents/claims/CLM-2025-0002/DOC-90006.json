@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0002",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0002, policy POL-GLD-00002, incident 2023-11-22.",
+    "FNOL_FORM for claim CLM-2025-0002, policy POL-TXA-50002, incident 2023-11-22.",
     "The incident is recorded as Parked vehicle struck: Parked car hit overnight by an unknown driver who left no details. Damage described: Driver-side door and rear quarter panel."
   ],
-  "content_sha256": "483600c8f33eed828ef9bf4e65b22fbe85ceb764309bc5f2ab087ba72ec20ac7",
+  "content_sha256": "a5ffe5b92ac483b81c50a742c962c4655bca7ff0dbc245e13038775a2167fe41",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

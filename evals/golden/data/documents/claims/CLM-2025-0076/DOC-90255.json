@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0076",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0076, policy POL-GLD-00076, incident 2024-02-14.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0076, policy POL-TXA-50076, incident 2024-02-14.",
     "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors.",
     "The repair estimate is USD 3200."
   ],
-  "content_sha256": "353c40827416ce42d7c7f3987171a2da613fd2eaf99be6f2c9f3b0d944243f73",
+  "content_sha256": "23717f3323252bd717b7d5728588109d5059e6c3cd1f9702d781214d3956f2c5",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

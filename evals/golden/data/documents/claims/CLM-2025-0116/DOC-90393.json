@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0116",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0116, policy POL-GLD-00116, incident 2024-02-16.",
+    "FNOL_FORM for claim CLM-2025-0116, policy POL-TXA-50116, incident 2024-02-16.",
     "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight."
   ],
-  "content_sha256": "fbedfbffb7c54ce677e5783ed6daa786429cd1231acee17a3365f6ff786c9148",
+  "content_sha256": "4e79d5c463784c1ab148da9a2f1574585f50030ca36dfd96bda649f092e22e0c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

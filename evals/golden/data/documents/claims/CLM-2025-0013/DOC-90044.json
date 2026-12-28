@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0013",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0013, policy POL-GLD-00013, incident 2022-08-01.",
+    "FNOL_FORM for claim CLM-2025-0013, policy POL-TXA-50013, incident 2022-08-01.",
     "The incident is recorded as Backing accident: Backed into a pillar in a parking structure. Damage described: Rear bumper cover."
   ],
-  "content_sha256": "933bf3db4ef7358d938d2baefba923113ad51fc1a84b2ca577e1813e7ba5137a",
+  "content_sha256": "6e35f9b308140f343c87fead8d945eccfa41cf92caed31c6479fe281f9c0350f",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

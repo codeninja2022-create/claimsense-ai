@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0117",
   "document_type": "MEDICAL_REPORT",
   "pages": [
-    "MEDICAL_REPORT for claim CLM-2025-0117, policy POL-GLD-00117, incident 2024-02-16.",
+    "MEDICAL_REPORT for claim CLM-2025-0117, policy POL-TXA-50117, incident 2024-02-16.",
     "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped in traffic. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "Medical record: an injury evaluation and treatment information are present."
   ],
-  "content_sha256": "7d4f8837268edfb4d7524b7e5c95e55986105d1a370f9691c7d287df95e90df9",
+  "content_sha256": "da22eb59e33fd8ddb5270ad7077b9af7bd8b6954623cd9326ae148a3353197a0",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

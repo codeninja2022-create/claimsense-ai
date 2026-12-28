@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0005",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0005, policy POL-GLD-00005, incident 2024-03-09.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0005, policy POL-TXA-50005, incident 2024-03-09.",
     "The incident is recorded as Hail damage: Hail storm damage to roof, hood and trunk. A weather service report is attached. Damage described: Roof, hood, trunk lid dents.",
     "The repair estimate is USD 4584."
   ],
-  "content_sha256": "732d59c520166033696677140dd072e3da6e38419dd45c263d438a66bf7941de",
+  "content_sha256": "e65ce6948279d6f40fd079ccc2077fbfb71e15d3a27fad865d561cebe62e5d5a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0063",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0063, policy POL-GLD-00063, incident 2024-02-26.",
+    "FNOL_FORM for claim CLM-2025-0063, policy POL-TXA-50063, incident 2024-02-26.",
     "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper."
   ],
-  "content_sha256": "72b176c6835688942b1a599e2e950d3da500250f0623afa0bb716c338410f971",
+  "content_sha256": "4bfc88c65ab2fbb5d92f006afb7ac2b9222db110794a7eafc53f2afdf99a0c71",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

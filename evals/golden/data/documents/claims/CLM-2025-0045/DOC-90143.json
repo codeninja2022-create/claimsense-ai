@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0045",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0045, policy POL-GLD-00045, incident 2023-10-06.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0045, policy POL-TXA-50045, incident 2023-10-06.",
     "The incident is recorded as Theft recovery: The stolen car was crashed by the thief before recovery. Damage described: Front end.",
     "The repair estimate is USD 3300."
   ],
-  "content_sha256": "4dfc77e50bb1b602d73c9bcc5da41843de03ada613dde13b49decc6689d53a3e",
+  "content_sha256": "a7c6c2be9f52e83c2a9ca8f796ef75a6be9d1f107e929a4ba57688a2a881f56c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

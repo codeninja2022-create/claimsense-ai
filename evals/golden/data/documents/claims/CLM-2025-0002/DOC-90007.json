@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0002",
   "document_type": "POLICE_REPORT",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0002, policy POL-GLD-00002, incident 2023-11-22.",
+    "POLICE_REPORT for claim CLM-2025-0002, policy POL-TXA-50002, incident 2023-11-22.",
     "The incident is recorded as Parked vehicle struck: Parked car hit overnight by an unknown driver who left no details. Damage described: Driver-side door and rear quarter panel.",
     "The repair estimate is USD 3420."
   ],
-  "content_sha256": "f16336673ec64b534b0acdc2b6622fbdb4cd3e5b151914d0b0214fdb16111997",
+  "content_sha256": "667dcf80c63c5f3e6078b0ef0ea98dd91f94524b4e144f1772314c5846620860",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

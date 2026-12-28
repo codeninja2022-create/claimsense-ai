@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0011",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0011, policy POL-GLD-00011, incident 2024-02-26.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0011, policy POL-TXA-50011, incident 2024-02-26.",
     "The incident is recorded as Side-swipe: Side-swipe on a highway merge. Dashcam footage is attached. Damage described: Driver-side doors and mirror.",
     "The repair estimate is USD 4200."
   ],
-  "content_sha256": "05e18c3a94e7e7cc4b889fd2b9cd80232d9e9e4981195d059ca41a0b3e2120df",
+  "content_sha256": "ee40ae007904395aec596fe7458687018a6e89bbc016b6379e23cebad32a9dba",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

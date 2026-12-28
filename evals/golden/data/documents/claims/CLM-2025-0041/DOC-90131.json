@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0041",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0041, policy POL-GLD-00041, incident 2023-10-15.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0041, policy POL-TXA-50041, incident 2023-10-15.",
     "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a utility pole. Damage described: Front end and radiator.",
     "The repair estimate is USD 3240."
   ],
-  "content_sha256": "a357189fc493f88761d1cd81f468a854098d45eafb559144e17b36a4985deb2f",
+  "content_sha256": "c30d5643ab7986e702182b84c40ee9fae9e2af00a0f0a76c06fed6d4b49a5c4f",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

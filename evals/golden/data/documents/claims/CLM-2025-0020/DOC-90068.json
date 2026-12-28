@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0020",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0020, policy POL-GLD-00020, incident 2024-04-05.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0020, policy POL-TXA-50020, incident 2024-04-05.",
     "The incident is recorded as Parking lot collision: Claimant was struck while parked in a shopping centre lot. The estimate and photos are on file. Damage described: Rear quarter panel.",
     "The repair estimate is USD 2940."
   ],
-  "content_sha256": "014a91ede34c34686655cfbb738f45d3e41c2ab949b63083c30cd39c908844bc",
+  "content_sha256": "3d3d79378bba728d902849509c2e6a46889f218d440f70eaaabbdb08510b8bec",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

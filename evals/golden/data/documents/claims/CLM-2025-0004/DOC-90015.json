@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0004",
   "document_type": "POLICE_REPORT",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0004, policy POL-GLD-00004, incident 2024-02-16.",
+    "POLICE_REPORT for claim CLM-2025-0004, policy POL-TXA-50004, incident 2024-02-16.",
     "The incident is recorded as Rear-end collision: Rear-ended at a stop light. The other driver was cited. Damage described: Rear bumper and trunk lid.",
     "The repair estimate is USD 5040."
   ],
-  "content_sha256": "a13c5b1d67a10539b67f3c64f0f7c07a2e225b70daa7f16c0a3311e2da324af1",
+  "content_sha256": "4ddaa81e7447f3393f478ff8856ef29180da5cdf2b1912ee899474f0589cedd6",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

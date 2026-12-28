@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0042",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0042, policy POL-GLD-00042, incident 2023-10-25.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0042, policy POL-TXA-50042, incident 2023-10-25.",
     "The incident is recorded as Storm damage: A tree fell on the car while driving through a storm. Damage described: Roof and windshield.",
     "The repair estimate is USD 2940."
   ],
-  "content_sha256": "1abb66cb141b786a05a698e21ce06c727a1ffbb98b7f704f4eb40195bba12181",
+  "content_sha256": "2693ce975bf875b22eec955e636826871e9aecea8aa5883693e4ce12c771cd4a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

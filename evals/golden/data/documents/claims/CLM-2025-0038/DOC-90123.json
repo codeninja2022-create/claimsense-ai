@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0038",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0038, policy POL-GLD-00038, incident 2024-03-09.",
+    "FNOL_FORM for claim CLM-2025-0038, policy POL-TXA-50038, incident 2024-03-09.",
     "The incident is recorded as Garage fire: Fire started in a garage where the car was parked and damaged the car. Damage described: Fire damage to engine bay, wiring harness and hood paint."
   ],
-  "content_sha256": "0f1502878655fea5f698276e0f163fe8029963ef1a7416b78b6d5440a6070942",
+  "content_sha256": "3ad6df36434adec7d3335adda05bb7b0c4eded4c35253c2d5935bfe2ef222fbe",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

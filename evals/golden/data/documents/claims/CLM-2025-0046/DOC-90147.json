@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0046",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0046, policy POL-GLD-00046, incident 2023-09-07.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0046, policy POL-TXA-50046, incident 2023-09-07.",
     "The incident is recorded as Vandalism: A vandal pushed the car into a pole. Damage described: Rear quarter panel.",
     "The repair estimate is USD 3720."
   ],
-  "content_sha256": "5e2224484f87c2c4167db081646bc169c3582819a969c1aba072ea9a8820d9ae",
+  "content_sha256": "f6afa5c6296c0459ce52e73e5dfeb06e018555e24584454e35f3607e60a385df",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

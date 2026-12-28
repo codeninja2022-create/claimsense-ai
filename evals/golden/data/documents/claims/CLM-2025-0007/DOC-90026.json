@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0007",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0007, policy POL-GLD-00007, incident 2023-09-07.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0007, policy POL-TXA-50007, incident 2023-09-07.",
     "The incident is recorded as Vandalism: Vehicle was vandalised overnight and a police report was filed. Damage described: Scratched doors and broken mirror.",
     "The repair estimate is USD 3720."
   ],
-  "content_sha256": "030ccaed0c5c9bfc2434ea15e499038a1d13d5d9e5e5be910ca21164ff12bfd2",
+  "content_sha256": "15032eded7c828f3e582c215a2a9b25840d719ec78527949b5d1d6b76778b56d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

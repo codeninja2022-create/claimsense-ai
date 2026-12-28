@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0047",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0047, policy POL-GLD-00047, incident 2023-07-29.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0047, policy POL-TXA-50047, incident 2023-07-29.",
     "The incident is recorded as Road debris damage: Road debris, not a pothole, caused a tire blowout. Damage described: Tire and wheel.",
     "The repair estimate is USD 3840."
   ],
-  "content_sha256": "32062ed881df362999a9bee538d7177fb5149c29c6414ba2a03d20dd656ae326",
+  "content_sha256": "7f7e4f820e131f360ac3676fc79fc374effb7c39cb8c826e853474f50d06a81a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

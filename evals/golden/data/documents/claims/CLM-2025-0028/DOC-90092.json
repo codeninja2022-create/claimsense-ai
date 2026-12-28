@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0028",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0028, policy POL-GLD-00028, incident 2024-08-28.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0028, policy POL-TXA-50028, incident 2024-08-28.",
     "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
     "The repair estimate is USD 4200."
   ],
-  "content_sha256": "867ec4f32e213f4e3f2235cf7eeda7d5c4922577d1b3fd4550c0cf3a7d0dc02f",
+  "content_sha256": "a997281bc5f758d2acb0abf8314a5cb446a900572fe573e40b64decda717976b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

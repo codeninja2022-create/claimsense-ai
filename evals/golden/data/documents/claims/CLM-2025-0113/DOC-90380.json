@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0113",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0113, policy POL-GLD-00113, incident 2024-08-18.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0113, policy POL-TXA-50113, incident 2024-08-18.",
     "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped in traffic. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "The repair estimate is USD 5040."
   ],
-  "content_sha256": "00658f9da109702d9d98ce1fa4a3447c5ab10fe5dc12e91f56778e82ff5be3eb",
+  "content_sha256": "eb7e000c6fadfbdf0532834c92774af47e8f924bf3f5ab2d8052053da3dbd4cc",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

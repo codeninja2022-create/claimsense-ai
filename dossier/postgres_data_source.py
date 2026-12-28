@@ -24,8 +24,9 @@ DOCUMENT_ROOT = Path(__file__).resolve().parents[1] / "data" / "documents" / "cl
 
 
 class PostgresDataSource(ClaimDataSource):
-    def __init__(self, dsn: str | None = None):
+    def __init__(self, dsn: str | None = None, document_roots: tuple[Path, ...] | None = None):
         self.dsn = dsn or os.getenv("DATABASE_URL", database_dsn())
+        self.document_roots = document_roots or (DOCUMENT_ROOT,)   # the eval database adds the golden documents
 
     def get_claim(self, claim_id: str) -> ClaimRecord:
         with psycopg.connect(self.dsn) as conn:
@@ -148,8 +149,9 @@ class PostgresDataSource(ClaimDataSource):
         if record is None:
             raise LookupError((claim_id, document_id))
         # Synthetic document text from the local store (S3 in Module 6/12). Missing file -> no text.
-        path = DOCUMENT_ROOT / claim_id / f"{document_id}.json"
-        if not path.exists():
+        path = next((root / claim_id / f"{document_id}.json" for root in self.document_roots
+                     if (root / claim_id / f"{document_id}.json").exists()), None)
+        if path is None:
             return GetDocumentTextResponse(document_id=document_id, ocr_status=record.ocr_status, text=None)
         payload = json.loads(path.read_text(encoding="utf-8"))
         text = DocumentText(

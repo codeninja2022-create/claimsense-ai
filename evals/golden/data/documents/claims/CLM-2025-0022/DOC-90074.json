@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0022",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0022, policy POL-GLD-00022, incident 2023-10-09.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0022, policy POL-TXA-50022, incident 2023-10-09.",
     "The incident is recorded as Low-speed collision: Fender-bender in a parking lot. Damage described: Front bumper cover.",
     "The repair estimate is USD 2016."
   ],
-  "content_sha256": "1ddaa51878b38ff045d7d74601cb9df6d76f82dadb36b0196b88390b7f965d86",
+  "content_sha256": "e6ba9b21738b74d7bd0c63f065d0f0724cb74f95d6af3a1d8e4f8f72a9366879",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

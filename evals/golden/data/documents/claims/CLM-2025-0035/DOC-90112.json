@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0035",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0035, policy POL-GLD-00035, incident 2023-09-30.",
+    "FNOL_FORM for claim CLM-2025-0035, policy POL-TXA-50035, incident 2023-09-30.",
     "The incident is recorded as Flood damage: Car parked in a low area was flooded during a flash flood. Damage described: Water damage to carpets, door panels and electrical modules."
   ],
-  "content_sha256": "6ed041c6f2ed16e2192ecd5c6f0f5e85b16f7e450327e0628893f96c1c474272",
+  "content_sha256": "747b756520929bc60ac4b69a4f1189495a650e0f0b2f5f855d214e543521c2b2",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

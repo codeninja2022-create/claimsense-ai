@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0033",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0033, policy POL-GLD-00033, incident 2024-01-28.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0033, policy POL-TXA-50033, incident 2024-01-28.",
     "The incident is recorded as Pothole damage: Hit a pothole on a county road on the way to work; the front-right wheel and tire were damaged. Damage described: Bent front wheel rim, damaged tire sidewall, misaligned suspension arm.",
     "The repair estimate is USD 3840."
   ],
-  "content_sha256": "ca3d7bd990f05964dc91c15aac3b82f772e044613e46832f44b94ae3aae6897f",
+  "content_sha256": "9c2547bc63c52e3557b90e97747915f9762bd85d97fecd21ef0bb27b04c8ff5e",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

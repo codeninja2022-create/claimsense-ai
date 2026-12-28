@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0049",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0049, policy POL-GLD-00049, incident 2024-04-09.",
+    "FNOL_FORM for claim CLM-2025-0049, policy POL-TXA-50049, incident 2024-04-09.",
     "The incident is recorded as Rear-end collision: Third claim on the same vehicle in six months. Damage described: Rear bumper."
   ],
-  "content_sha256": "b145fb14e99f0cea5a68fac198b9f0337e70af534505ed89bc5f22cdc3122f6a",
+  "content_sha256": "26b1f41976a6e85f3afdd83c28668f58a3aa28f532a431d93e5a7778e100201b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

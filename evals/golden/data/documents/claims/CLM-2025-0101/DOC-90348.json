@@ -3,12 +3,12 @@
   "claim_id": "CLM-2025-0101",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0101, policy POL-GLD-00101, incident 2024-04-09.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0101, policy POL-TXA-50101, incident 2024-04-09.",
     "The incident is recorded as Frontal collision: Frontal collision with a pole. Damage described: Crushed front bumper, hood, radiator and left headlight.",
     "The repair estimate is USD 10080.",
     "Inspection documents frame damage: the structure is bent and the vehicle may not be repairable."
   ],
-  "content_sha256": "9838d772057cda072a12c11918186794da8d918196bfafbf532cb58f5fcc775e",
+  "content_sha256": "fb13dec921aa08d5a0c2469a06c428547feda3acf57b5f6a960127279535189b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

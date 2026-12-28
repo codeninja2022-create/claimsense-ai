@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0029",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0029, policy POL-GLD-00029, incident 2024-05-02.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0029, policy POL-TXA-50029, incident 2024-05-02.",
     "The incident is recorded as Storm damage: Severe thunderstorm with strong winds; a tree limb fell on the car parked in the driveway. Damage described: Dented hood and roof panels, cracked rear window.",
     "The repair estimate is USD 2940."
   ],
-  "content_sha256": "c75e1ea8199b2b5a63156addb293e86b41bb2d703b898d298012ff1657d1a5ae",
+  "content_sha256": "68ecebed643ca04e3290442a071b7c93426550e47a2d40ca2c87734fc2270dff",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

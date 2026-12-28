@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0048",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0048, policy POL-GLD-00048, incident 2024-02-26.",
+    "FNOL_FORM for claim CLM-2025-0048, policy POL-TXA-50048, incident 2024-02-26.",
     "The incident is recorded as Wind damage: The car was hit by a shopping cart carried by the wind. Damage described: Driver-side door."
   ],
-  "content_sha256": "1125ee46b53d613b79daead5cbacf3100722229819493af9ed168b665a81d1b9",
+  "content_sha256": "20e0790f37500599daad1e590720d3360dad8c8dec9885300dcab9ea90bb0b4a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

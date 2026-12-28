@@ -3,12 +3,12 @@
   "claim_id": "CLM-2025-0102",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0102, policy POL-GLD-00102, incident 2024-04-09.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0102, policy POL-TXA-50102, incident 2024-04-09.",
     "The incident is recorded as Flood damage: Vehicle parked in a low lot during a flash flood. Damage described: Water damage to carpets, door panels and electrical modules.",
     "The repair estimate is USD 6720.",
     "The vehicle was fully submerged in floodwater up to the roof line."
   ],
-  "content_sha256": "e90894ba18c5559628c1c23309ef35212645265dd6f46dd9b7d82e8efbf98197",
+  "content_sha256": "5a8a48fd1348771654f9e42caaeb05da0ef1a0ff9d6d5125708613b94443abac",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

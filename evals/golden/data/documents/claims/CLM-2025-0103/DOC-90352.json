@@ -3,12 +3,12 @@
   "claim_id": "CLM-2025-0103",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0103, policy POL-GLD-00103, incident 2024-04-09.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0103, policy POL-TXA-50103, incident 2024-04-09.",
     "The incident is recorded as Vehicle fire: Vehicle fire while parked. Damage described: Fire damage to engine compartment and cabin interior.",
     "The repair estimate is USD 6720.",
     "The fire burned through the interior and the engine bay."
   ],
-  "content_sha256": "1ebacbd4fbb9c1a7a77e2bff028ac1a156e23d44ce563eafdb84a5a3eeb8008f",
+  "content_sha256": "e21fcd5834df09795309dbf6fb42833bfe991f5d93c8cd6f1f7fa19c7567d623",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

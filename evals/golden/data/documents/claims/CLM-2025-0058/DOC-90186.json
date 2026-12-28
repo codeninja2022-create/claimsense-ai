@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0058",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0058, policy POL-GLD-00058, incident 2024-03-09.",
+    "FNOL_FORM for claim CLM-2025-0058, policy POL-TXA-50058, incident 2024-03-09.",
     "The incident is recorded as Hail damage: Hail damage to the vehicle. Damage described: One dented panel."
   ],
-  "content_sha256": "9665051c66534536c95d3bc9e98b6091bb95029b7d4a7ebfecbc15b65fe69de1",
+  "content_sha256": "60a803078749f26d17e08a90656dbdf9205521edd5c95099841ba80c71b6b6ae",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

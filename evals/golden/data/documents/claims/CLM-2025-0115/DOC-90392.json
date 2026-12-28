@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0115",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0115, policy POL-GLD-00115, incident 2024-02-16.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0115, policy POL-TXA-50115, incident 2024-02-16.",
     "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight.",
     "The repair estimate is USD 33600."
   ],
-  "content_sha256": "20ddeb77492e98c57b848431977bc98679f9b71a710fa80db94499ff3dcb87d3",
+  "content_sha256": "6e25e30aa04d5cd283e74c405236e2477721982056224b83914bf9e3518a3267",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

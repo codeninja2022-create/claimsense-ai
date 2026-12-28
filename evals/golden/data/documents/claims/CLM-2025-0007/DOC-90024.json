@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0007",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0007, policy POL-GLD-00007, incident 2023-09-07.",
+    "FNOL_FORM for claim CLM-2025-0007, policy POL-TXA-50007, incident 2023-09-07.",
     "The incident is recorded as Vandalism: Vehicle was vandalised overnight and a police report was filed. Damage described: Scratched doors and broken mirror."
   ],
-  "content_sha256": "1a0b6849abfcd861406178f800482ea422cc66cb53d091bd4fc083963bf9009e",
+  "content_sha256": "c276d672d3b30d3cadfd1a0cbe84d7222d6011104f796b37a64a6b6d038b89c6",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

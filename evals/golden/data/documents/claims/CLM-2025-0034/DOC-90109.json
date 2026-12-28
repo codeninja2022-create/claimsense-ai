@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0034",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0034, policy POL-GLD-00034, incident 2024-03-09.",
+    "FNOL_FORM for claim CLM-2025-0034, policy POL-TXA-50034, incident 2024-03-09.",
     "The incident is recorded as Hail damage: Hailstorm damaged the roof and hood of the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield."
   ],
-  "content_sha256": "ba3f9fb6e18c92ac1b937ed80fa525fe73e9ec1edf9508ef9297db6e4de0c56d",
+  "content_sha256": "644b4e775418c2b16d3f7cc67848d9b863b8811b02af2347e95e0e738685a5e5",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

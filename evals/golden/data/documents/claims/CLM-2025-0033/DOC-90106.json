@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0033",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0033, policy POL-GLD-00033, incident 2024-01-28.",
+    "FNOL_FORM for claim CLM-2025-0033, policy POL-TXA-50033, incident 2024-01-28.",
     "The incident is recorded as Pothole damage: Hit a pothole on a county road on the way to work; the front-right wheel and tire were damaged. Damage described: Bent front wheel rim, damaged tire sidewall, misaligned suspension arm."
   ],
-  "content_sha256": "0a4c030c6a0f7316efae336b1ff3344971ead8f983789a419cd638a27aae8295",
+  "content_sha256": "4c4cf355203faafc7f53777ee10de7e3fef73bd41ede2c23ea201aa94c836983",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

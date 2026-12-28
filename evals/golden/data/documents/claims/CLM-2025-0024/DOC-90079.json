@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0024",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0024, policy POL-GLD-00024, incident 2022-01-01.",
+    "FNOL_FORM for claim CLM-2025-0024, policy POL-TXA-50024, incident 2022-01-01.",
     "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge."
   ],
-  "content_sha256": "4dec5500c16b78ba019dd75b356b06f33c25135dd843efe5a386fe4a8061c4de",
+  "content_sha256": "14fc3b5dc8bebf9a4c70c56f5a16136aef586b031735c6224985ad3fbe8bc396",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

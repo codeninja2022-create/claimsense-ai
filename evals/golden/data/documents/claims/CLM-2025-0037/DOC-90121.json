@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0037",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0037, policy POL-GLD-00037, incident 2023-09-07.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0037, policy POL-TXA-50037, incident 2023-09-07.",
     "The incident is recorded as Vandalism: Car was vandalized while parked outside overnight. Damage described: Keyed paint along both sides, slashed tire, broken side window.",
     "The repair estimate is USD 3720."
   ],
-  "content_sha256": "0a8855e7d0c1a93de452c7c309434b9c32d53810806b2df791b7219db4487ccc",
+  "content_sha256": "390869b08b7ccc61786da0767a5951aa1a7ca6738c1b98986d4a617b4567a1ad",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

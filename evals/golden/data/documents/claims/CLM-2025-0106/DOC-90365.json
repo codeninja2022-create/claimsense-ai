@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0106",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0106, policy POL-GLD-00106, incident 2023-09-07.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0106, policy POL-TXA-50106, incident 2023-09-07.",
     "The incident is recorded as Theft recovery: Vehicle stolen and recovered. No police report was filed. Damage described: Ignition column.",
     "The repair estimate is USD 3720."
   ],
-  "content_sha256": "163b77a01ea382505c26dfb60ba9fd86b1ed0d900944b6ea277232303b32f184",
+  "content_sha256": "a1f76f445582c2246ec498888c1180324fccc04676dfbb4c6cee60969c7758df",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

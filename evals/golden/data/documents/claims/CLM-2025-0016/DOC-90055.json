@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0016",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0016, policy POL-GLD-00016, incident 2023-10-25.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0016, policy POL-TXA-50016, incident 2023-10-25.",
     "The incident is recorded as Windshield damage: Windshield cracked by road debris. Damage described: Windshield.",
     "The repair estimate is USD 2940."
   ],
-  "content_sha256": "4e5adf831cdb7ba908eeae6720e1ab96eba3b71150e9ca4293c33fcd95e2a3d4",
+  "content_sha256": "f52d2c34a08146045607e8a7681259a8e35c0fc55ffff414658a13697df346cd",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0003",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0003, policy POL-GLD-00003, incident 2023-11-22.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0003, policy POL-TXA-50003, incident 2023-11-22.",
     "The incident is recorded as Side-swipe in street parking: Parked car side-swiped while on the street. A witness statement is attached. Damage described: Passenger-side doors.",
     "The repair estimate is USD 3420."
   ],
-  "content_sha256": "cd824d56f8adc38727ab53ff5a1ad7e316ad84e942c1adcdd0c3bac757fe60fb",
+  "content_sha256": "1f8d02f8074bfed9a0acda34c85e19f3b9da94c587d8ad8afe0376ca3b3624b7",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

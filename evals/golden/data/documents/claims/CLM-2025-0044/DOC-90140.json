@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0044",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0044, policy POL-GLD-00044, incident 2023-11-22.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0044, policy POL-TXA-50044, incident 2023-11-22.",
     "The incident is recorded as Unknown object strike: An unknown object struck the windshield on the highway. Damage described: Windshield.",
     "The repair estimate is USD 3420."
   ],
-  "content_sha256": "fb02ffd856150303ed71c5d209ae3a9cb43cf942c471cd1e199cbdc7764cd365",
+  "content_sha256": "fdb4e1e37598ed19786fa064515a4410b3f8c03e004046b46d4912d504fb47ed",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

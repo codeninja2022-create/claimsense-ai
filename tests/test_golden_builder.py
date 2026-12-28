@@ -117,7 +117,7 @@ def test_the_leak_check_catches_what_it_is_meant_to():
     for bad in ("one day after the policy ended", "on a liability-only policy", "The stored policy status still reads Active.",
                 "the renewal was in progress", "carries collision only", "Documented in the estimate"):
         assert pattern.search(bad), bad
-    for ok in ("Rear-ended at a light.", "claim CLM-2025-0001, policy POL-GLD-00001, incident 2024-02-14.",
+    for ok in ("Rear-ended at a light.", "claim CLM-2025-0001, policy POL-TXA-50001, incident 2024-02-14.",
                "The other driver's insurer acknowledges liability in writing."):
         assert not pattern.search(ok), ok
 

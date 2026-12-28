@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0088",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0088, policy POL-GLD-00088, incident 2023-11-22.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0088, policy POL-TXA-50088, incident 2023-11-22.",
     "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
     "The repair estimate is USD 3420."
   ],
-  "content_sha256": "5cc249ba14551eb706f6c2b8a521016afbc6975efc0479b55c11c8e93901834a",
+  "content_sha256": "ddfefd138439ea4e141d0f19d5d144ec31c2adaf1cfd7f741b25eb795318fff4",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

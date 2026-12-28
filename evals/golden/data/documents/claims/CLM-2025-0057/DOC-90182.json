@@ -3,12 +3,12 @@
   "claim_id": "CLM-2025-0057",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0057, policy POL-GLD-00057, incident 2023-09-30.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0057, policy POL-TXA-50057, incident 2023-09-30.",
     "The incident is recorded as Flood damage: Flood damage reported after local storms. Damage described: Interior and electrical.",
     "The repair estimate is USD 3120.",
     "The claimant reports flood damage. Weather records show no rain in the area that week."
   ],
-  "content_sha256": "ea883aca36536a7a3b0936ee38d8c43f97d3d78e4bb6af41290ca9c82f54fd39",
+  "content_sha256": "052ea098d01e2510459431dae84c25dfc7c904ce0daa97603986dd5520aa08cb",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

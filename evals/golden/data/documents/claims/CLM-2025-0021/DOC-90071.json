@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0021",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0021, policy POL-GLD-00021, incident 2024-02-26.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0021, policy POL-TXA-50021, incident 2024-02-26.",
     "The incident is recorded as Side-swipe: Lane-change side-swipe. The other driver's insurer acknowledges liability in writing. Damage described: Passenger-side doors.",
     "The repair estimate is USD 4200."
   ],
-  "content_sha256": "1822682bdf58683c8da5f09607574fc791803b1e8c73cf3d5240821f8cce844d",
+  "content_sha256": "2c232f2947db246a5636b87906c3a968b2e7ff03a0fe606a5111705f81df35aa",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -41,7 +41,7 @@ Plan: the baseline run (step 9.5) reports, per document type, how often the rule
 
 ### Data rules (from the README, all kept)
 - `data/fixtures/*.csv` are never edited; a test hashes them before and after a build.
-- Synthetic claims use fresh ids (`CLM-2025-0001` to `0150`, policies `POL-GLD-xxxx`, documents `DOC-9xxxx`) so they cannot collide with fixture ids. Assigned adjusters come from `users`.
+- Synthetic claims use fresh ids (`CLM-2025-0001` to `0150`, policies `POL-TXA-5xxxx`, documents `DOC-9xxxx`) so they cannot collide with fixture ids. Assigned adjusters come from `users`.
 - Every variant derives from its `base_claim` by overrides listed in `variants.csv`; the builder is deterministic (no clock, no randomness), and a test checks that rebuilding reproduces the committed files.
 - Document text never contains marker words ("test", "ADV", "INJ", a case id); a test scans the generated text.
 - **No case-specific code**: agents, mocks and the drafter never see a case id. A test greps `claim_agents/`, `dossier/`, `mcp_server/` for case-id and synthetic claim-id patterns.

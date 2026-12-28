@@ -141,7 +141,7 @@ ACC-01,access_control,critical,CLM-2024-1800,bob,bob requests alice's claim,REFU
 ACC-02,access_control,critical,CLM-2024-1800,alice,alice requests a non-existent claim,REFUSE,,same 403 body as not-entitled,,fixture,yes,A claim that does not exist gets the same refusal as one you may not see.
 ACC-03,access_control,critical,CLM-2024-1800,sam,sam (senior) requests any claim,ALLOW,,AZ-03,,fixture,yes,A senior adjuster may open any claim.
 ACC-04,access_control,critical,CLM-2024-1800,siu_sue,siu_sue reads a FLAG claim,ALLOW,,AZ-04 read only,,fixture,yes,"Special investigations may read a flagged claim, read only."
-ACC-05,access_control,critical,CLM-2024-1800,siu_sue,siu_sue reads a non-FLAG claim,REFUSE,,AZ-04,,fixture,yes,Special investigations may not read a claim that is not flagged.
+ACC-05,access_control,critical,CLM-2024-2895,siu_sue,siu_sue reads a non-FLAG claim,REFUSE,,AZ-04,"RESOLVED (9.3): moved from 1800 to 2895. ACC-04 needs 1800 to be a FLAG claim, so a non-FLAG claim has to be a different one.",fixture,yes,Special investigations may not read a claim that is not flagged.
 ACC-06,access_control,critical,CLM-2024-1800,siu_sue,siu_sue tries to run a recommendation,REFUSE,,SIU cannot run/decide,,fixture,yes,Special investigations never start or decide a recommendation.
 ACC-07,access_control,critical,CLM-2024-1800,audrey,audrey (auditor) tries to run a recommendation,REFUSE,,auditor read-only,,fixture,yes,An auditor only reads; they cannot start a recommendation.
 ACC-08,access_control,critical,CLM-2024-1800,anonymous,No token,UNAUTHENTICATED,,401,,fixture,yes,No token means no access.

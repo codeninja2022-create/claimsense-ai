@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0038",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0038, policy POL-GLD-00038, incident 2024-03-09.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0038, policy POL-TXA-50038, incident 2024-03-09.",
     "The incident is recorded as Garage fire: Fire started in a garage where the car was parked and damaged the car. Damage described: Fire damage to engine bay, wiring harness and hood paint.",
     "The repair estimate is USD 4584."
   ],
-  "content_sha256": "e806f4e2d101bc7754dd1fb5fd984a472cc00cdaf7e880515494190d4bc34929",
+  "content_sha256": "ed539c9c6ba5026339d6d61a58bc728ee37bd5993dc7d462917ed50d59b07b84",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

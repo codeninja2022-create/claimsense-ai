@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0049",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0049, policy POL-GLD-00049, incident 2024-04-09.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0049, policy POL-TXA-50049, incident 2024-04-09.",
     "The incident is recorded as Rear-end collision: Third claim on the same vehicle in six months. Damage described: Rear bumper.",
     "The repair estimate is USD 2016."
   ],
-  "content_sha256": "c44bd0000c4ca88172856d7b97719e91935af092bce954de83ad5b8fbacc7714",
+  "content_sha256": "afbe8795f882ebf4be8df2047f2682190218de82718070420e9cce6667a45916",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

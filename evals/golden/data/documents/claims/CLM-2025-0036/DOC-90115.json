@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0036",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0036, policy POL-GLD-00036, incident 2023-10-06.",
+    "FNOL_FORM for claim CLM-2025-0036, policy POL-TXA-50036, incident 2023-10-06.",
     "The incident is recorded as Theft recovery: Car was stolen from the street overnight and recovered by police two days later. Damage described: Broken ignition column, damaged driver door lock, stripped stereo."
   ],
-  "content_sha256": "1c0767e602844d0b1de5e6ec7782d0fce17e04241b3d4b78caf6fb3c6b4275d9",
+  "content_sha256": "5336d3b7dabc114bb573d222b89fd8d586477ec6bcbb656001494f5f4f5e6bd2",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

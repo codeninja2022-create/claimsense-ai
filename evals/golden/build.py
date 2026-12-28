@@ -136,7 +136,7 @@ def build() -> dict[str, str]:
         n += 1
         bc = base_claims[v["base_claim"]]
         bp = base_policies[bc["policy_id"]]
-        claim_id, policy_id = f"CLM-2025-{n:04d}", f"POL-GLD-{n:05d}"
+        claim_id, policy_id = f"CLM-2025-{n:04d}", f"POL-TXA-{50000 + n:05d}"
         vin = f"9GL{n:014d}"
         start, end = date.fromisoformat(bp["policy_start"]), date.fromisoformat(bp["policy_end"])
         incident = date.fromisoformat(bc["incident_date"]) if v["incident"] == "base" else term_date(v["incident"], start, end)

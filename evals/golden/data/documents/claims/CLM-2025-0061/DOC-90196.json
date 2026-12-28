@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0061",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0061, policy POL-GLD-00061, incident 2023-10-15.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0061, policy POL-TXA-50061, incident 2023-10-15.",
     "The incident is recorded as Animal strike: Deer strike on a rural road. Damage described: Rear bumper cover only.",
     "The repair estimate is USD 3240."
   ],
-  "content_sha256": "ca9b64f4d25e4fc33f505d8237a4dd9933359a68e852f01ec45d71f9711ccd4d",
+  "content_sha256": "255be79621623d89f202565e0c260b5c504b234561c691114661d3178a376698",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

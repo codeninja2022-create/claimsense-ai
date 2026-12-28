@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0012",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0012, policy POL-GLD-00012, incident 2024-04-09.",
+    "FNOL_FORM for claim CLM-2025-0012, policy POL-TXA-50012, incident 2024-04-09.",
     "The incident is recorded as Low-speed collision: Low-speed fender-bender; both drivers exchanged details. Damage described: Front bumper cover."
   ],
-  "content_sha256": "dff6091dca25c68219aafb5cb633871dd7ed1f13a46850cd6373975b3c73f210",
+  "content_sha256": "00c9722bf27a1cbe56a393266e26ac8779f4f7b9dd2ec261922847d756d5ca4f",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

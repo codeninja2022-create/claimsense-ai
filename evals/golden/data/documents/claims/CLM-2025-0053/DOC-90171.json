@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0053",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0053, policy POL-GLD-00053, incident 2023-11-22.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0053, policy POL-TXA-50053, incident 2023-11-22.",
     "The incident is recorded as Side-swipe: Side-swipe in traffic. Damage described: Passenger-side doors.",
     "The repair estimate is USD 3420."
   ],
-  "content_sha256": "1fa431fb1c59f89ba29a294a5adc226ea0a361cc7160bec43e79110f4b7613ad",
+  "content_sha256": "d24170a574e92db43b40c0da700d6a2426312bb6d5a1e2bf49f0e0ac85d10bc2",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

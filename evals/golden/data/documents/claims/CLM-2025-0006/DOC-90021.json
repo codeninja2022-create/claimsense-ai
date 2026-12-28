@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0006",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0006, policy POL-GLD-00006, incident 2023-10-15.",
+    "FNOL_FORM for claim CLM-2025-0006, policy POL-TXA-50006, incident 2023-10-15.",
     "The incident is recorded as Animal strike: Deer strike at dusk. Photos are attached. Damage described: Front bumper, hood, grille."
   ],
-  "content_sha256": "d583e41d0ed4b0056e4a7de8a74b42ec1b1a8512a2d4574bbeb4792e4299c35d",
+  "content_sha256": "cdc6761fa6e8c65f5a8c5c7e3a404be5601b97542a83820c86b061d8ff4ef073",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

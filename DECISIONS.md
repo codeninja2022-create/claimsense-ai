@@ -8,8 +8,15 @@ Entries marked *(draft: rewrite in my words)* were drafted with Claude and still
 - **Why:** a green mock run must not be read as "all 150 pass", and a gate that is adjusted to what the system currently does proves nothing.
 - **Alternatives considered:** relaxing the document rules now (rejected until measured); scoring every case in mock (rejected: the mock returns the code floor, so narrative cases would fail for the wrong reason).
 - **EV-07 resolved (Dhanya, 2026-12-28):** changed to `ROUTE documents_outstanding`, `mock_scored=yes`. A missing police report alone means request the document; FLAG needs a real fraud signal. This matches DOC-01.
-- **Builder limits (9.2):** `CoverageType` has only "Full Coverage" and "Liability Only", so a policy carrying one line (collision-only, comprehensive-only) is labelled Full Coverage and the two Yes/No flags carry the truth; the code reads the flags. Each variant gets its own VIN so variants cannot see each other as history siblings.
+- **Builder limits (9.2):** `CoverageType` has only "Full Coverage" and "Liability Only", so a policy carrying one line (collision-only, comprehensive-only) is labelled Full Coverage and the two Yes/No flags carry the truth; the code reads the flags. Each variant gets its own VIN so variants cannot see each other as history siblings. Golden policy ids are `POL-TXA-5xxxx` because the database only accepts `POL-TXA-` ids (the contract accepts any three letters).
 - **Revisit when:** the first baseline is in.
+
+## 2026-12-28 · D-015 · Module 9: partial-line policies exist only in the evaluation database *(Dhanya to confirm)*
+- **Decision (provisional):** the production schema forbids a policy with one coverage line (`policies_full_coverage_check`: Full Coverage means collision AND comprehensive). 14 golden cases need one (CARR-01..04, CARR-06, AMB-01..08, PRE-08). The loader drops that one check in `claimsense_eval` only; the production migration is unchanged. ACC-05 moved from claim 1800 to 2895, because ACC-04 needs 1800 to be a FLAG claim.
+- **Why:** the contract (`PolicyRecord`) accepts the shape and the code decides from the two flags, so the cases test real code; but a real client may never send such a policy, and then 14 cases are testing data that cannot occur.
+- **Alternatives considered:** (a) a migration that relaxes the check in production (a schema change for the client's data model, needs your say); (b) recast the 14 cases onto Liability Only (changes what they test: AMB cases would become plain DENY); (c) drop them.
+- **Owner:** Dhanya (business: does the insurer sell a one-line policy?)
+- **Revisit when:** the client confirms what coverage shapes exist.
 
 ## 2026-12-27 · D-013 · Module 8: how a human decision is recorded
 - **Decision:** a draft recommendation is saved but never changes `claim_status`. Only `record_adjuster_decision` does, and only for a licensed adjuster or senior adjuster entitled to the claim, with a token that carries the `Decide` scope. One transaction holds the claim update (`WHERE row_version = expected`), the immutable `adjuster_decisions` row, the audit row and the stored idempotency receipt. Status mapping: APPROVE→Approved, DENY→Denied, FLAG→Under Investigation, ROUTE/documents_outstanding→Pending Documents, other ROUTE→Escalated.

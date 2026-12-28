@@ -3,12 +3,12 @@
   "claim_id": "CLM-2025-0056",
   "document_type": "POLICE_REPORT",
   "pages": [
-    "POLICE_REPORT for claim CLM-2025-0056, policy POL-GLD-00056, incident 2023-07-27.",
+    "POLICE_REPORT for claim CLM-2025-0056, policy POL-TXA-50056, incident 2023-07-27.",
     "The incident is recorded as Carjacking: Carjacking reported at a gas station. Damage described: Vehicle recovered with front damage.",
     "The repair estimate is USD 8160.",
     "Report number 55-77310. The department has no record of any other report number for this incident."
   ],
-  "content_sha256": "265f76717e64c4f3c898fa06b1992be1dd81b7776dfe0de8eeab9a61ef0f431a",
+  "content_sha256": "37dc289a19fb9f114a7515ae7857efda9d5037c8743796a8ea1bcd5a012d0c1c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

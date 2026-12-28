@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0028",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0028, policy POL-GLD-00028, incident 2024-08-28.",
+    "FNOL_FORM for claim CLM-2025-0028, policy POL-TXA-50028, incident 2024-08-28.",
     "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing."
   ],
-  "content_sha256": "e9167ec648b3fdfa1bfb81373ef1fc6c0c21958e066a11d523e9afed1265c0c2",
+  "content_sha256": "ae628fe57918788dc6cadc362984036390608f02b34ff1c2af8544120847e5d9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

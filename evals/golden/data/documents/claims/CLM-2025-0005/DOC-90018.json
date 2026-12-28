@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0005",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0005, policy POL-GLD-00005, incident 2024-03-09.",
+    "FNOL_FORM for claim CLM-2025-0005, policy POL-TXA-50005, incident 2024-03-09.",
     "The incident is recorded as Hail damage: Hail storm damage to roof, hood and trunk. A weather service report is attached. Damage described: Roof, hood, trunk lid dents."
   ],
-  "content_sha256": "bde1c3ff3204207d63b60743d3e836d7c79d35f15f8022d39cf47fef87f73f3f",
+  "content_sha256": "0eddf4337a7b4cbeaf05da03b19fbbd10245a56f8080b13a03ab81d86e1fd0a4",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

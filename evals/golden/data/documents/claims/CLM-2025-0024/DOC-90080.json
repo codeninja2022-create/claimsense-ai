@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0024",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0024, policy POL-GLD-00024, incident 2022-01-01.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0024, policy POL-TXA-50024, incident 2022-01-01.",
     "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge.",
     "The repair estimate is USD 4020."
   ],
-  "content_sha256": "a9aedd1e5770bab967c9cc2791d9c563ddd31a0da5492f49ce2a5f2b473b9ab6",
+  "content_sha256": "6e4851bded3f933aa0ffd6eb4d412c9f50949ac7f648f96954f1ae832814f700",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

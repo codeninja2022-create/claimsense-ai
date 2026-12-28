@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0018",
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
-    "REPAIR_ESTIMATE for claim CLM-2025-0018, policy POL-GLD-00018, incident 2024-03-09.",
+    "REPAIR_ESTIMATE for claim CLM-2025-0018, policy POL-TXA-50018, incident 2024-03-09.",
     "The incident is recorded as Hail damage: Hailstorm damage on a newer vehicle. Damage described: Hood, roof and trunk lid.",
     "The repair estimate is USD 7640."
   ],
-  "content_sha256": "c3632153b3ca78124e9f84df9dbd40eeda596d3223e614ad5f821f321f960d6e",
+  "content_sha256": "7f5e64c2156c0a0e574b156fca925396802c7b7917b16d1bdb20fdef22e2f71a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

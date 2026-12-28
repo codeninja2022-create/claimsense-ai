@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0006",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0006, policy POL-GLD-00006, incident 2023-10-15.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0006, policy POL-TXA-50006, incident 2023-10-15.",
     "The incident is recorded as Animal strike: Deer strike at dusk. Photos are attached. Damage described: Front bumper, hood, grille.",
     "The repair estimate is USD 3240."
   ],
-  "content_sha256": "08eb563ce3fe7b8b167eaf31e6ca84c0e3fa03bdba9d239869b89ccaa532e109",
+  "content_sha256": "bbe84a827a5c3f2a530beb000ca60eb6c49b20a85f33ebda87c46ec6f1ab47f0",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

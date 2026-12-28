@@ -3,10 +3,10 @@
   "claim_id": "CLM-2025-0032",
   "document_type": "FNOL_FORM",
   "pages": [
-    "FNOL_FORM for claim CLM-2025-0032, policy POL-GLD-00032, incident 2024-09-09.",
+    "FNOL_FORM for claim CLM-2025-0032, policy POL-TXA-50032, incident 2024-09-09.",
     "The incident is recorded as Hail damage: Hailstorm over the neighborhood damaged the car parked outside. A weather service report confirms the storm date. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield."
   ],
-  "content_sha256": "f105bfc30e275767bba677329cbdabe8e5579703e9dd848198a4afda709543d7",
+  "content_sha256": "a118a54d5f3c14292bc404de56f70d556216152a81bc1312271fd75e728cd874",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

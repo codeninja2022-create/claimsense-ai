@@ -3,11 +3,11 @@
   "claim_id": "CLM-2025-0030",
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
-    "DAMAGE_PHOTOS for claim CLM-2025-0030, policy POL-GLD-00030, incident 2024-07-14.",
+    "DAMAGE_PHOTOS for claim CLM-2025-0030, policy POL-TXA-50030, incident 2024-07-14.",
     "The incident is recorded as Animal strike: A deer ran onto a rural road at dusk and the car struck it. Damage described: Crushed front bumper, broken headlight, bent hood.",
     "The repair estimate is USD 3240."
   ],
-  "content_sha256": "964d25540e108d562a1268223ad85f65cfcc6c6b0f5b3f21aa015d14d542a7f1",
+  "content_sha256": "feff5fe648d1f98b1f3b5945164f9a79b41af6832c9735481df803c0a1dc6c60",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null
