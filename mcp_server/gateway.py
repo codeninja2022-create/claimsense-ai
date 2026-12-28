@@ -27,6 +27,15 @@ SEARCH_K = 6          # fixed server-side; callers cannot ask for more
 MAX_QUERY = 300
 
 
+# Every tool and the scope its token must carry. Reads need "read"; the three writes need "decide".
+# A test fails if a registered tool is missing here. The pipeline's token only ever has "read".
+TOOL_SCOPES = {
+    "whoami": "read", "check_claim_access": "read", "get_claim": "read", "get_claim_history": "read",
+    "get_policy_for_claim": "read", "list_documents": "read", "get_document_text": "read",
+    "search_clauses": "read", "list_assigned_claims": "read", "get_claim_view": "read",
+}
+
+
 @dataclass(frozen=True)
 class Identity:
     user_id: str
@@ -35,6 +44,7 @@ class Identity:
     request_id: uuid.UUID
     run_id: uuid.UUID | None
     actor: str | None = None        # the acting application (the token's azp); None in local mode
+    scopes: frozenset[str] = frozenset({"read"})   # "read" and/or "decide" (writes); see TOOL_SCOPES
 
 
 def _uuid(value: str | None) -> uuid.UUID | None:
@@ -47,11 +57,13 @@ def _uuid(value: str | None) -> uuid.UUID | None:
 class Gateway:
     def __init__(self, dsn: str | None = None, token: str | None = None,
                  document_root: Path | None = None, app_env: str | None = None,
-                 verifier: EntraVerifier | None = None, config: EntraConfig | None = None):
+                 verifier: EntraVerifier | None = None, config: EntraConfig | None = None,
+                 write_token: str | None = None):
         self.dsn = dsn or role_dsn("mcp")
         self.config = config or (verifier.config if verifier else EntraConfig.from_env())
         self.verifier = verifier or (EntraVerifier(self.config, self.config.mcp_client_id) if self.config else None)
         self.token = token if token is not None else os.getenv("MCP_SERVICE_TOKEN", "")
+        self.write_token = write_token if write_token is not None else os.getenv("MCP_WRITE_TOKEN", "")   # local mode
         self.document_root = document_root
         self.app_env = app_env
         self.backend = PostgresDataSource(dsn=self.dsn)
@@ -63,22 +75,31 @@ class Gateway:
         run_id = _uuid(headers.get("x-run-id"))
         presented = (headers.get("authorization") or "").removeprefix("Bearer ").strip()
         user_id = headers.get("x-claimsense-user")
-        if env == "local" and self.token and user_id and hmac.compare_digest(presented, self.token):
+        local_scopes = None
+        if env == "local" and user_id and presented:
+            if self.token and hmac.compare_digest(presented, self.token):
+                local_scopes = frozenset({"read"})
+            elif self.write_token and hmac.compare_digest(presented, self.write_token):
+                local_scopes = frozenset({"decide"})
+        if local_scopes is not None:
             with psycopg.connect(self.dsn) as conn:
                 row = conn.execute("SELECT roles, licensed FROM users WHERE user_id = %s", (user_id,)).fetchone()
             if row is None:
                 raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 unknown user")
-            return Identity(user_id, tuple(row[0]), row[1], request_id, run_id)
+            return Identity(user_id, tuple(row[0]), row[1], request_id, run_id, scopes=local_scopes)
         if self.verifier is None or presented.count(".") != 2:
             raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 no valid identity")
         return self._identity_from_token(presented, request_id, run_id)
 
     def _identity_from_token(self, token: str, request_id, run_id) -> Identity:
-        try:   # signature, issuer, tenant, audience = MCP, expiry; scope Read; acting application = the API
-            claims = self.verifier.verify(
-                token, required_scope=self.config.mcp_scope_name, required_azp=self.config.api_client_id)
+        try:   # signature, issuer, tenant, audience = MCP, expiry; acting application = the API
+            claims = self.verifier.verify(token, required_azp=self.config.api_client_id)
         except TokenError as exc:
             raise McpError(ErrorCode.UNAUTHENTICATED, reason=f"AZ-01 {exc.reason}") from None
+        named = {self.config.mcp_scope_name.lower(): "read", self.config.mcp_write_scope_name.lower(): "decide"}
+        scopes = frozenset(named[s] for s in claims.scopes if s in named)
+        if not scopes:
+            raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 missing scope")
         with psycopg.connect(self.dsn) as conn:
             row = conn.execute("SELECT user_id, roles, licensed FROM users WHERE idp_oid = %s",
                                (claims.oid,)).fetchone()
@@ -88,7 +109,7 @@ class Gateway:
             raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 no recognised role")
         if set(claims.roles) != set(row[1]):      # the token is the truth; the table is a drift tripwire
             raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 role drift")
-        return Identity(row[0], claims.roles, row[2], request_id, run_id, actor=claims.azp)
+        return Identity(row[0], claims.roles, row[2], request_id, run_id, actor=claims.azp, scopes=scopes)
 
     # ---- authorisation (code, before any read) ----
     def authorize_claim(self, identity: Identity, claim_id: str) -> tuple[bool, str]:
@@ -119,8 +140,14 @@ class Gateway:
             logger.error("audit write failed: %s", exc)
             raise McpError(ErrorCode.UPSTREAM_UNAVAILABLE, retryable=True, reason="audit unavailable") from exc
 
+    def require_scope(self, identity: Identity, scope: str, request_id, action: str, resource: str) -> None:
+        """Having the scope is necessary, never sufficient: entitlement and licence are checked after it."""
+        if scope not in identity.scopes:
+            self.audit(identity, request_id, action, resource, "denied", "AZ-05 scope")
+            raise McpError(ErrorCode.REFUSED)
+
     # ---- the one entry point every tool goes through ----
-    def call(self, headers, action: str, claim_id: str | None, fetch):
+    def call(self, headers, action: str, claim_id: str | None, fetch, scope: str = "read"):
         request_id = _uuid(headers.get("x-request-id")) or uuid.uuid4()
         resource = "claim/invalid" if claim_id is not None and not CLAIM_ID.match(claim_id) else (
             f"claim/{claim_id}" if claim_id else "claims/assigned")
@@ -130,6 +157,7 @@ class Gateway:
             self.audit(None, request_id, action, resource, "denied", exc.reason)
             return self.error(exc, request_id)
         try:
+            self.require_scope(identity, scope, request_id, action, resource)
             if claim_id is not None:
                 if not CLAIM_ID.match(claim_id):
                     self.audit(identity, request_id, action, resource, "denied", "VALIDATION claim id")
@@ -168,6 +196,7 @@ class Gateway:
             self.audit(None, request_id, "iam.whoami", "identity/self", "denied", exc.reason)
             return self.error(exc, request_id)
         try:
+            self.require_scope(identity, "read", request_id, "iam.whoami", "identity/self")
             self.audit(identity, request_id, "iam.whoami", "identity/self", "granted", "AZ-01 identity")
         except McpError as exc:
             return self.error(exc, request_id)

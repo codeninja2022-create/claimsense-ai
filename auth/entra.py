@@ -31,6 +31,7 @@ class EntraConfig:
     api_client_secret: str = field(default="", repr=False)
     api_scope_name: str = "claims"      # scope names come from config; comparisons ignore case
     mcp_scope_name: str = "read"
+    mcp_write_scope_name: str = "Decide"    # the scope that lets a token write (record decisions, drafts, requests)
     web_client_id: str = ""             # the only app allowed to call the API (the token's azp); empty = nobody
     role_map: dict = field(default_factory=lambda: dict(DEFAULT_ROLES))   # app role value -> our role
 
@@ -50,6 +51,10 @@ class EntraConfig:
     def mcp_scope(self) -> str:
         """The full scope string the API asks for in the on-behalf-of exchange."""
         return os.getenv("ENTRA_MCP_SCOPE") or f"api://{self.mcp_client_id}/{self.mcp_scope_name}"
+
+    @property
+    def mcp_write_scope(self) -> str:
+        return os.getenv("ENTRA_MCP_WRITE_SCOPE_FULL") or f"api://{self.mcp_client_id}/{self.mcp_write_scope_name}"
 
     @classmethod
     def from_env(cls) -> "EntraConfig | None":
@@ -71,6 +76,7 @@ class EntraConfig:
             api_client_secret=os.getenv("ENTRA_API_CLIENT_SECRET", ""),
             api_scope_name=scope_name("ENTRA_API_SCOPE", "ENTRA_API_SCOPE_NAME", "claims"),
             mcp_scope_name=scope_name("ENTRA_MCP_SCOPE", "ENTRA_MCP_SCOPE_NAME", "read"),
+            mcp_write_scope_name=os.getenv("ENTRA_MCP_WRITE_SCOPE", "Decide"),
             role_map=role_map)
 
 

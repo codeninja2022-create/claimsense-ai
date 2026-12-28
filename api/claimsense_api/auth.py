@@ -31,7 +31,7 @@ CLAIM_ID = re.compile(r"^CLM-\d{4}-\d{4}$")
 class ApiAuth:
     config: EntraConfig
     verifier: EntraVerifier                 # audience = the API app
-    exchange: Callable[[str], str]          # user token -> MCP token (on-behalf-of)
+    exchange: Callable[..., str]            # (user token, scope "read" | "decide") -> MCP token (on-behalf-of)
 
 
 _default: ApiAuth | None = None
@@ -52,13 +52,22 @@ class Principal:
     user_id: str
     roles: tuple[str, ...]
     request_id: str
-    mcp_token: str | None = None            # in memory for this request only; never logged or stored
+    mcp_token: str | None = None            # READ-scoped, in memory for this request only; never logged or stored
+    _bearer: str | None = None              # the user's API token, kept only to ask for a write token on demand
+    _exchange: Callable[..., str] | None = None
 
     def __repr__(self) -> str:
         return f"Principal(user_id={self.user_id!r}, roles={self.roles!r})"
 
     def client(self) -> McpClient:
+        """Read-only client: the one passed to the agent pipeline."""
         return McpClient(self.user_id, user_token=self.mcp_token, request_id=self.request_id)
+
+    def write_client(self) -> McpClient:
+        """Write client (Decide scope). Used by API route handlers only; never handed to run_claim or an agent."""
+        if self._exchange is None or self._bearer is None:     # local mode: the separate write service token
+            return McpClient(self.user_id, request_id=self.request_id, write=True)
+        return McpClient(self.user_id, user_token=self._exchange(self._bearer, "decide"), request_id=self.request_id)
 
 
 def audit(request_id: str, user_id: str, roles, action: str, resource: str, decision: str, reason: str,
@@ -104,7 +113,7 @@ def current_principal(
         except TokenError as exc:
             deny_unauthenticated(request, request_id, f"AZ-01 {exc.reason}")
         try:
-            mcp_token = entra.exchange(bearer)
+            mcp_token = entra.exchange(bearer, "read")
         except OboError as exc:
             logger.error("on-behalf-of exchange failed: %s", exc.reason)
             audit(request_id, "anonymous", [], "api.authenticate", resource_for(request), "denied",
@@ -116,7 +125,7 @@ def current_principal(
             if exc.code is ErrorCode.UPSTREAM_UNAVAILABLE:
                 raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
             deny_unauthenticated(request, request_id, f"AZ-01 mcp {exc.code.value}")
-        return Principal(who["user_id"], tuple(who["roles"]), request_id, mcp_token)
+        return Principal(who["user_id"], tuple(who["roles"]), request_id, mcp_token, bearer, entra.exchange)
     # local mode only: the dev header (APP_ENV=local, localhost)
     if x_dev_user and os.getenv("APP_ENV", "local") == "local" and request.url.hostname in {"localhost", "127.0.0.1", "::1"}:
         return Principal(x_dev_user, (), request_id, None)

@@ -35,11 +35,11 @@ def setup_module():
     set_test_oids(DATABASE_URL)
 
 
-def fake_exchange(user_tok: str) -> str:
+def fake_exchange(user_tok: str, scope: str = "read") -> str:
     """Stands in for Entra's on-behalf-of: same user (oid), audience MCP, acting application = the API."""
     oid = jwt.decode(user_tok, options={"verify_signature": False})["oid"]
     user = next((name for name, value in OIDS.items() if value == oid), "alice")
-    return obo_token(user, oid=oid)
+    return obo_token(user, oid=oid, scp="Decide" if scope == "decide" else "Read")
 
 
 def db(sql, *args):

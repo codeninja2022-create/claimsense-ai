@@ -36,11 +36,12 @@ class _LoopThread:
 class McpClient:
     def __init__(self, user_id: str | None, url: str | None = None, token: str | None = None,
                  run_id: str | None = None, timeout: float | None = None, retries: int | None = None,
-                 user_token: str | None = None, request_id: str | None = None):
+                 user_token: str | None = None, request_id: str | None = None, write: bool = False):
         # user_token: the Entra on-behalf-of token for MCP. Held in memory only; never logged or stored.
         self.user_id = user_id
         self.user_token = user_token
         self.request_id = request_id
+        self.write = write          # local mode only: present MCP_WRITE_TOKEN instead of the read service token
         self.url = url or os.getenv("MCP_URL", "http://127.0.0.1:8100/mcp")
         self.token = token if token is not None else os.getenv("MCP_SERVICE_TOKEN", "")
         self.run_id = run_id
@@ -49,7 +50,7 @@ class McpClient:
 
     def with_run(self, run_id: str) -> "McpClient":
         return McpClient(self.user_id, self.url, self.token, run_id, self.timeout, self.retries,
-                         self.user_token, self.request_id)
+                         self.user_token, self.request_id, self.write)
 
     def __repr__(self) -> str:
         return f"McpClient(user_id={self.user_id!r}, run_id={self.run_id!r})"      # never the tokens
@@ -58,7 +59,8 @@ class McpClient:
         if self.user_token:
             headers = {"Authorization": f"Bearer {self.user_token}"}
         else:   # local mode: service token + user header (the server honours it only when APP_ENV=local)
-            headers = {"Authorization": f"Bearer {self.token}", "X-Claimsense-User": self.user_id or ""}
+            token = os.getenv("MCP_WRITE_TOKEN", "") if self.write else self.token
+            headers = {"Authorization": f"Bearer {token}", "X-Claimsense-User": self.user_id or ""}
         headers["X-Request-Id"] = self.request_id or str(uuid.uuid4())
         if self.run_id:
             headers["X-Run-Id"] = str(self.run_id)

@@ -51,6 +51,6 @@ def user_token(user: str = "alice", **kw) -> str:
     return make_token(aud=CONFIG.api_client_id, user=user, scp="claims", azp=CONFIG.web_client_id, **kw)
 
 
-def obo_token(user: str = "alice", **kw) -> str:
-    """What MCP receives: audience = MCP app, scope Read, acting application = the API."""
-    return make_token(aud=CONFIG.mcp_client_id, user=user, scp="Read", azp=CONFIG.api_client_id, **kw)
+def obo_token(user: str = "alice", scp: str = "Read", **kw) -> str:
+    """What MCP receives: audience = MCP app, scope Read (or Decide), acting application = the API."""
+    return make_token(aud=CONFIG.mcp_client_id, user=user, scp=scp, azp=CONFIG.api_client_id, **kw)

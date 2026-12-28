@@ -24,8 +24,11 @@ class OboExchanger:
         self._app = msal.ConfidentialClientApplication(
             config.api_client_id, client_credential=config.api_client_secret, authority=config.authority)
 
-    def __call__(self, user_token: str) -> str:
-        result = self._app.acquire_token_on_behalf_of(user_assertion=user_token, scopes=[self.config.mcp_scope])
+    def __call__(self, user_token: str, scope: str = "read") -> str:
+        """scope "read": the pipeline token (Read only). scope "decide": the write token (Decide), held by API
+        route handlers only and never handed to the agent pipeline."""
+        full = self.config.mcp_write_scope if scope == "decide" else self.config.mcp_scope
+        result = self._app.acquire_token_on_behalf_of(user_assertion=user_token, scopes=[full])
         if "access_token" not in result:
             raise OboError(str(result.get("error", "obo_failed")))
         return result["access_token"]
