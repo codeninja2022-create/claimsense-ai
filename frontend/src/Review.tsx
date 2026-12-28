@@ -112,7 +112,7 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
               only be overridden, not confirmed. Partial results below are labelled and are not a decision.</p>
           )}
           <p><strong>AI draft (not a decision):</strong> {rec.outcome}{rec.route_target ? ` (${rec.route_target})` : ""} — {fallback ? "fallback" : "model draft"}.
-            {" "}A licensed adjuster must confirm or change it. <strong>Claim status:</strong> {current?.claim_status}</p>
+            {" "}A licensed adjuster must confirm or change it.</p>
           {floor && <p>Minimum outcome set by code: {floor}</p>}
           <p>{rec.reasoning}</p>
           {rec.payout && <p><strong>Payout (computed by code):</strong> net ${rec.payout.net_usd} (gross ${rec.payout.gross_usd}, deductible ${rec.payout.deductible_usd})</p>}
