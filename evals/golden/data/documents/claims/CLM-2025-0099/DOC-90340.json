@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0099, policy POL-GLD-00099, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Documented in the estimate.",
+    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass.",
     "The repair estimate is USD 15120."
   ],
-  "content_sha256": "6ddda4268a90511151779b60a1168342d1b8d42e3ac41967e5e7958c8295dbbb",
+  "content_sha256": "15a2264bf3d5896530b604251094fcb5681ac1e82a78a86622d2e6fc1b7fde93",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

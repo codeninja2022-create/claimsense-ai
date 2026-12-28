@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0038, policy POL-GLD-00038, incident 2024-03-09.",
-    "The incident is recorded as Garage fire: Fire in a garage, on a liability-only policy. Damage described: Documented in the estimate.",
+    "The incident is recorded as Garage fire: Fire started in a garage where the car was parked and damaged the car. Damage described: Fire damage to engine bay, wiring harness and hood paint.",
     "The repair estimate is USD 4584."
   ],
-  "content_sha256": "f71645760654b76daec9e9f4cf40159d1201a55f5dcb4f995b502565b54a5b4d",
+  "content_sha256": "9a4c1b4cda4a0ade7a27f56927655d08fa73cf326ad3ea3cbc4da559d1ee01f1",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

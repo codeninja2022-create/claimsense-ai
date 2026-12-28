@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0103, policy POL-GLD-00103, incident 2024-04-09.",
-    "The incident is recorded as Vehicle fire: Vehicle fire while parked. Damage described: Documented in the estimate."
+    "The incident is recorded as Vehicle fire: Vehicle fire while parked. Damage described: Fire damage to engine compartment and cabin interior."
   ],
-  "content_sha256": "6698d7b4722bebef37f2b8488eef6ccde6a196d72505679a4e3f3a9517f2acec",
+  "content_sha256": "c8ee38da9f0cc927484a137c66d7bfa5c16cc211102adf7b2b7e163b9c39e200",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

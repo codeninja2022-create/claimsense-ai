@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0040, policy POL-GLD-00040, incident 2022-08-01.",
-    "The incident is recorded as Backing accident: Backed into a pillar on a liability-only policy. Damage described: Documented in the estimate."
+    "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge."
   ],
-  "content_sha256": "c2146636ae53b556d779d592ab4365f034aec944fb30492e6431dc72be844c3e",
+  "content_sha256": "a5830b47ac56c8a151e606ed21e8fad48e3d181b776531a68d2e763ec68fdd9d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

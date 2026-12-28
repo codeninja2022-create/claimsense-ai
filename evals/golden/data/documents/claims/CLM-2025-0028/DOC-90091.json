@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0028, policy POL-GLD-00028, incident 2024-08-28.",
-    "The incident is recorded as Side-swipe: Side-swipe on the day after the policy was cancelled. Damage described: Documented in the estimate."
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing."
   ],
-  "content_sha256": "fedd998796fc7f1446996f96f01a5879321e04a5a1d146c6856a1ceeb069206e",
+  "content_sha256": "e9167ec648b3fdfa1bfb81373ef1fc6c0c21958e066a11d523e9afed1265c0c2",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

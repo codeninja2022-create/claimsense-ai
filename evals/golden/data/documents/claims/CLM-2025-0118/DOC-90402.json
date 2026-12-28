@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0118, policy POL-GLD-00118, incident 2024-02-16.",
-    "The incident is recorded as Hail damage: Documented in the claim file. Damage described: Documented in the estimate.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
     "The repair estimate is USD 5040."
   ],
-  "content_sha256": "fde6d764fef3980c558a41e4126c2211000b15de1d6396dd261257b6c254a872",
+  "content_sha256": "381ed6046b2940b4c7ea5fc13be63d02ef4d573b44bc360241a706ab0503219a",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

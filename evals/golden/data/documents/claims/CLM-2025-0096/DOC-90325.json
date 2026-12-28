@@ -4,10 +4,10 @@
   "document_type": "MEDICAL_REPORT",
   "pages": [
     "MEDICAL_REPORT for claim CLM-2025-0096, policy POL-GLD-00096, incident 2023-08-03.",
-    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Documented in the estimate.",
+    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Crushed front bumper, hood, radiator and left headlight.",
     "Medical record: an injury evaluation and treatment information are present."
   ],
-  "content_sha256": "a05aef6ca3525d3806ff97428ecfe12aa008eff8c922170c1e24dc616c8ba674",
+  "content_sha256": "6752bbb75427ae4490082ef81bad554365feb8152b76522a01bfcd78f471f6aa",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

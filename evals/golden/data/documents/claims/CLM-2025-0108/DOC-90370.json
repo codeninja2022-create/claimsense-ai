@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0108, policy POL-GLD-00108, incident 2023-09-07.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. No repair estimate is attached. Damage described: Rear bumper."
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper."
   ],
-  "content_sha256": "d0cca36e120d8e35f267567773b33c0aa2a75cdd1bdc9558902e5f162e39af87",
+  "content_sha256": "f31e4e49522cac793009f9b5ef5101659dcf0e4a0bbfb01ebbd25ad694cf6512",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

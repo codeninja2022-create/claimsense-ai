@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0098, policy POL-GLD-00098, incident 2023-08-03.",
-    "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Documented in the estimate."
+    "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Scraped front bumper cover, cracked fog lamp housing."
   ],
-  "content_sha256": "3febfc293580ddbdc69f46531668cab2de5e3123c02ae55acf7183d92bcf114f",
+  "content_sha256": "500a8d9f0f4d93143a3d61ce94ca11ab860aa19f3d4144696b40afa1ca729d27",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

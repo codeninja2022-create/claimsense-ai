@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0038, policy POL-GLD-00038, incident 2024-03-09.",
-    "The incident is recorded as Garage fire: Fire in a garage, on a liability-only policy. Damage described: Documented in the estimate."
+    "The incident is recorded as Garage fire: Fire started in a garage where the car was parked and damaged the car. Damage described: Fire damage to engine bay, wiring harness and hood paint."
   ],
-  "content_sha256": "19b40bd43683cd4dfb25befcb199fbe1cf94aa5dbd466318f8b81b39d37b91bd",
+  "content_sha256": "0f1502878655fea5f698276e0f163fe8029963ef1a7416b78b6d5440a6070942",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

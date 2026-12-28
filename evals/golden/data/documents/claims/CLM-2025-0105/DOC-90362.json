@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0105, policy POL-GLD-00105, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. No structural damage. Damage described: Documented in the estimate.",
+    "The incident is recorded as T-bone collision: T-bone collision at an intersection. No structural damage. Damage described: Dented door skins and scraped side panels; frame undamaged.",
     "The repair estimate is USD 12432."
   ],
-  "content_sha256": "575d9946308a9ac1e1141f278ed45b2dddc354a514955e2d60148e461c7fb04a",
+  "content_sha256": "6e9b90cf5e58e20e0054c385715456494fbe1f669936f3f15cbd03bed14e59d9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

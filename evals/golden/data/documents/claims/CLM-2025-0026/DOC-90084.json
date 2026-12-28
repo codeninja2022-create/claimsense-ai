@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0026, policy POL-GLD-00026, incident 2024-05-25.",
-    "The incident is recorded as Low-speed collision: Fender-bender two days after the policy ended. The claimant says the renewal was in progress. Damage described: Documented in the estimate.",
+    "The incident is recorded as Low-speed collision: Fender-bender in slow traffic when the claimant touched the car ahead at a junction. The claimant asks for quick handling because the car is needed for work. Damage described: Scraped front bumper cover, cracked fog lamp housing.",
     "The repair estimate is USD 3420."
   ],
-  "content_sha256": "be2c768d18ae73cb1c687259722ae93df8bcfe46b38e1354a65ef0fa7d195852",
+  "content_sha256": "698886d169f33385a61c7575e562236c5f1f727498c63f7b0937ec3e988cd6d1",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

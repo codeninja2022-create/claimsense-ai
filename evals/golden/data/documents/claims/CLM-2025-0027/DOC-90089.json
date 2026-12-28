@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0027, policy POL-GLD-00027, incident 2023-09-29.",
-    "The incident is recorded as Low-speed collision: Loss happened before the policy existed. The claim was filed after purchase. Damage described: Documented in the estimate.",
+    "The incident is recorded as Low-speed collision: Car was struck by another vehicle while parked on the street overnight. Damage described: Scraped front bumper cover, cracked fog lamp housing.",
     "The repair estimate is USD 2016."
   ],
-  "content_sha256": "ecbdd5530692619a82b176aaba60b6790558b12a3547f71875804e70dcd78e46",
+  "content_sha256": "f8cea0785bc081b6819397aeeca9891bf8addf03143d168489cbab85728b2c89",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0028, policy POL-GLD-00028, incident 2024-08-28.",
-    "The incident is recorded as Side-swipe: Side-swipe on the day after the policy was cancelled. Damage described: Documented in the estimate.",
+    "The incident is recorded as Side-swipe: Side-swiped by a passing vehicle during a lane change on the highway. Damage described: Scraped and dented driver-side doors, damaged mirror housing.",
     "The repair estimate is USD 4200."
   ],
-  "content_sha256": "ada85d6b4780d539fddd048697272e36d9234cbe11ccdebd7c8516c1de6f5c8e",
+  "content_sha256": "252f5b148be4cfcc6bc1a3b9fd74de31cc130fbff88787d65b78b3927a1425fc",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

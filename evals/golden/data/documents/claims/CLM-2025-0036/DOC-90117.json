@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0036, policy POL-GLD-00036, incident 2023-10-06.",
-    "The incident is recorded as Theft recovery: Vehicle stolen and recovered, on a policy that carries collision only. Damage described: Documented in the estimate.",
+    "The incident is recorded as Theft recovery: Car was stolen from the street overnight and recovered by police two days later. Damage described: Broken ignition column, damaged driver door lock, stripped stereo.",
     "The repair estimate is USD 3300."
   ],
-  "content_sha256": "2cc27440d4c73eb26b00df8212af9175c9bd283396d52d19376d37a2595e2358",
+  "content_sha256": "91f1ebe5bdd4157eba2c82c6e8838137101bf3cfa644aa084dd3bfd93b201a75",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

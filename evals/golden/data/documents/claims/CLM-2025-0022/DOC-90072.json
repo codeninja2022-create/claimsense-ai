@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0022, policy POL-GLD-00022, incident 2023-10-09.",
-    "The incident is recorded as Low-speed collision: Fender-bender on the first day of the policy. Damage described: Front bumper cover.",
+    "The incident is recorded as Low-speed collision: Fender-bender in a parking lot. Damage described: Front bumper cover.",
     "The repair estimate is USD 2016."
   ],
-  "content_sha256": "ba095121072051ed13562816e648d2d03dad666016b20121980f0943dd9c97eb",
+  "content_sha256": "39d91b8d4fadc9454ec49071848792770c38125b4ed30f823da99267b7ed9b5e",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

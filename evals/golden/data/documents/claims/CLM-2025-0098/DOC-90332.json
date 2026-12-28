@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0098, policy POL-GLD-00098, incident 2023-08-03.",
-    "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Documented in the estimate.",
+    "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Scraped front bumper cover, cracked fog lamp housing.",
     "The repair estimate is USD 870."
   ],
-  "content_sha256": "22b5387b102fa589caa69bd795b5064204b54335d1645fa40fc64b160eb61648",
+  "content_sha256": "f3f513cbe1780b7374457f56873b6d490dd2abe43e8f39a9a9ab713b2c1a043d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

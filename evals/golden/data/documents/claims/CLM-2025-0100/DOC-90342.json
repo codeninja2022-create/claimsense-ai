@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0100, policy POL-GLD-00100, incident 2024-04-09.",
-    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Documented in the estimate."
+    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Crushed passenger-side doors, buckled pillar, shattered side glass."
   ],
-  "content_sha256": "fd14d810498b62f13ff085fa44d80734b1253b5efaaa3874a3dc7fd3debd22bc",
+  "content_sha256": "a3596d6293e1b889949e3142793e0f198df43ede6b41e4c6f58b6798ad535100",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

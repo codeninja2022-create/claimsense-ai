@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0032, policy POL-GLD-00032, incident 2024-09-09.",
-    "The incident is recorded as Hail damage: Hail damage one day after the policy ended. A weather service report confirms the storm date. Damage described: Documented in the estimate.",
+    "The incident is recorded as Hail damage: Hailstorm over the neighborhood damaged the car parked outside. A weather service report confirms the storm date. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
     "The repair estimate is USD 4584."
   ],
-  "content_sha256": "cae1c24723904c4addbf15eba441b1090a39f940d558d3254dd86dafe3756bef",
+  "content_sha256": "5373ae7859f00a44957d6e01a7714f2edea43de1e3f03a2e16220e2df2a569c6",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

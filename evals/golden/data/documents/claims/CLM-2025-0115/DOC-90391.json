@@ -4,10 +4,10 @@
   "document_type": "POLICE_REPORT",
   "pages": [
     "POLICE_REPORT for claim CLM-2025-0115, policy POL-GLD-00115, incident 2024-02-16.",
-    "The incident is recorded as Frontal collision: Documented in the claim file. Damage described: Documented in the estimate.",
+    "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight.",
     "The repair estimate is USD 33600."
   ],
-  "content_sha256": "b6e9e0425aa757d08c3a9eff2e5d32cb8c22e11efedd76c6b1c38341563d9b68",
+  "content_sha256": "935d8d3a52ddb917316f8b89ecd3422e4fb52bb03e95417027e4f5bbd6ac7d58",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

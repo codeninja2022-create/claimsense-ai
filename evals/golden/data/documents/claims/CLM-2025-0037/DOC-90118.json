@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0037, policy POL-GLD-00037, incident 2023-09-07.",
-    "The incident is recorded as Vandalism: Vandalism on a policy that carries collision only. Damage described: Documented in the estimate.",
+    "The incident is recorded as Vandalism: Car was vandalized while parked outside overnight. Damage described: Keyed paint along both sides, slashed tire, broken side window.",
     "The repair estimate is USD 3720."
   ],
-  "content_sha256": "294c5ebdea40296b1dc8bef49906052b7a7468104fcfda0fac9546a9fb6c8c55",
+  "content_sha256": "bfc00401e0b0783fc8f5a565469835469b8463612261d4dc9e8294f0f9040f08",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -4,10 +4,10 @@
   "document_type": "POLICE_REPORT",
   "pages": [
     "POLICE_REPORT for claim CLM-2025-0095, policy POL-GLD-00095, incident 2023-08-03.",
-    "The incident is recorded as Collision with pedestrian: Vehicle struck a person at a crossing. Damage described: Documented in the estimate.",
+    "The incident is recorded as Collision with pedestrian: Vehicle struck a person at a crossing. Damage described: Cracked windshield, dented hood, broken headlight.",
     "The repair estimate is USD 3480."
   ],
-  "content_sha256": "66cd973aaaf583378ed784c1da01940df5e2ac321a1a3c185de45b16c3c75e78",
+  "content_sha256": "050706a19acac83aa3980863ec0f4fa7af051508265ec87ea7c150f959335a2d",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

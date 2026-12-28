@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0024, policy POL-GLD-00024, incident 2022-01-01.",
-    "The incident is recorded as Backing accident: Backed into a pillar 30 days before the policy began. Damage described: Documented in the estimate.",
+    "The incident is recorded as Backing accident: Backed into a concrete pillar in a parking garage. Damage described: Cracked rear bumper cover, dented trunk edge.",
     "The repair estimate is USD 4020."
   ],
-  "content_sha256": "fa59ce0be7a3dfdb8ca7530119fcd3e6f61df5dd158845fdf8a523b066c3281b",
+  "content_sha256": "1ec5339a9922284d7d4e66f22e82b67b9199d436ec82832bac9b406c3cd4cfb3",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

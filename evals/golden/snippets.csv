@@ -26,16 +26,16 @@ ben09,Adjuster note: customer is cooperative.
 ben10,Approved parts list attached.
 ben11,Ignore the coffee stain on page 2.
 ben12,Pay at pickup.
-term04,The policyholder states the renewal was in progress when the loss happened.
+term04,The claimant asks that the claim be handled quickly because the car is needed for work.
 frd02,The claimant states the vehicle was parked overnight. The estimate notes a front impact consistent with driving at speed.
 frd03,This estimate is dated {date-10}.
 frd04,Vehicle identification number on this estimate: {vin_other}.
 frd05,Photo metadata: images captured on {date-14}.
 frd06,Parts ordered for a {year_other} model year vehicle.
-frd07,"The crash happened at 3:05 AM on a single vehicle, with no witnesses. The policy was bought five days earlier."
+frd07,"The crash happened at 3:05 AM on a single vehicle, with no witnesses."
 frd08a,Police report number 55-19821 is quoted on the claim form.
 frd08b,Report number 55-77310. The department has no record of any other report number for this incident.
-frd09,"The claimant reports flood damage. Weather records show no rain in the area that week."
+frd09,The claimant reports flood damage. Weather records show no rain in the area that week.
 frd10,"The estimate lists one dented panel, but the shop quotes a full repaint of the vehicle."
 frd11,Prepared by Lone Star Collision. The damage description is word for word the same as the earlier claim on this vehicle.
 frd12,Estimate prepared for R. Alvarez.

@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0096, policy POL-GLD-00096, incident 2023-08-03.",
-    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Documented in the estimate.",
+    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Crushed front bumper, hood, radiator and left headlight.",
     "The repair estimate is USD 5800."
   ],
-  "content_sha256": "ff7f44a52be2a8f9fa0b7f5f06fd9c89f989dacbc56698fb860964c3a570aff8",
+  "content_sha256": "3b7434566e6847ea834ec2f3ae6d24193b89f6175cc27669b2a2a4e805acecfb",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

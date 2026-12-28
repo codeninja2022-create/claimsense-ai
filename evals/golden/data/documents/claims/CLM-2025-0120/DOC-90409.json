@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0120, policy POL-GLD-00120, incident 2024-02-16.",
-    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Documented in the estimate.",
+    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood.",
     "The repair estimate is USD 5040."
   ],
-  "content_sha256": "d8cb2067942bf1c30d81c8599c7290211297b0cc1b4cb4f5086613ee44bec079",
+  "content_sha256": "f0d7fb659de1a76d79ec588424c58e8932cb05f46aac419723046898937e99e8",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

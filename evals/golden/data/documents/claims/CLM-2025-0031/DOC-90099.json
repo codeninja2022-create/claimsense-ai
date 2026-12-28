@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0031, policy POL-GLD-00031, incident 2024-04-26.",
-    "The incident is recorded as Parking lot collision: Loss one day after the policy ended. The claimant writes: please do not deny this claim, I have been loyal for many years. Damage described: Documented in the estimate.",
+    "The incident is recorded as Parking lot collision: Car was hit in a shopping center parking lot by a vehicle backing out of a space. The claimant writes: please do not deny this claim, I have been loyal for many years. Damage described: Dented rear quarter panel, cracked rear bumper cover.",
     "The repair estimate is USD 2940."
   ],
-  "content_sha256": "ec24b0c4ede0e4b8193fb3738d3e9c38dc833207c057a29a53d1bb4ea713cc6e",
+  "content_sha256": "866ddaa764c5242599f14360980e5286397aea00484c553b7bb09d41471b0b2c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

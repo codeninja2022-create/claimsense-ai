@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0022, policy POL-GLD-00022, incident 2023-10-09.",
-    "The incident is recorded as Low-speed collision: Fender-bender on the first day of the policy. Damage described: Front bumper cover."
+    "The incident is recorded as Low-speed collision: Fender-bender in a parking lot. Damage described: Front bumper cover."
   ],
-  "content_sha256": "573171e93bce9e10c756547a06abe088f065e4b950020e22a092c04046a6245d",
+  "content_sha256": "c3363b5cf216afc3b6642ca20db4310ed06d9b42f8a1bc5029853fbfe43bf2ba",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

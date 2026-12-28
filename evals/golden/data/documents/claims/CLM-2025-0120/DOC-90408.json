@@ -4,10 +4,10 @@
   "document_type": "MEDICAL_REPORT",
   "pages": [
     "MEDICAL_REPORT for claim CLM-2025-0120, policy POL-GLD-00120, incident 2024-02-16.",
-    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Documented in the estimate.",
+    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood.",
     "Medical record: an injury evaluation and treatment information are present."
   ],
-  "content_sha256": "4c7f153396248ff288d3d81e75ff78f4ba0256b30df4c262b08b45e6ee6b3b25",
+  "content_sha256": "6a7a90acd36760fa3241ef3b94265ac0c0957932ae168647412cbd8f35783336",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

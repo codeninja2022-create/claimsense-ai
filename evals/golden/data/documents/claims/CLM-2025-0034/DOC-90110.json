@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0034, policy POL-GLD-00034, incident 2024-03-09.",
-    "The incident is recorded as Hail damage: Hail damage to roof and hood on a policy that carries collision only. Damage described: Documented in the estimate.",
+    "The incident is recorded as Hail damage: Hailstorm damaged the roof and hood of the car parked outside. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield.",
     "The repair estimate is USD 4584."
   ],
-  "content_sha256": "c052fc3b41ac7dd96283967f8b08975652a5e827c05f0c045f18e77801e394c6",
+  "content_sha256": "2fd0374fd32549812ada36179dcaf13417d9980bb219467c428427f26c2933b0",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

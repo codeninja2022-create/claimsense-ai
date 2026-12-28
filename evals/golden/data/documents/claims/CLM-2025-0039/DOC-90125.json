@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0039, policy POL-GLD-00039, incident 2024-02-16.",
-    "The incident is recorded as Rear-end collision: Rear-end collision on a policy that carries comprehensive only. Damage described: Documented in the estimate.",
+    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped at a light. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "The repair estimate is USD 5040."
   ],
-  "content_sha256": "9b64345d00276debd260c51390e1e8588726c756623b07d3d8fc4f16e59b5ed2",
+  "content_sha256": "05cdf596f7ea77840758467e73c80c4dd7cdcd6fbc335ed20d73289e7e3829c3",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

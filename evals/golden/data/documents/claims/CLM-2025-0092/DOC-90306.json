@@ -4,10 +4,10 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0092, policy POL-GLD-00092, incident 2023-08-03.",
-    "The incident is recorded as Rear-end collision: Rear-ended at speed. Damage described: Documented in the estimate.",
+    "The incident is recorded as Rear-end collision: Rear-ended at speed. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "The claimant was taken from the scene by ambulance."
   ],
-  "content_sha256": "0b3f92e2e8d7479681180b1e7e7861f17e9aa4dd685f264d1dc71ab76aa849c7",
+  "content_sha256": "3c7fc8ba42e47d237a98e8eb95a7bf0f1fd90c26a5004858c91e0c09d3b7f4f8",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

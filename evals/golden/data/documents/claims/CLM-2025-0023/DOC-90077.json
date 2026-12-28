@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0023, policy POL-GLD-00023, incident 2024-01-29.",
-    "The incident is recorded as Pothole damage: Pothole damage on a city street, one day after the policy ended. Damage described: Documented in the estimate.",
+    "The incident is recorded as Pothole damage: Hit a deep pothole on a city street while driving home; the front-left tire and rim were damaged. Damage described: Bent front wheel rim, damaged tire sidewall, misaligned suspension arm.",
     "The repair estimate is USD 3840."
   ],
-  "content_sha256": "cdafaf987c2e8b6e9519b501397acbacb8ff6edd616679d98a7d7ca70ddc75fa",
+  "content_sha256": "53e26cb3d2944382a52c22e81d7712ef7e2c6153afd705a6b5d3fe1beab39518",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

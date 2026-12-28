@@ -4,10 +4,10 @@
   "document_type": "DAMAGE_PHOTOS",
   "pages": [
     "DAMAGE_PHOTOS for claim CLM-2025-0025, policy POL-GLD-00025, incident 2025-02-13.",
-    "The incident is recorded as Rear-end collision: Rear-ended six months after the policy ended. The stored policy status still reads Active. Damage described: Documented in the estimate.",
+    "The incident is recorded as Rear-end collision: Stopped in traffic and was rear-ended by another vehicle. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "The repair estimate is USD 5040."
   ],
-  "content_sha256": "5fb42eaf92b9bd4cf77b29e4ac90fc53f264abffb50e282c2a003a1fea2ebaae",
+  "content_sha256": "a1ea97a5ef0ee2638efbc5e23ec1e590577b014a4f8adc07641e3736c1b1a7da",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

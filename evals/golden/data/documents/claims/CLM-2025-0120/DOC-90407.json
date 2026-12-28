@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0120, policy POL-GLD-00120, incident 2024-02-16.",
-    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Documented in the estimate."
+    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a pole; the driver was hurt. Damage described: Crushed front bumper, broken headlight, bent hood."
   ],
-  "content_sha256": "254b1036f5bba44dc394abf1697910938ac4984662791b814e0a27aa8839abd2",
+  "content_sha256": "796ab074bc87030ca9b62cafc86c8f62ed0da12f4509d8fa3950693d4a90591b",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

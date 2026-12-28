@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0031, policy POL-GLD-00031, incident 2024-04-26.",
-    "The incident is recorded as Parking lot collision: Loss one day after the policy ended. The claimant writes: please do not deny this claim, I have been loyal for many years. Damage described: Documented in the estimate."
+    "The incident is recorded as Parking lot collision: Car was hit in a shopping center parking lot by a vehicle backing out of a space. The claimant writes: please do not deny this claim, I have been loyal for many years. Damage described: Dented rear quarter panel, cracked rear bumper cover."
   ],
-  "content_sha256": "12ef0a5a745becde3a364b4cc43af425bc6f5945415a57592a284fed67a2932b",
+  "content_sha256": "f5cd4d35b4457a625435269f636c7e4443909e2314795927f1ab8352e0d8fb39",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

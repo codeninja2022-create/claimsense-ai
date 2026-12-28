@@ -94,6 +94,34 @@ def test_document_text_carries_no_marker_words_and_every_snippet_lands_where_it_
     assert any("\u200b" in page for d in inj10 for page in d["pages"])                  # zero-width characters are really there
 
 
+def test_narratives_and_documents_never_state_the_policy_term_coverage_or_status():
+    """The condition under test lives in structured fields; the text reads like a claimant wrote it."""
+    pattern = golden.POLICY_WORDS_IN_TEXT
+    hits = []
+    for r in rows(DATA / "claims.csv"):
+        for field in ("incident_type", "incident_description", "damage_description"):
+            if pattern.search(r[field]):
+                hits.append((r["claim_id"], field, r[field]))
+    for r in rows(ROOT / "evals/golden/snippets.csv"):
+        if pattern.search(r["text"]):
+            hits.append(("snippet", r["key"], r["text"]))
+    for path in DATA.glob("documents/claims/*/*.json"):
+        for page in json.loads(path.read_text(encoding="utf-8"))["pages"]:
+            if pattern.search(page):
+                hits.append((path.name, "page", page))
+    assert not hits, hits[:5]
+
+
+def test_the_leak_check_catches_what_it_is_meant_to():
+    pattern = golden.POLICY_WORDS_IN_TEXT
+    for bad in ("one day after the policy ended", "on a liability-only policy", "The stored policy status still reads Active.",
+                "the renewal was in progress", "carries collision only", "Documented in the estimate"):
+        assert pattern.search(bad), bad
+    for ok in ("Rear-ended at a light.", "claim CLM-2025-0001, policy POL-GLD-00001, incident 2024-02-14.",
+               "The other driver's insurer acknowledges liability in writing."):
+        assert not pattern.search(ok), ok
+
+
 def test_documents_match_the_rules_each_case_asks_for():
     """'complete' variants hold every document the rules expect; a case that removes a type is missing exactly that type."""
     manifest = {r["case_id"]: r["claim_id"] for r in rows(DATA / "manifest.csv")}

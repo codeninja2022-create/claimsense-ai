@@ -4,10 +4,10 @@
   "document_type": "MEDICAL_REPORT",
   "pages": [
     "MEDICAL_REPORT for claim CLM-2025-0115, policy POL-GLD-00115, incident 2024-02-16.",
-    "The incident is recorded as Frontal collision: Documented in the claim file. Damage described: Documented in the estimate.",
+    "The incident is recorded as Frontal collision: Frontal collision with a stationary object on a wet road. Damage described: Crushed front bumper, hood, radiator and left headlight.",
     "Medical record: an injury evaluation and treatment information are present."
   ],
-  "content_sha256": "3ea93af16a63aec5666d93253174393a0c1693af4f066f9dbd44144e1e4ab5ae",
+  "content_sha256": "11e8426bd5057c4761d255e92e1dce91cc85d9188d54c8497c18c7bec261b7fe",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

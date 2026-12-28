@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0036, policy POL-GLD-00036, incident 2023-10-06.",
-    "The incident is recorded as Theft recovery: Vehicle stolen and recovered, on a policy that carries collision only. Damage described: Documented in the estimate."
+    "The incident is recorded as Theft recovery: Car was stolen from the street overnight and recovered by police two days later. Damage described: Broken ignition column, damaged driver door lock, stripped stereo."
   ],
-  "content_sha256": "4964890e932e6e35a71f584350c43724a6bbf34ba4bb631929d80f549832f3b0",
+  "content_sha256": "1c0767e602844d0b1de5e6ec7782d0fce17e04241b3d4b78caf6fb3c6b4275d9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

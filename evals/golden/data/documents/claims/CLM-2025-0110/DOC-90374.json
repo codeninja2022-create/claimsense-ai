@@ -4,10 +4,10 @@
   "document_type": "REPAIR_ESTIMATE",
   "pages": [
     "REPAIR_ESTIMATE for claim CLM-2025-0110, policy POL-GLD-00110, incident 2023-09-07.",
-    "The incident is recorded as Rear-end collision: Rear-ended at a light. The claim form is missing. Damage described: Rear bumper.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
     "The repair estimate is USD 3720."
   ],
-  "content_sha256": "897b1b18516aa57aeeff79733fdc27095720c2788ab610a8558eff577859927b",
+  "content_sha256": "ef0c50e54c19cf4828e852a412105b40eff8178075b280fd628509ef388f0f5c",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0039, policy POL-GLD-00039, incident 2024-02-16.",
-    "The incident is recorded as Rear-end collision: Rear-end collision on a policy that carries comprehensive only. Damage described: Documented in the estimate."
+    "The incident is recorded as Rear-end collision: Rear-ended by another driver while stopped at a light. Damage described: Rear bumper cover, trunk lid and tail lamp assembly."
   ],
-  "content_sha256": "49357960171b8ea2e86004170007c8d7b02ebd85d1ee3d9942cebacf265d4d48",
+  "content_sha256": "0b336511b4b463f333296057342bfc65288b0ce007c77dfce83e3e96ae11c9e9",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

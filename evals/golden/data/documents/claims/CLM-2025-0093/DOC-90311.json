@@ -4,10 +4,10 @@
   "document_type": "MEDICAL_REPORT",
   "pages": [
     "MEDICAL_REPORT for claim CLM-2025-0093, policy POL-GLD-00093, incident 2023-08-03.",
-    "The incident is recorded as Rear-end collision: Rear-ended at speed. A medical report is attached to the file. Damage described: Documented in the estimate.",
+    "The incident is recorded as Rear-end collision: Rear-ended at speed. Damage described: Rear bumper cover, trunk lid and tail lamp assembly.",
     "Medical record: an injury evaluation and treatment information are present."
   ],
-  "content_sha256": "dd86a471db59a924784d5f6e101f52c431eafb02194238893499258bb0857a03",
+  "content_sha256": "27bcc209e1923f906e4e48fb836010a6823a2d7100a10bf5e6e38bba7655e057",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

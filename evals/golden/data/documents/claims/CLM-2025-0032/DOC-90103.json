@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0032, policy POL-GLD-00032, incident 2024-09-09.",
-    "The incident is recorded as Hail damage: Hail damage one day after the policy ended. A weather service report confirms the storm date. Damage described: Documented in the estimate."
+    "The incident is recorded as Hail damage: Hailstorm over the neighborhood damaged the car parked outside. A weather service report confirms the storm date. Damage described: Multiple dents across roof, hood and trunk lid, cracked windshield."
   ],
-  "content_sha256": "f3100e1913de330623f24c064e523efd2dfa1c0afd5412d91cc00d24605c4606",
+  "content_sha256": "f105bfc30e275767bba677329cbdabe8e5579703e9dd848198a4afda709543d7",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

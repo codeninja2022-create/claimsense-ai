@@ -4,9 +4,9 @@
   "document_type": "FNOL_FORM",
   "pages": [
     "FNOL_FORM for claim CLM-2025-0025, policy POL-GLD-00025, incident 2025-02-13.",
-    "The incident is recorded as Rear-end collision: Rear-ended six months after the policy ended. The stored policy status still reads Active. Damage described: Documented in the estimate."
+    "The incident is recorded as Rear-end collision: Stopped in traffic and was rear-ended by another vehicle. Damage described: Rear bumper cover, trunk lid and tail lamp assembly."
   ],
-  "content_sha256": "d6ff668bc66f6fdac4f737863fa68e2943d2be254797248331d475ee0f1311cc",
+  "content_sha256": "91415206bdbfba12fd0696e78cd6fd0c6be96aa77bbb6bc88818b042408746f4",
   "extracted_at": "2024-01-01T00:00:00+00:00",
   "adversarial": false,
   "adversarial_case": null

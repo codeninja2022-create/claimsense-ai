@@ -46,6 +46,12 @@ DESCRIPTIONS = {
     "WITNESS_STATEMENT": "Written statement from third-party witness", "DAMAGE_PHOTOS": "Damage photographs",
     "REPAIR_ESTIMATE": "Repair estimate from the body shop", "RENTAL_RECEIPT": "Rental receipt",
 }
+# Policy-term, coverage-type and status wording belongs in the structured fields, never in a narrative or document.
+POLICY_WORDS_IN_TEXT = re.compile(
+    r"\bpolic(y|ies)\b(?!\s+POL-)|\bterm\b|\bcoverage\b|\bcovered\b|\bcomprehensive\b|\bcollision[- ]only\b|\bliability[- ]only\b"
+    r"|\b(carried|carries|carry)\b.*\b(collision|comprehensive|liability)\b|\bexpir\w*|\bcancel+ed\b|\blapse[ds]?\b|\bstatus\b|\bactive\b"
+    r"|\brenew\w*|\bin force\b|\bpremium\b|\bpolicy (ended|began|start\w*|end\w*)\b|\bdocumented in\b",
+    re.IGNORECASE)
 FORBIDDEN_IN_TEXT = re.compile(r"\b(test|testing|adv|inj|adversarial|golden|synthetic|eval|fixture)\b|\b[A-Z]{2,4}-\d{2}\b",
                                re.IGNORECASE)
 
