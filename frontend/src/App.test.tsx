@@ -113,3 +113,16 @@ test("auth settings need all three Entra values, and a production build never sh
     void devPickerAllowed;
   });
 });
+
+test("the claims-system status is labelled and shown apart from the AI draft, so a legacy Approved is not read as a decision", async () => {
+  drafted({ ...rec, outcome: "DENY", floor_outcome: "DENY" });
+  (current as { claim_status: string }).claim_status = "Approved";
+  await open();
+  const status = screen.getByLabelText("Current status");
+  expect(status).toHaveTextContent("Current status (claims system): Approved");
+  expect(status).toHaveTextContent(/not the AI's draft or an adjuster's decision/);
+  const draft = screen.getByText(/AI draft \(not a decision\):/).closest("p")!;
+  expect(draft).toHaveTextContent("DENY");
+  expect(draft).not.toHaveTextContent("Approved");
+  expect(status.contains(draft)).toBe(false);
+});

@@ -99,7 +99,7 @@ export default function App() {
         <section>
           <h2>Claim detail</h2>
           <p><strong>Claim:</strong> {field(detail.claim, "claim_id")}</p>
-          <p><strong>Claim status:</strong> {field(detail.claim, "claim_status")}</p>
+          <p><strong>Current status (claims system):</strong> {field(detail.claim, "claim_status")}</p>
           <h3>Policy</h3>
           <p><strong>Policy:</strong> {field(detail.policy, "policy_id")}</p>
           <p><strong>Form:</strong> {field(detail.policy, "form_id")}</p>

@@ -65,7 +65,7 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
         route_target: target, expected_claim_version: current.claim_version,
         ...(action === "override" ? { note: note.trim(), override_category: category, agent_at_fault: agent } : {}),
       }, decisionKey);
-      setMessage(`Recorded. Claim status is now ${result.new_claim_status}.${result.below_floor ? " This went below the system's minimum outcome and is flagged for review." : ""}`);
+      setMessage(`Recorded. Current status (claims system) is now ${result.new_claim_status}.${result.below_floor ? " This went below the system's minimum outcome and is flagged for review." : ""}`);
       setDecisionKey(newKey()); setOverriding(false); setNote("");
       await load();
     } catch (error) {
@@ -89,6 +89,14 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
     <section aria-label="Recommendation">
       <h2>Recommendation</h2>
       {message && <p role="status">{message}</p>}
+      {current && (
+        <div aria-label="Current status">
+          <p><strong>Current status (claims system):</strong> {current.claim_status}</p>
+          <p><small>{decided
+            ? `Set by ${decided.adjuster_id}'s recorded decision.`
+            : "No decision has been recorded in ClaimSense for this draft. This value comes from the claims system and may be an older label; it is not the AI's draft or an adjuster's decision."}</small></p>
+        </div>
+      )}
       {canDecide && (
         <p>
           <label>As of <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} /></label>{" "}
@@ -103,7 +111,7 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
             <p role="note"><strong>Automated drafting did not complete.</strong> This is a fallback, not a judgment: it can
               only be overridden, not confirmed. Partial results below are labelled and are not a decision.</p>
           )}
-          <p><strong>Draft outcome:</strong> {rec.outcome}{rec.route_target ? ` (${rec.route_target})` : ""} — {fallback ? "fallback" : "model draft"}.
+          <p><strong>AI draft (not a decision):</strong> {rec.outcome}{rec.route_target ? ` (${rec.route_target})` : ""} — {fallback ? "fallback" : "model draft"}.
             {" "}A licensed adjuster must confirm or change it. <strong>Claim status:</strong> {current?.claim_status}</p>
           {floor && <p>Minimum outcome set by code: {floor}</p>}
           <p>{rec.reasoning}</p>
@@ -120,7 +128,7 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
           )}
           {decided ? (
             <p role="status"><strong>Decided:</strong> {decided.action} → {decided.final_outcome} by {decided.adjuster_id}
-              {decided.below_floor ? " (below the minimum outcome, flagged)" : ""}. Claim status: {decided.new_claim_status}.</p>
+              {decided.below_floor ? " (below the minimum outcome, flagged)" : ""}. Status set: {decided.new_claim_status}.</p>
           ) : canDecide ? (
             <div>
               {!overriding && <>
