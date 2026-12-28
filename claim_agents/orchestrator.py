@@ -12,6 +12,7 @@ import hashlib
 import uuid
 import logging
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import date
@@ -26,7 +27,7 @@ from claim_agents.payout import compute_payout
 from claim_agents.workflow_store import RunBusy, RunNotResumable, WorkflowStore
 from contracts.common import Provenance
 from contracts.coverage import CoverageOutput
-from contracts.decision import DraftDecision, Outcome, Recommendation, RouteTarget
+from contracts.decision import DraftDecision, Outcome, PartialOutput, Recommendation, RouteTarget
 from contracts.file_reader import FileReaderOutput
 from contracts.risk import RiskOutput
 
@@ -143,7 +144,25 @@ def _guardrail_note(hits) -> tuple[str, ...]:
     return tuple(notes)
 
 
-def fallback_recommendation(dossier, run_id: str, reason: str, hits) -> Recommendation:
+STEPS = ("file_reader", "coverage", "risk", "drafter")
+
+
+def partial_outputs(store, run_id: str) -> tuple[PartialOutput, ...]:
+    """What the run saved before it fell back, labelled by the screen as 'partial: fallback run, not a decision'.
+    A failed step carries its error CLASS only: provider text can hold URLs and project ids."""
+    out = []
+    for step in STEPS:
+        saved = store.get_step(run_id, step)
+        if saved is None:
+            continue
+        ok = saved.status == "ok" and saved.output is not None
+        match = re.match(r"[A-Za-z_][A-Za-z0-9_.]*", saved.error or "")
+        out.append(PartialOutput(step=step, status="ok" if ok else "failed", output=saved.output if ok else None,
+                                 error_class=None if ok else (match.group(0)[:60] if match else "Error")))
+    return tuple(out)
+
+
+def fallback_recommendation(dossier, run_id: str, reason: str, hits, partial: tuple = ()) -> Recommendation:
     tag = Provenance.DETERMINISTIC_FALLBACK
     return Recommendation(
         claim_id=str(dossier.claim.claim_id), run_id=run_id, generated_by=tag,
@@ -151,7 +170,7 @@ def fallback_recommendation(dossier, run_id: str, reason: str, hits) -> Recommen
         facts=dossier.facts, judgments=(), responding_clauses=(),
         reasoning=f"Automated drafting did not complete ({reason}). Routed to manual review; no model judgment is attached.",
         payout=None,
-        validator_notes=(f"FALLBACK: {reason}", *_guardrail_note(hits)),
+        validator_notes=(f"FALLBACK: {reason}", *_guardrail_note(hits)), partial_outputs=partial,
         field_provenance={k: tag for k in (
             "outcome", "route_target", "coverage_line", "responding_clauses", "judgments", "reasoning", "payout")}
         | {"facts": Provenance.CODE},
@@ -175,6 +194,7 @@ def build_recommendation(dossier, run_id, draft: DraftDecision, up, hits, resume
         outcome=draft.outcome, route_target=draft.route_target, coverage_line=draft.coverage_line,
         facts=dossier.facts, judgments=draft.judgments, responding_clauses=draft.responding_clauses,
         reasoning=draft.reasoning, payout=payout, validator_notes=tuple(notes),
+        floor_outcome=floor.outcome, floor_route_target=floor.route_target,
         field_provenance={
             "outcome": code_or_model, "route_target": code_or_model,
             "coverage_line": Provenance.MODEL, "responding_clauses": Provenance.MODEL,
@@ -309,7 +329,7 @@ async def run_claim(
             reason = f"payout/assembly: {type(exc).__name__}: {exc}"
     if reason is not None:
         logger.warning("run=%s claim=%s fallback: %s", run_id, claim_id, reason)
-        recommendation = fallback_recommendation(dossier, run_id, reason, hits)
+        recommendation = fallback_recommendation(dossier, run_id, reason, hits, partial_outputs(store, run_id))
     status = "fallback" if reason else "succeeded"
     store.finish(run_id, status, recommendation.generated_by.value, recommendation.model_dump(mode="json"), reason)
     return RunResult(status=status, run_id=run_id, recommendation=recommendation, error=reason, steps=steps_info)

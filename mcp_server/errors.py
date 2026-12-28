@@ -8,6 +8,10 @@ MESSAGES = {
     ErrorCode.VALIDATION: "Request failed validation",
     ErrorCode.UPSTREAM_UNAVAILABLE: "Upstream unavailable; safe to retry",
     ErrorCode.METHOD_NOT_ALLOWED: "Operation not allowed",
+    ErrorCode.VERSION_CONFLICT: "The claim changed since you read it; reload",
+    ErrorCode.STATE_CONFLICT: "Not allowed in the current state",
+    ErrorCode.IDEMPOTENCY_CONFLICT: "Idempotency key already used with a different request",
+    ErrorCode.IDEMPOTENCY_IN_FLIGHT: "The first request with this key is still running; retry shortly",
 }
 
 

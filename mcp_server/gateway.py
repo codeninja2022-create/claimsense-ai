@@ -19,6 +19,7 @@ from contracts.common import ErrorCode, ErrorEnvelope
 from db.roles import role_dsn
 from dossier.postgres_data_source import DOCUMENT_ROOT, PostgresDataSource
 from mcp_server.errors import MESSAGES, McpError
+from mcp_server.writes import WriteTools
 
 logger = logging.getLogger(__name__)
 CLAIM_ID = re.compile(r"^CLM-\d{4}-\d{4}$")
@@ -33,6 +34,8 @@ TOOL_SCOPES = {
     "whoami": "read", "check_claim_access": "read", "get_claim": "read", "get_claim_history": "read",
     "get_policy_for_claim": "read", "list_documents": "read", "get_document_text": "read",
     "search_clauses": "read", "list_assigned_claims": "read", "get_claim_view": "read",
+    "get_recommendation": "read", "list_review_queue": "read", "list_flagged_claims": "read",
+    "submit_recommendation": "decide",
 }
 
 
@@ -54,7 +57,7 @@ def _uuid(value: str | None) -> uuid.UUID | None:
         return None
 
 
-class Gateway:
+class Gateway(WriteTools):
     def __init__(self, dsn: str | None = None, token: str | None = None,
                  document_root: Path | None = None, app_env: str | None = None,
                  verifier: EntraVerifier | None = None, config: EntraConfig | None = None,
@@ -112,7 +115,8 @@ class Gateway:
         return Identity(row[0], claims.roles, row[2], request_id, run_id, actor=claims.azp, scopes=scopes)
 
     # ---- authorisation (code, before any read) ----
-    def authorize_claim(self, identity: Identity, claim_id: str) -> tuple[bool, str]:
+    def authorize_claim(self, identity: Identity, claim_id: str, purpose: str = "read") -> tuple[bool, str]:
+        """purpose: "read" | "run" (start the pipeline) | "write". SIU may only read FLAG claims (AZ-04)."""
         with psycopg.connect(self.dsn) as conn:
             row = conn.execute("SELECT assigned_adjuster FROM claims WHERE claim_id = %s", (claim_id,)).fetchone()
         if row is None:
@@ -122,7 +126,9 @@ class Gateway:
         if "adjuster" in identity.roles and row[0] == identity.user_id:
             return True, "AZ-02 assigned adjuster"
         if "siu" in identity.roles:
-            return False, "AZ-04 not implemented (denied)"
+            if purpose != "read":
+                return False, "AZ-04 siu is read only"
+            return (True, "AZ-04 siu flag claim") if self.is_flagged(claim_id) else (False, "AZ-04 not a flag claim")
         return False, "AZ-02 not assigned"
 
     # ---- audit ----
@@ -147,7 +153,8 @@ class Gateway:
             raise McpError(ErrorCode.REFUSED)
 
     # ---- the one entry point every tool goes through ----
-    def call(self, headers, action: str, claim_id: str | None, fetch, scope: str = "read"):
+    def call(self, headers, action: str, claim_id: str | None, fetch, scope: str = "read",
+             purpose: str = "read", roles: tuple[str, ...] = ("adjuster", "senior_adjuster")):
         request_id = _uuid(headers.get("x-request-id")) or uuid.uuid4()
         resource = "claim/invalid" if claim_id is not None and not CLAIM_ID.match(claim_id) else (
             f"claim/{claim_id}" if claim_id else "claims/assigned")
@@ -162,11 +169,11 @@ class Gateway:
                 if not CLAIM_ID.match(claim_id):
                     self.audit(identity, request_id, action, resource, "denied", "VALIDATION claim id")
                     raise McpError(ErrorCode.VALIDATION)
-                allowed, reason = self.authorize_claim(identity, claim_id)
+                allowed, reason = self.authorize_claim(identity, claim_id, purpose)
                 self.audit(identity, request_id, action, resource, "granted" if allowed else "denied", reason)
                 if not allowed:
                     raise McpError(ErrorCode.REFUSED)
-            elif "adjuster" not in identity.roles and "senior_adjuster" not in identity.roles:
+            elif not set(roles) & set(identity.roles):
                 self.audit(identity, request_id, action, resource, "denied", "AZ-02 role not permitted")
                 raise McpError(ErrorCode.REFUSED)
             else:
@@ -203,10 +210,12 @@ class Gateway:
         return {"ok": True, "data": {"user_id": identity.user_id, "roles": list(identity.roles),
                                      "licensed": identity.licensed}}
 
-    def check_claim_access(self, headers, claim_id):
-        """Same AZ-02/AZ-03 decision as a read, but returns only {"allowed": true}. The API calls this
-        before it starts the orchestrator, so a refused request runs no agent."""
-        return self.call(headers, "cms.check_access", claim_id, lambda i: {"allowed": True})
+    def check_claim_access(self, headers, claim_id, purpose="read"):
+        """Same decision as a read (or, with purpose "run", as starting the pipeline), returning only
+        {"allowed": true}. The API calls this before it starts the orchestrator, so a refused request runs no agent."""
+        if purpose not in ("read", "run"):
+            return self.error(McpError(ErrorCode.VALIDATION), uuid.uuid4())
+        return self.call(headers, "cms.check_access", claim_id, lambda i: {"allowed": True}, purpose=purpose)
 
     # ---- reads ----
     def get_claim(self, headers, claim_id):

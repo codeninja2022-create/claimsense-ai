@@ -31,9 +31,32 @@ def build_server(gateway: Gateway | None = None, host: str = "127.0.0.1", port: 
         return await run(gw.whoami, headers(ctx))
 
     @mcp.tool()
-    async def check_claim_access(claim_id: str, ctx: Context) -> str:
-        """Is the caller entitled to this claim? Returns {"allowed": true} or the standard refusal. No claim data."""
-        return await run(gw.check_claim_access, headers(ctx), claim_id)
+    async def check_claim_access(claim_id: str, ctx: Context, purpose: str = "read") -> str:
+        """Is the caller entitled to this claim, for purpose "read" or "run"? {"allowed": true} or the standard
+        refusal. No claim data."""
+        return await run(gw.check_claim_access, headers(ctx), claim_id, purpose)
+
+    @mcp.tool()
+    async def submit_recommendation(claim_id: str, idempotency_key: str, expected_claim_version: int,
+                                    recommendation: dict, ctx: Context) -> str:
+        """WRITE (Decide scope). Save a draft recommendation. Never changes claim_status."""
+        return await run(gw.submit_recommendation, headers(ctx), claim_id, idempotency_key,
+                         expected_claim_version, recommendation)
+
+    @mcp.tool()
+    async def get_recommendation(claim_id: str, ctx: Context) -> str:
+        """The claim's current recommendation, its decision if any, and the claim version."""
+        return await run(gw.get_recommendation, headers(ctx), claim_id)
+
+    @mcp.tool()
+    async def list_review_queue(ctx: Context) -> str:
+        """Current recommendations awaiting a human decision, for the caller's claims."""
+        return await run(gw.list_review_queue, headers(ctx))
+
+    @mcp.tool()
+    async def list_flagged_claims(ctx: Context) -> str:
+        """SIU's queue: FLAG claims only."""
+        return await run(gw.list_flagged_claims, headers(ctx))
 
     @mcp.tool()
     async def get_claim(claim_id: str, ctx: Context) -> str:
