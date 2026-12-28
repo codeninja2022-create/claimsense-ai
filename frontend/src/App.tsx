@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getClaim, getMe, listClaims, listFlagged, type ClaimDetail, type ClaimListItem, type Credentials } from "./api";
-import { accessToken, authSettings, currentAccount, devPickerAllowed, signIn, signOut } from "./auth";
+import { accessToken, authSettings, currentAccount, devPickerAllowed, redirectProblem, signIn, signOut } from "./auth";
 import Review from "./Review";
 
 const users = ["alice", "bob", "carol", "david", "eve", "frank", "sam", "siu_sue", "audrey"];
@@ -21,10 +21,13 @@ export default function App() {
   const [selected, setSelected] = useState<string | null>(null);
   const [detail, setDetail] = useState<ClaimDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
     if (dev || !settings) return;
-    void currentAccount(settings).then((a) => setAccount(a ? a.username : null)).catch(() => setAccount(null));
+    currentAccount(settings)
+      .then((a) => setAccount(a ? a.username : null))
+      .catch((reason: Error) => { setAuthError(`Sign-in could not be completed: ${reason.message}`); setAccount(null); });
   }, [dev, settings]);
 
   const creds: Credentials | null = useMemo(() => {
@@ -58,7 +61,14 @@ export default function App() {
   }
   if (!dev && account === undefined) return <main><h1>ClaimSense Dashboard</h1><p>Checking sign-in…</p></main>;
   if (!dev && !account && settings) {
-    return <main><h1>ClaimSense Dashboard</h1><p><button onClick={() => void signIn(settings)}>Sign in with Microsoft</button></p></main>;
+    const problem = redirectProblem() ?? authError;
+    return (
+      <main>
+        <h1>ClaimSense Dashboard</h1>
+        {problem && <p role="alert">{problem}</p>}
+        <p><button onClick={() => void signIn(settings).catch((reason: Error) => setAuthError(`Could not start sign-in: ${reason.message}`))}>Sign in with Microsoft</button></p>
+      </main>
+    );
   }
 
   return (

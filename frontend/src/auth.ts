@@ -20,22 +20,42 @@ export function devPickerAllowed(env: Env = import.meta.env as Env): boolean {
   return env.DEV === true && env.VITE_AUTH_MODE === "dev";
 }
 
-let app: PublicClientApplication | null = null;
+/** The redirect target. Entra only accepts it exactly as registered, and only at localhost. */
+export function redirectProblem(origin: string = window.location.origin): string | null {
+  return origin === REDIRECT_URI
+    ? null
+    : `Open the app at ${REDIRECT_URI} (you are at ${origin}). Microsoft sign-in only returns to that exact address.`;
+}
 
-async function client(settings: AuthSettings): Promise<PublicClientApplication> {
-  if (!app) {
-    app = new PublicClientApplication({
+// One shared, fully-prepared client. Everything awaits the SAME promise, so no caller can use the client (or read
+// "no account") before initialize() and handleRedirectPromise() have finished. Two callers racing here (React
+// StrictMode runs effects twice) was what made the page fall back to "Sign in" after a successful redirect.
+let ready: Promise<PublicClientApplication> | null = null;
+
+export function resetAuthForTests() {
+  ready = null;
+}
+
+function client(settings: AuthSettings): Promise<PublicClientApplication> {
+  ready ??= (async () => {
+    const msal = new PublicClientApplication({
       auth: {
         clientId: settings.client,
         authority: `https://login.microsoftonline.com/${settings.tenant}`,
         redirectUri: REDIRECT_URI,
       },
-      cache: { cacheLocation: "sessionStorage" },   // gone when the tab closes
+      cache: { cacheLocation: "sessionStorage" },   // gone when the tab closes; MSAL keeps its redirect state here
     });
-    await app.initialize();
-    await app.handleRedirectPromise();
-  }
-  return app;
+    await msal.initialize();
+    const result = await msal.handleRedirectPromise();      // reads #code=... when we have just come back from Entra
+    const account = result?.account ?? msal.getAllAccounts()[0];
+    if (account) msal.setActiveAccount(account);
+    return msal;
+  })().catch((error) => {
+    ready = null;                                           // let a retry start clean; the caller shows the error
+    throw error;
+  });
+  return ready;
 }
 
 export async function currentAccount(settings: AuthSettings) {
