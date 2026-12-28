@@ -39,7 +39,7 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 4 | Four agents (File Reader, Coverage, Risk, Decision Drafter), strict typed outputs | 4.3 Risk Assessor and 4.4 Decision Drafter approved (4.1, 4.2 as before) |
 | 5 | Orchestration, guardrails, validator, payout (Decimal), fallback | implemented; 136 tests pass; live end-to-end on 2895 and ADV-01 succeeded (evidence/module5/); awaiting review |
 | 6 | Governed MCP server for the 3 client systems | ✅ approved; follow-ups done (Coverage searches only via MCP, run_id before dossier load, `make up` loads the corpus); 176 tests pass |
-| 7 | Entra ID auth, on-behalf-of (OBO), RBAC, audit, two-user test | implemented and tested offline (215 pass); live Entra spike passed for alice (sam pending); awaiting review |
+| 7 | Entra ID auth, on-behalf-of (OBO), RBAC, audit, two-user test | ✅ done: 221 tests pass; live Entra run with the model PASS (alice 200 succeeded, bob 403, nothing started for bob) |
 | 8 | Human approval, write-back, durable idempotency, concurrency | ⬜ |
 | 9 | 150-case evals + Promptfoo + CI gates | ⬜ |
 | 10 | Tracing, metrics, dashboard, alarm | ⬜ |

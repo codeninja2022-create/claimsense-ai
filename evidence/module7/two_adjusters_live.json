@@ -1,22 +1,24 @@
 {
   "note": "Live run against the real Entra tenant: real device-code tokens, real signature checks against the tenant keys, a real on-behalf-of exchange, real MCP server and API (APP_ENV=prod). No tokens, secrets or object ids are recorded.",
-  "mode": "mock (no model)",
+  "mode": "live (model calls)",
   "claim": "CLM-2024-1800",
   "request": "POST /claims/{claim}/recommendation?as_of=2024-12-31",
   "alice": {
     "http_status": 200,
     "body": {
-      "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04",
+      "run_id": "e102891d-0114-4f54-aea6-cf55384025fa",
       "status": "succeeded",
       "outcome": "FLAG",
       "route_target": null,
-      "coverage_line": null,
+      "coverage_line": "collision",
       "generated_by": "model",
       "responding_clauses": [
-        "CLS-COL-002"
+        "CLS-DEF-002",
+        "CLS-COL-004",
+        "CLS-EXC-007"
       ]
     },
-    "request_id": "a25b0c12-5376-4555-994e-2e167c5cfaaa",
+    "request_id": "daa353df-0d07-4967-8b9a-7412fffa2b12",
     "audit_rows": [
       {
         "source": "mcp",
@@ -56,7 +58,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -66,7 +68,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -76,7 +78,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -86,7 +88,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -96,7 +98,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -106,7 +108,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -116,7 +118,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -126,7 +128,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -136,7 +138,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -146,7 +148,7 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       },
       {
         "source": "mcp",
@@ -156,7 +158,17 @@
         "decision": "granted",
         "reason": "AZ-02 assigned adjuster",
         "acting_app": "claimsense-api",
-        "run_id": "67c20655-c52c-4161-b5e1-9e2ccaa46c04"
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
+      },
+      {
+        "source": "mcp",
+        "user": "alice",
+        "action": "pas.search_clauses",
+        "resource": "claim/CLM-2024-1800",
+        "decision": "granted",
+        "reason": "AZ-02 assigned adjuster",
+        "acting_app": "claimsense-api",
+        "run_id": "e102891d-0114-4f54-aea6-cf55384025fa"
       }
     ]
   },
@@ -165,7 +177,7 @@
     "body": {
       "detail": "Claim access refused"
     },
-    "request_id": "e5357da0-5b71-484e-9102-4f9d6c88a5fb",
+    "request_id": "60f942b5-46b2-43f5-9650-835fa1e57b25",
     "audit_rows": [
       {
         "source": "mcp",
@@ -204,7 +216,7 @@
     "body": {
       "detail": "Claim access refused"
     },
-    "request_id": "5815b068-7248-4a5d-8e59-ec0cf506c9ee",
+    "request_id": "cd5e82cb-6034-4e02-9c24-6244c154a73b",
     "audit_rows": [
       {
         "source": "mcp",
@@ -243,7 +255,7 @@
     "body": {
       "detail": "Authentication required"
     },
-    "request_id": "ec786fcd-4cee-4abe-9993-3f7305dbd609",
+    "request_id": "58e3a0ed-5ff5-4bfb-acd7-606260d69952",
     "audit_rows": [
       {
         "source": "api",
@@ -268,8 +280,8 @@
     "model_calls_for_bob": 0,
     "alice_run_agent_steps_and_tokens": {
       "steps": 4,
-      "tokens": 0
+      "tokens": 16496
     },
-    "model_proof_note": "no run and no agent step were created for bob, so no agent (and no model) ran for him (this run used --mock, so no model ran for anyone)"
+    "model_proof_note": "no run and no agent step were created for bob, so no agent (and no model) ran for him; alice's run did call the model (tokens above)"
   }
 }
