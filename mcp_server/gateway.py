@@ -19,7 +19,7 @@ from contracts.common import ErrorCode, ErrorEnvelope
 from db.roles import role_dsn
 from dossier.postgres_data_source import DOCUMENT_ROOT, PostgresDataSource
 from mcp_server.errors import MESSAGES, McpError
-from mcp_server.writes import DecisionTools, WriteTools
+from mcp_server.writes import DecisionTools, DocumentTools, WriteTools
 
 logger = logging.getLogger(__name__)
 CLAIM_ID = re.compile(r"^CLM-\d{4}-\d{4}$")
@@ -37,6 +37,7 @@ TOOL_SCOPES = {
     "get_recommendation": "read", "list_review_queue": "read", "list_flagged_claims": "read",
     "get_decision_history": "read",
     "submit_recommendation": "decide", "record_adjuster_decision": "decide",
+    "request_documents": "decide", "list_document_requests": "read",
 }
 
 
@@ -58,7 +59,7 @@ def _uuid(value: str | None) -> uuid.UUID | None:
         return None
 
 
-class Gateway(WriteTools, DecisionTools):
+class Gateway(WriteTools, DecisionTools, DocumentTools):
     def __init__(self, dsn: str | None = None, token: str | None = None,
                  document_root: Path | None = None, app_env: str | None = None,
                  verifier: EntraVerifier | None = None, config: EntraConfig | None = None,

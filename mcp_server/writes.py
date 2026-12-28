@@ -305,3 +305,52 @@ class DecisionTools:
             return [{k: (str(v) if k in ("decision_id", "recommendation_id", "decided_at") else v)
                      for k, v in zip(keys, r)} for r in rows]
         return self.call(headers, "cms.get_decisions", claim_id, fetch)
+
+
+# ---- request_documents (module 8.6) ----
+class DocumentTools:
+    def request_documents(self, headers, claim_id, idempotency_key, document_types):
+        """Draft requests for documents that CODE lists as missing in the current recommendation's facts. Nothing is
+        sent anywhere (state 'draft'), claim_status is untouched, and one open request exists per claim and type."""
+        types = [str(t) for t in (document_types or [])] if isinstance(document_types, (list, tuple)) else None
+        body = {"claim_id": claim_id, "document_types": sorted(types) if types else types}
+
+        def handler(conn, identity, ctx):
+            if not types or len(set(types)) != len(types) or len(types) > 10:
+                raise McpError(ErrorCode.VALIDATION, reason="VALIDATION document types")
+            rec = conn.execute("SELECT payload FROM recommendations WHERE claim_id = %s AND status = 'current' "
+                               "FOR UPDATE", (claim_id,)).fetchone()
+            if rec is None:
+                raise McpError(ErrorCode.STATE_CONFLICT, reason="STATE_CONFLICT no current recommendation")
+            missing = set(rec[0].get("facts", {}).get("documents_missing", []))
+            if not set(types) <= missing:
+                raise McpError(ErrorCode.STATE_CONFLICT, reason="STATE_CONFLICT type not listed as missing")
+            results, created = [], 0
+            for t in sorted(types):
+                row = conn.execute("SELECT request_id, state FROM document_requests WHERE claim_id = %s "
+                                   "AND document_type = %s AND state IN ('draft', 'released')", (claim_id, t)).fetchone()
+                if row is None:
+                    rid = uuid.uuid4()
+                    conn.execute("INSERT INTO document_requests (request_id, claim_id, document_type, requested_by) "
+                                 "VALUES (%s,%s,%s,%s)", (rid, claim_id, t, identity.user_id))
+                    results.append({"request_id": str(rid), "document_type": t, "state": "draft", "status": "created"})
+                    created += 1
+                else:
+                    results.append({"request_id": str(row[0]), "document_type": t, "state": row[1],
+                                    "status": "unchanged"})
+            ctx["reason"] = f"{created} document request(s) drafted"
+            return {"receipt": receipt(idempotency_key, claim_id, 1, "created" if created else "unchanged"),
+                    "requests": results}
+
+        return self.write(headers, "cms.request_documents", claim_id, "request_documents", idempotency_key, body,
+                          handler)
+
+    def list_document_requests(self, headers, claim_id):
+        def fetch(i):
+            with psycopg.connect(self.dsn) as conn:
+                rows = conn.execute("SELECT request_id, document_type, state, requested_by, created_at "
+                                    "FROM document_requests WHERE claim_id = %s ORDER BY created_at, document_type",
+                                    (claim_id,)).fetchall()
+            return [{"request_id": str(r[0]), "document_type": r[1], "state": r[2], "requested_by": r[3],
+                     "created_at": r[4].isoformat()} for r in rows]
+        return self.call(headers, "cms.list_document_requests", claim_id, fetch)

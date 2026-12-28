@@ -55,6 +55,17 @@ def build_server(gateway: Gateway | None = None, host: str = "127.0.0.1", port: 
                          agent_at_fault)
 
     @mcp.tool()
+    async def request_documents(claim_id: str, idempotency_key: str, document_types: list[str], ctx: Context) -> str:
+        """WRITE (Decide scope; licensed adjuster only). Draft requests for documents the code lists as missing.
+        Sends nothing and does not change claim_status."""
+        return await run(gw.request_documents, headers(ctx), claim_id, idempotency_key, document_types)
+
+    @mcp.tool()
+    async def list_document_requests(claim_id: str, ctx: Context) -> str:
+        """Document requests on the claim."""
+        return await run(gw.list_document_requests, headers(ctx), claim_id)
+
+    @mcp.tool()
     async def get_decision_history(claim_id: str, ctx: Context) -> str:
         """Decisions recorded on the claim, oldest first."""
         return await run(gw.get_decision_history, headers(ctx), claim_id)

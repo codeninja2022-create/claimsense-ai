@@ -240,3 +240,66 @@ def test_history_lists_the_decision_and_is_entitlement_checked(gw):
     rows = gw.get_decision_history(hdr("david", READ), CLAIM)["data"]
     assert [r["final_outcome"] for r in rows] == ["APPROVE"] and rows[0]["adjuster_id"] == "david"
     assert gw.get_decision_history(hdr("alice", READ), CLAIM)["error"]["code"] == "REFUSED"
+
+
+# ---------------- 8.6 request_documents ----------------
+def with_missing(*types):
+    rec = variant(outcome="ROUTE", route_target="documents_outstanding", payout=None, floor_outcome="ROUTE",
+                  floor_route_target="documents_outstanding")
+    rec["facts"]["documents_missing"] = list(types)
+    return rec
+
+
+def ask(gw, types, user="david", k=None, token=WRITE):
+    return gw.request_documents(hdr(user, token), CLAIM, k or key(), types)
+
+
+def test_request_documents_drafts_only_what_code_lists_as_missing(gw):
+    saved(gw, with_missing("POLICE_REPORT", "REPAIR_ESTIMATE"))
+    out = ask(gw, ["POLICE_REPORT"])
+    assert out["ok"] and out["data"]["requests"][0]["state"] == "draft" and out["data"]["receipt"]["status"] == "created"
+    assert status() == ("Pending Review", 1)               # a request never changes claim_status
+
+
+def test_a_type_not_listed_as_missing_is_refused(gw):
+    saved(gw, with_missing("POLICE_REPORT"))
+    assert ask(gw, ["REPAIR_ESTIMATE"])["error"]["code"] == "STATE_CONFLICT" and count("document_requests") == 0
+
+
+def test_one_open_request_per_type_a_new_key_returns_the_existing(gw):
+    saved(gw, with_missing("POLICE_REPORT"))
+    first = ask(gw, ["POLICE_REPORT"])
+    again = ask(gw, ["POLICE_REPORT"])
+    assert again["data"]["receipt"]["status"] == "unchanged"
+    assert again["data"]["requests"][0]["request_id"] == first["data"]["requests"][0]["request_id"]
+    assert count("document_requests") == 1
+
+
+def test_same_key_replays(gw):
+    saved(gw, with_missing("POLICE_REPORT"))
+    k = key()
+    ask(gw, ["POLICE_REPORT"], k=k)
+    assert ask(gw, ["POLICE_REPORT"], k=k)["data"]["receipt"]["replayed"] is True and count("document_requests") == 1
+
+
+def test_no_current_recommendation_and_bad_input(gw):
+    assert ask(gw, ["POLICE_REPORT"])["error"]["code"] == "STATE_CONFLICT"
+    saved(gw, with_missing("POLICE_REPORT"))
+    assert ask(gw, [])["error"]["code"] == "VALIDATION"
+    assert ask(gw, ["POLICE_REPORT", "POLICE_REPORT"])["error"]["code"] == "VALIDATION"
+    assert ask(gw, "POLICE_REPORT")["error"]["code"] == "VALIDATION"
+
+
+@pytest.mark.parametrize("user,token", [("david", READ), ("alice", WRITE), ("siu_sue", WRITE), ("audrey", WRITE)])
+def test_document_requests_are_refused_for_the_wrong_caller(gw, user, token):
+    saved(gw, with_missing("POLICE_REPORT"))
+    assert ask(gw, ["POLICE_REPORT"], user=user, token=token)["error"]["code"] == "REFUSED"
+    assert count("document_requests") == 0
+
+
+def test_list_document_requests(gw):
+    saved(gw, with_missing("POLICE_REPORT"))
+    ask(gw, ["POLICE_REPORT"])
+    rows = gw.list_document_requests(hdr("david", READ), CLAIM)["data"]
+    assert [(r["document_type"], r["state"]) for r in rows] == [("POLICE_REPORT", "draft")]
+    assert gw.list_document_requests(hdr("alice", READ), CLAIM)["error"]["code"] == "REFUSED"
