@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90063",
+  "claim_id": "CLM-2025-0019",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0019, policy POL-GLD-00019, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Mirrors smashed in a garage. Surveillance footage and a police report are attached. Damage described: Both side mirrors."
+  ],
+  "content_sha256": "ce69160a834b209b34bc2ad03bc8bf579aa2d4ea8fba3a0aaaa2dccb3538e6de",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

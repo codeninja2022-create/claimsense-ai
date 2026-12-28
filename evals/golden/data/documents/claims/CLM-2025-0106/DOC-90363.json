@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90363",
+  "claim_id": "CLM-2025-0106",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0106, policy POL-GLD-00106, incident 2023-09-07.",
+    "The incident is recorded as Theft recovery: Vehicle stolen and recovered. No police report was filed. Damage described: Ignition column.",
+    "The repair estimate is USD 3720."
+  ],
+  "content_sha256": "c4f3fc9055733e275b7b6df5633fc28f47af4863a35887fe0ea44d88bb5ed5fe",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

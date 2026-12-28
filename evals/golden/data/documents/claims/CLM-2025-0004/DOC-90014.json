@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90014",
+  "claim_id": "CLM-2025-0004",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0004, policy POL-GLD-00004, incident 2024-02-16.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a stop light. The other driver was cited. Damage described: Rear bumper and trunk lid."
+  ],
+  "content_sha256": "03cf848b1d27795048b221f4de2550f9ae5194220bc9af68ac6ae3b3f77ec499",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

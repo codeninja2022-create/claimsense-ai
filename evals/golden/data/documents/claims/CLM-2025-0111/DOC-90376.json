@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90376",
+  "claim_id": "CLM-2025-0111",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0111, policy POL-GLD-00111, incident 2023-09-07.",
+    "The incident is recorded as Hit and run: Hit and run in a parking lot. No police report was filed. Damage described: Driver-side door."
+  ],
+  "content_sha256": "7ae5053678e3f2c19398e7e31fc441d923afc1ad07d8b476fceab9b6a7213722",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90410",
+  "claim_id": "CLM-2025-0121",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0121, policy POL-GLD-00121, incident 2023-10-25.",
+    "The incident is recorded as Storm damage: Falling tree limb in a windstorm landed on the hood. Damage described: Hood and windshield.",
+    "The repair estimate is USD 2940."
+  ],
+  "content_sha256": "ddecffad725c364918fd274b91c2455f21469a88523aa62cd87640ab5c5b73c6",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

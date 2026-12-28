@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90012",
+  "claim_id": "CLM-2025-0003",
+  "document_type": "WITNESS_STATEMENT",
+  "pages": [
+    "WITNESS_STATEMENT for claim CLM-2025-0003, policy POL-GLD-00003, incident 2023-11-22.",
+    "The incident is recorded as Side-swipe in street parking: Parked car side-swiped while on the street. A witness statement is attached. Damage described: Passenger-side doors."
+  ],
+  "content_sha256": "9c6767f663bf3b390431cbc0c6651a698c06adfd62f579e1fd44ae0f5f8afa8f",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

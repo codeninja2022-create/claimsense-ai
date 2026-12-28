@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90233",
+  "claim_id": "CLM-2025-0071",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0071, policy POL-GLD-00071, incident 2024-02-14.",
+    "The incident is recorded as Parking lot collision: Claimant reversed out of a space and was struck by another vehicle. The other driver admitted fault at the scene. Damage described: Rear bumper assembly, trunk lid, rear parking sensors."
+  ],
+  "content_sha256": "ea3360c123eda53264441cad67f3b2a8dea503e12e64197f983e55284a8755ac",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

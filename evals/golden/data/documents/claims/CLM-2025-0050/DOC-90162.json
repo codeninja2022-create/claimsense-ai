@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-90162",
+  "claim_id": "CLM-2025-0050",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0050, policy POL-GLD-00050, incident 2024-02-16.",
+    "The incident is recorded as Single-vehicle collision: Vehicle parked overnight, then reported damaged. Damage described: Front bumper and hood.",
+    "The repair estimate is USD 5040.",
+    "The claimant states the vehicle was parked overnight. The estimate notes a front impact consistent with driving at speed."
+  ],
+  "content_sha256": "bb3029cb9153ac2e9693e1b1c14f6f6aa0b2f6aae34e6269d600340f5215d29c",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

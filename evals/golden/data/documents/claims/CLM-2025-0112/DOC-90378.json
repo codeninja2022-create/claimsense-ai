@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90378",
+  "claim_id": "CLM-2025-0112",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0112, policy POL-GLD-00112, incident 2024-03-09.",
+    "The incident is recorded as Garage fire: Fire in a garage. The repair estimate is missing. Damage described: Garage fire damage to the body.",
+    "The repair estimate is USD 4584."
+  ],
+  "content_sha256": "70f8abf0ea7a3a3fe30528017cf2b73c71beb1a63945f6a7711ffa74956de7cf",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

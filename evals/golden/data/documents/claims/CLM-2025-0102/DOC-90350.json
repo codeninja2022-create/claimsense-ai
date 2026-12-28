@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90350",
+  "claim_id": "CLM-2025-0102",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0102, policy POL-GLD-00102, incident 2024-04-09.",
+    "The incident is recorded as Flood damage: Vehicle parked in a low lot during a flash flood. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "106cd657340199c61e13588f154b4a7e60df9840e88abbf827f3d76a1f1a394d",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

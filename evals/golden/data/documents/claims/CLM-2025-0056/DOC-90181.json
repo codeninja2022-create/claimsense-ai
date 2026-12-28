@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90181",
+  "claim_id": "CLM-2025-0056",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0056, policy POL-GLD-00056, incident 2023-07-27.",
+    "The incident is recorded as Carjacking: Carjacking reported at a gas station. Damage described: Vehicle recovered with front damage.",
+    "The repair estimate is USD 8160."
+  ],
+  "content_sha256": "2ae5362d5006df3120c48a8517e76bfc2af62bf3acd3f87ff3673b11e45d291e",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

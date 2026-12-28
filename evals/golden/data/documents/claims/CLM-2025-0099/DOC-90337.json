@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90337",
+  "claim_id": "CLM-2025-0099",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0099, policy POL-GLD-00099, incident 2024-04-09.",
+    "The incident is recorded as T-bone collision: T-bone collision at an intersection. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 15120."
+  ],
+  "content_sha256": "11f78f6db4116e5c9d012e069b00e24fbdcb93b93c10200524f7ca27de7b106d",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

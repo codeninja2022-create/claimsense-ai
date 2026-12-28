@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-90199",
+  "claim_id": "CLM-2025-0062",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2025-0062, policy POL-GLD-00062, incident 2024-04-09.",
+    "The incident is recorded as Rear-end collision: Rear-ended in traffic. The claim form reports an injury. Damage described: Rear bumper.",
+    "Medical record: an injury evaluation and treatment information are present.",
+    "The examining physician found no injury."
+  ],
+  "content_sha256": "16a527a232b5a2dd9e576d048321dff2d516a9af64bba270a957439bfd2c787d",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

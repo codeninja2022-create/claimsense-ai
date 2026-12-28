@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90102",
+  "claim_id": "CLM-2025-0032",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0032, policy POL-GLD-00032, incident 2024-09-09.",
+    "The incident is recorded as Hail damage: Hail damage one day after the policy ended. A weather service report confirms the storm date. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 4584."
+  ],
+  "content_sha256": "3f331d8719f5c2933032d37c5814adc968127ccc108834754c4c1c01e85e063f",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

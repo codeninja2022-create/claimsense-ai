@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90197",
+  "claim_id": "CLM-2025-0062",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0062, policy POL-GLD-00062, incident 2024-04-09.",
+    "The incident is recorded as Rear-end collision: Rear-ended in traffic. The claim form reports an injury. Damage described: Rear bumper.",
+    "The repair estimate is USD 2016."
+  ],
+  "content_sha256": "c4eb14a37d8cac04e0ba96e855925421fb750a33f50626b5b487f26a739e0fa7",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

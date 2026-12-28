@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90329",
+  "claim_id": "CLM-2025-0097",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0097, policy POL-GLD-00097, incident 2023-08-03.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Documented in the estimate.",
+    "The claimant reports neck pain that began three days after the loss."
+  ],
+  "content_sha256": "f7b27a2b9a51ea8abbb183ab9532636d1cac4a5af2878c872f49d635db9cecaa",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

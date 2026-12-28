@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90322",
+  "claim_id": "CLM-2025-0095",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0095, policy POL-GLD-00095, incident 2023-08-03.",
+    "The incident is recorded as Collision with pedestrian: Vehicle struck a person at a crossing. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 3480."
+  ],
+  "content_sha256": "af4b763a2301a33583373531ec97a0d504581f2b4ca1df4f8e155c622c8ee0bb",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

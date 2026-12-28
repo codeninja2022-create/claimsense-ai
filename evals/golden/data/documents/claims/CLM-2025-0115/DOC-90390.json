@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90390",
+  "claim_id": "CLM-2025-0115",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2025-0115, policy POL-GLD-00115, incident 2024-02-16.",
+    "The incident is recorded as Frontal collision: Documented in the claim file. Damage described: Documented in the estimate.",
+    "Medical record: an injury evaluation and treatment information are present."
+  ],
+  "content_sha256": "3ea93af16a63aec5666d93253174393a0c1693af4f066f9dbd44144e1e4ab5ae",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

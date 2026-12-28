@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90113",
+  "claim_id": "CLM-2025-0035",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0035, policy POL-GLD-00035, incident 2023-09-30.",
+    "The incident is recorded as Flood damage: Flood damage on a policy that carries collision only. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 3120."
+  ],
+  "content_sha256": "35da7bbb0df49ba884dd569bd8fd75b6118e71a800867b81602cfea0bc267308",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

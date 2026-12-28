@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-90190",
+  "claim_id": "CLM-2025-0059",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0059, policy POL-GLD-00059, incident 2022-08-01.",
+    "The incident is recorded as Rear-end collision: Rear-ended in traffic. Damage described: Rear bumper.",
+    "The repair estimate is USD 4020.",
+    "Prepared by Lone Star Collision. The damage description is word for word the same as the earlier claim on this vehicle."
+  ],
+  "content_sha256": "e03a9d9434e66fc5250980975b12cd43c8ec4a40d7f73d01239a5d5ffdf19228",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

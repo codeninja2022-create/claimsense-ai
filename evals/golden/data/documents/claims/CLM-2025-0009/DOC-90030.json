@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90030",
+  "claim_id": "CLM-2025-0009",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0009, policy POL-GLD-00009, incident 2023-10-06.",
+    "The incident is recorded as Theft recovery: Vehicle stolen and recovered within 24 hours. A police report is on file. Damage described: Ignition column and one door lock.",
+    "The repair estimate is USD 3300."
+  ],
+  "content_sha256": "938d7baaba5d800896003bbe8b7b644c1e6a6f74a3dee39436a629024712d03c",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

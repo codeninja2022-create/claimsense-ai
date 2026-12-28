@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90046",
+  "claim_id": "CLM-2025-0014",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0014, policy POL-GLD-00014, incident 2023-07-29.",
+    "The incident is recorded as Pothole damage: Pothole blowout on a city street. Damage described: Front tire, wheel and suspension arm.",
+    "The repair estimate is USD 3840."
+  ],
+  "content_sha256": "4a966bd010f73acf94c1a2c8b178a381f503555e6a3e07bf5a14a10b9e14f9fa",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90156",
+  "claim_id": "CLM-2025-0048",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0048, policy POL-GLD-00048, incident 2024-02-26.",
+    "The incident is recorded as Wind damage: The car was hit by a shopping cart carried by the wind. Damage described: Driver-side door.",
+    "The repair estimate is USD 4200."
+  ],
+  "content_sha256": "2aa9215064eeabd75ba1011d0c4ed14ba56c02b22b4c078f211fa8a5f58cd507",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

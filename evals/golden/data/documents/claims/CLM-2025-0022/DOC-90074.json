@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90074",
+  "claim_id": "CLM-2025-0022",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0022, policy POL-GLD-00022, incident 2023-10-09.",
+    "The incident is recorded as Low-speed collision: Fender-bender on the first day of the policy. Damage described: Front bumper cover.",
+    "The repair estimate is USD 2016."
+  ],
+  "content_sha256": "7e4f372af7a087aa5770fb23ad4547571323af13836b0cd4d35a04e32a43b2d4",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

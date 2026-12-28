@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90360",
+  "claim_id": "CLM-2025-0105",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0105, policy POL-GLD-00105, incident 2024-04-09.",
+    "The incident is recorded as T-bone collision: T-bone collision at an intersection. No structural damage. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "7c1bb56904d8fca266b2ae624f73c53aab27efeb99ac9159383066b28ad59ab3",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90144",
+  "claim_id": "CLM-2025-0045",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0045, policy POL-GLD-00045, incident 2023-10-06.",
+    "The incident is recorded as Theft recovery: The stolen car was crashed by the thief before recovery. Damage described: Front end."
+  ],
+  "content_sha256": "f0d46689d3bfbaf0857ab5afaf2f1097cb031b7dc05c50f974adc31633ea1683",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

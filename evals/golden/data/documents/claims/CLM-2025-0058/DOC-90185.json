@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90185",
+  "claim_id": "CLM-2025-0058",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0058, policy POL-GLD-00058, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hail damage to the vehicle. Damage described: One dented panel.",
+    "The repair estimate is USD 4584."
+  ],
+  "content_sha256": "4a2dae7f27779f22d7dcf1928e5fcaaee4ce76969bab639b453223a2d29b35ac",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

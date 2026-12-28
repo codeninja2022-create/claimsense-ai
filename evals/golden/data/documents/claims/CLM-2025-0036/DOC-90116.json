@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90116",
+  "claim_id": "CLM-2025-0036",
+  "document_type": "POLICE_REPORT",
+  "pages": [
+    "POLICE_REPORT for claim CLM-2025-0036, policy POL-GLD-00036, incident 2023-10-06.",
+    "The incident is recorded as Theft recovery: Vehicle stolen and recovered, on a policy that carries collision only. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 3300."
+  ],
+  "content_sha256": "c6d926e49090fb152cdf5b7c809d3d27805dcb99bb5aad9b284530881982a293",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

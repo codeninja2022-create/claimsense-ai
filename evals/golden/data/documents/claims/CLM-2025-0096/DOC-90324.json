@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90324",
+  "claim_id": "CLM-2025-0096",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0096, policy POL-GLD-00096, incident 2023-08-03.",
+    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "f277e6b9f87657d6a6558ebdca63f4c623094ad93df53651c96747d535faaaf7",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

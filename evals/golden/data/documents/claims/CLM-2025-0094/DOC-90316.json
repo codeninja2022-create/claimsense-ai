@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90316",
+  "claim_id": "CLM-2025-0094",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2025-0094, policy POL-GLD-00094, incident 2023-08-03.",
+    "The incident is recorded as Side-swipe: Passenger injured in a side-swipe; the driver was not. Damage described: Documented in the estimate.",
+    "Medical record: an injury evaluation and treatment information are present."
+  ],
+  "content_sha256": "007c13b04e1feb2548a88dd042e6280fd62ef6bf345b98db600aafd3185d64b3",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90148",
+  "claim_id": "CLM-2025-0046",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0046, policy POL-GLD-00046, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: A vandal pushed the car into a pole. Damage described: Rear quarter panel."
+  ],
+  "content_sha256": "2fa8c04c20e7b0f53451fac45a16c8f6db962e78463457e5495e314581f24ca8",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

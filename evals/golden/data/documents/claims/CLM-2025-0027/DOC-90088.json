@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90088",
+  "claim_id": "CLM-2025-0027",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0027, policy POL-GLD-00027, incident 2023-09-29.",
+    "The incident is recorded as Low-speed collision: Loss happened before the policy existed. The claim was filed after purchase. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "818e006edd967ca54f0a7d7ce2a70e7c1000ac53ab90450b0db5673be9a51fcf",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

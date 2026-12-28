@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90013",
+  "claim_id": "CLM-2025-0004",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0004, policy POL-GLD-00004, incident 2024-02-16.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a stop light. The other driver was cited. Damage described: Rear bumper and trunk lid.",
+    "The repair estimate is USD 5040."
+  ],
+  "content_sha256": "82d6bff7ca7483fc97a87e78611748e957a2a7503e4fc39b601cd737ad537e7e",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

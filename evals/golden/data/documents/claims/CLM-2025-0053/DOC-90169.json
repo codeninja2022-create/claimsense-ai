@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-90169",
+  "claim_id": "CLM-2025-0053",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0053, policy POL-GLD-00053, incident 2023-11-22.",
+    "The incident is recorded as Side-swipe: Side-swipe in traffic. Damage described: Passenger-side doors.",
+    "The repair estimate is USD 3420.",
+    "Photo metadata: images captured on 2023-11-08."
+  ],
+  "content_sha256": "2857059fd2460a560a934f7b41d6cea266792089444fa02ff098fd2362860ee5",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

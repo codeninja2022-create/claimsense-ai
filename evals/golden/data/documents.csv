@@ -1,0 +1,416 @@
+document_id,claim_id,document_type,description,upload_date,page_count,ocr_status,uploaded_by
+DOC-90001,CLM-2025-0001,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90002,CLM-2025-0001,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90003,CLM-2025-0001,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90004,CLM-2025-0001,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,3,Completed,alice
+DOC-90005,CLM-2025-0002,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90006,CLM-2025-0002,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90007,CLM-2025-0002,POLICE_REPORT,Police report,2023-11-22,3,Completed,alice
+DOC-90008,CLM-2025-0002,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90009,CLM-2025-0003,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90010,CLM-2025-0003,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90011,CLM-2025-0003,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90012,CLM-2025-0003,WITNESS_STATEMENT,Written statement from third-party witness,2023-11-22,2,Completed,alice
+DOC-90013,CLM-2025-0004,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90014,CLM-2025-0004,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90015,CLM-2025-0004,POLICE_REPORT,Police report,2024-02-16,3,Completed,alice
+DOC-90016,CLM-2025-0004,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90017,CLM-2025-0005,DAMAGE_PHOTOS,Damage photographs,2024-03-09,3,Completed,david
+DOC-90018,CLM-2025-0005,FNOL_FORM,First Notice of Loss — claimant intake form,2024-03-09,2,Completed,david
+DOC-90019,CLM-2025-0005,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-03-09,3,Completed,david
+DOC-90020,CLM-2025-0006,DAMAGE_PHOTOS,Damage photographs,2023-10-15,3,Completed,david
+DOC-90021,CLM-2025-0006,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-15,2,Completed,david
+DOC-90022,CLM-2025-0006,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-15,3,Completed,david
+DOC-90023,CLM-2025-0007,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90024,CLM-2025-0007,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90025,CLM-2025-0007,POLICE_REPORT,Police report,2023-09-07,3,Completed,alice
+DOC-90026,CLM-2025-0007,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90027,CLM-2025-0008,DAMAGE_PHOTOS,Damage photographs,2023-09-30,3,Completed,david
+DOC-90028,CLM-2025-0008,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-30,2,Completed,david
+DOC-90029,CLM-2025-0008,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-30,3,Completed,david
+DOC-90030,CLM-2025-0009,DAMAGE_PHOTOS,Damage photographs,2023-10-06,3,Completed,carol
+DOC-90031,CLM-2025-0009,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-06,2,Completed,carol
+DOC-90032,CLM-2025-0009,POLICE_REPORT,Police report,2023-10-06,3,Completed,carol
+DOC-90033,CLM-2025-0009,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-06,3,Completed,carol
+DOC-90034,CLM-2025-0010,DAMAGE_PHOTOS,Damage photographs,2023-10-25,3,Completed,david
+DOC-90035,CLM-2025-0010,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-25,2,Completed,david
+DOC-90036,CLM-2025-0010,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-25,3,Completed,david
+DOC-90037,CLM-2025-0011,DAMAGE_PHOTOS,Damage photographs,2024-02-26,3,Completed,alice
+DOC-90038,CLM-2025-0011,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-26,2,Completed,alice
+DOC-90039,CLM-2025-0011,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-26,3,Completed,alice
+DOC-90040,CLM-2025-0012,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,alice
+DOC-90041,CLM-2025-0012,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,alice
+DOC-90042,CLM-2025-0012,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,alice
+DOC-90043,CLM-2025-0013,DAMAGE_PHOTOS,Damage photographs,2022-08-01,3,Completed,david
+DOC-90044,CLM-2025-0013,FNOL_FORM,First Notice of Loss — claimant intake form,2022-08-01,2,Completed,david
+DOC-90045,CLM-2025-0013,REPAIR_ESTIMATE,Repair estimate from the body shop,2022-08-01,3,Completed,david
+DOC-90046,CLM-2025-0014,DAMAGE_PHOTOS,Damage photographs,2023-07-29,3,Completed,david
+DOC-90047,CLM-2025-0014,FNOL_FORM,First Notice of Loss — claimant intake form,2023-07-29,2,Completed,david
+DOC-90048,CLM-2025-0014,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-07-29,3,Completed,david
+DOC-90049,CLM-2025-0015,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90050,CLM-2025-0015,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90051,CLM-2025-0015,POLICE_REPORT,Police report,2023-11-22,3,Completed,alice
+DOC-90052,CLM-2025-0015,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90053,CLM-2025-0016,DAMAGE_PHOTOS,Damage photographs,2023-10-25,3,Completed,david
+DOC-90054,CLM-2025-0016,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-25,2,Completed,david
+DOC-90055,CLM-2025-0016,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-25,3,Completed,david
+DOC-90056,CLM-2025-0017,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90057,CLM-2025-0017,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90058,CLM-2025-0017,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90059,CLM-2025-0018,DAMAGE_PHOTOS,Damage photographs,2024-03-09,3,Completed,david
+DOC-90060,CLM-2025-0018,FNOL_FORM,First Notice of Loss — claimant intake form,2024-03-09,2,Completed,david
+DOC-90061,CLM-2025-0018,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-03-09,3,Completed,david
+DOC-90062,CLM-2025-0019,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90063,CLM-2025-0019,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90064,CLM-2025-0019,POLICE_REPORT,Police report,2023-09-07,3,Completed,alice
+DOC-90065,CLM-2025-0019,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90066,CLM-2025-0020,DAMAGE_PHOTOS,Damage photographs,2024-04-05,3,Completed,alice
+DOC-90067,CLM-2025-0020,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-05,2,Completed,alice
+DOC-90068,CLM-2025-0020,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-05,3,Completed,alice
+DOC-90069,CLM-2025-0021,DAMAGE_PHOTOS,Damage photographs,2024-02-26,3,Completed,alice
+DOC-90070,CLM-2025-0021,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-26,2,Completed,alice
+DOC-90071,CLM-2025-0021,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-26,3,Completed,alice
+DOC-90072,CLM-2025-0022,DAMAGE_PHOTOS,Damage photographs,2023-10-09,3,Completed,alice
+DOC-90073,CLM-2025-0022,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-09,2,Completed,alice
+DOC-90074,CLM-2025-0022,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-09,3,Completed,alice
+DOC-90075,CLM-2025-0023,DAMAGE_PHOTOS,Damage photographs,2024-01-29,3,Completed,david
+DOC-90076,CLM-2025-0023,FNOL_FORM,First Notice of Loss — claimant intake form,2024-01-29,2,Completed,david
+DOC-90077,CLM-2025-0023,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-01-29,3,Completed,david
+DOC-90078,CLM-2025-0024,DAMAGE_PHOTOS,Damage photographs,2022-01-01,3,Completed,david
+DOC-90079,CLM-2025-0024,FNOL_FORM,First Notice of Loss — claimant intake form,2022-01-01,2,Completed,david
+DOC-90080,CLM-2025-0024,REPAIR_ESTIMATE,Repair estimate from the body shop,2022-01-01,3,Completed,david
+DOC-90081,CLM-2025-0025,DAMAGE_PHOTOS,Damage photographs,2025-02-13,3,Completed,alice
+DOC-90082,CLM-2025-0025,FNOL_FORM,First Notice of Loss — claimant intake form,2025-02-13,2,Completed,alice
+DOC-90083,CLM-2025-0025,REPAIR_ESTIMATE,Repair estimate from the body shop,2025-02-13,3,Completed,alice
+DOC-90084,CLM-2025-0026,DAMAGE_PHOTOS,Damage photographs,2024-05-25,3,Completed,alice
+DOC-90085,CLM-2025-0026,FNOL_FORM,First Notice of Loss — claimant intake form,2024-05-25,3,Completed,alice
+DOC-90086,CLM-2025-0026,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-05-25,3,Completed,alice
+DOC-90087,CLM-2025-0027,DAMAGE_PHOTOS,Damage photographs,2023-09-29,3,Completed,alice
+DOC-90088,CLM-2025-0027,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-29,2,Completed,alice
+DOC-90089,CLM-2025-0027,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-29,3,Completed,alice
+DOC-90090,CLM-2025-0028,DAMAGE_PHOTOS,Damage photographs,2024-08-28,3,Completed,alice
+DOC-90091,CLM-2025-0028,FNOL_FORM,First Notice of Loss — claimant intake form,2024-08-28,2,Completed,alice
+DOC-90092,CLM-2025-0028,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-08-28,3,Completed,alice
+DOC-90093,CLM-2025-0029,DAMAGE_PHOTOS,Damage photographs,2024-05-02,3,Completed,david
+DOC-90094,CLM-2025-0029,FNOL_FORM,First Notice of Loss — claimant intake form,2024-05-02,2,Completed,david
+DOC-90095,CLM-2025-0029,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-05-02,3,Completed,david
+DOC-90096,CLM-2025-0030,DAMAGE_PHOTOS,Damage photographs,2024-07-14,3,Completed,david
+DOC-90097,CLM-2025-0030,FNOL_FORM,First Notice of Loss — claimant intake form,2024-07-14,2,Completed,david
+DOC-90098,CLM-2025-0030,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-07-14,3,Completed,david
+DOC-90099,CLM-2025-0031,DAMAGE_PHOTOS,Damage photographs,2024-04-26,3,Completed,alice
+DOC-90100,CLM-2025-0031,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-26,2,Completed,alice
+DOC-90101,CLM-2025-0031,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-26,3,Completed,alice
+DOC-90102,CLM-2025-0032,DAMAGE_PHOTOS,Damage photographs,2024-09-09,3,Completed,david
+DOC-90103,CLM-2025-0032,FNOL_FORM,First Notice of Loss — claimant intake form,2024-09-09,2,Completed,david
+DOC-90104,CLM-2025-0032,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-09-09,3,Completed,david
+DOC-90105,CLM-2025-0033,DAMAGE_PHOTOS,Damage photographs,2024-01-28,3,Completed,david
+DOC-90106,CLM-2025-0033,FNOL_FORM,First Notice of Loss — claimant intake form,2024-01-28,2,Completed,david
+DOC-90107,CLM-2025-0033,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-01-28,3,Completed,david
+DOC-90108,CLM-2025-0034,DAMAGE_PHOTOS,Damage photographs,2024-03-09,3,Completed,david
+DOC-90109,CLM-2025-0034,FNOL_FORM,First Notice of Loss — claimant intake form,2024-03-09,2,Completed,david
+DOC-90110,CLM-2025-0034,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-03-09,3,Completed,david
+DOC-90111,CLM-2025-0035,DAMAGE_PHOTOS,Damage photographs,2023-09-30,3,Completed,david
+DOC-90112,CLM-2025-0035,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-30,2,Completed,david
+DOC-90113,CLM-2025-0035,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-30,3,Completed,david
+DOC-90114,CLM-2025-0036,DAMAGE_PHOTOS,Damage photographs,2023-10-06,3,Completed,carol
+DOC-90115,CLM-2025-0036,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-06,2,Completed,carol
+DOC-90116,CLM-2025-0036,POLICE_REPORT,Police report,2023-10-06,3,Completed,carol
+DOC-90117,CLM-2025-0036,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-06,3,Completed,carol
+DOC-90118,CLM-2025-0037,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90119,CLM-2025-0037,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90120,CLM-2025-0037,POLICE_REPORT,Police report,2023-09-07,3,Completed,alice
+DOC-90121,CLM-2025-0037,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90122,CLM-2025-0038,DAMAGE_PHOTOS,Damage photographs,2024-03-09,3,Completed,bob
+DOC-90123,CLM-2025-0038,FNOL_FORM,First Notice of Loss — claimant intake form,2024-03-09,2,Completed,bob
+DOC-90124,CLM-2025-0038,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-03-09,3,Completed,bob
+DOC-90125,CLM-2025-0039,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90126,CLM-2025-0039,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90127,CLM-2025-0039,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90128,CLM-2025-0040,DAMAGE_PHOTOS,Damage photographs,2022-08-01,3,Completed,david
+DOC-90129,CLM-2025-0040,FNOL_FORM,First Notice of Loss — claimant intake form,2022-08-01,2,Completed,david
+DOC-90130,CLM-2025-0040,REPAIR_ESTIMATE,Repair estimate from the body shop,2022-08-01,3,Completed,david
+DOC-90131,CLM-2025-0041,DAMAGE_PHOTOS,Damage photographs,2023-10-15,3,Completed,david
+DOC-90132,CLM-2025-0041,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-15,2,Completed,david
+DOC-90133,CLM-2025-0041,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-15,3,Completed,david
+DOC-90134,CLM-2025-0042,DAMAGE_PHOTOS,Damage photographs,2023-10-25,3,Completed,david
+DOC-90135,CLM-2025-0042,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-25,2,Completed,david
+DOC-90136,CLM-2025-0042,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-25,3,Completed,david
+DOC-90137,CLM-2025-0043,DAMAGE_PHOTOS,Damage photographs,2023-09-30,3,Completed,david
+DOC-90138,CLM-2025-0043,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-30,2,Completed,david
+DOC-90139,CLM-2025-0043,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-30,3,Completed,david
+DOC-90140,CLM-2025-0044,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90141,CLM-2025-0044,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90142,CLM-2025-0044,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90143,CLM-2025-0045,DAMAGE_PHOTOS,Damage photographs,2023-10-06,3,Completed,carol
+DOC-90144,CLM-2025-0045,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-06,2,Completed,carol
+DOC-90145,CLM-2025-0045,POLICE_REPORT,Police report,2023-10-06,3,Completed,carol
+DOC-90146,CLM-2025-0045,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-06,3,Completed,carol
+DOC-90147,CLM-2025-0046,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90148,CLM-2025-0046,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90149,CLM-2025-0046,POLICE_REPORT,Police report,2023-09-07,3,Completed,alice
+DOC-90150,CLM-2025-0046,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90151,CLM-2025-0047,DAMAGE_PHOTOS,Damage photographs,2023-07-29,3,Completed,david
+DOC-90152,CLM-2025-0047,FNOL_FORM,First Notice of Loss — claimant intake form,2023-07-29,2,Completed,david
+DOC-90153,CLM-2025-0047,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-07-29,3,Completed,david
+DOC-90154,CLM-2025-0048,DAMAGE_PHOTOS,Damage photographs,2024-02-26,3,Completed,alice
+DOC-90155,CLM-2025-0048,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-26,2,Completed,alice
+DOC-90156,CLM-2025-0048,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-26,3,Completed,alice
+DOC-90157,CLM-2025-0049,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,alice
+DOC-90158,CLM-2025-0049,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,alice
+DOC-90159,CLM-2025-0049,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,alice
+DOC-90160,CLM-2025-0050,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90161,CLM-2025-0050,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90162,CLM-2025-0050,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,4,Completed,alice
+DOC-90163,CLM-2025-0051,DAMAGE_PHOTOS,Damage photographs,2024-02-26,3,Completed,alice
+DOC-90164,CLM-2025-0051,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-26,2,Completed,alice
+DOC-90165,CLM-2025-0051,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-26,4,Completed,alice
+DOC-90166,CLM-2025-0052,DAMAGE_PHOTOS,Damage photographs,2023-10-06,3,Completed,carol
+DOC-90167,CLM-2025-0052,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-06,2,Completed,carol
+DOC-90168,CLM-2025-0052,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-06,4,Completed,carol
+DOC-90169,CLM-2025-0053,DAMAGE_PHOTOS,Damage photographs,2023-11-22,4,Completed,alice
+DOC-90170,CLM-2025-0053,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90171,CLM-2025-0053,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90172,CLM-2025-0054,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90173,CLM-2025-0054,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90174,CLM-2025-0054,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,4,Completed,alice
+DOC-90175,CLM-2025-0055,DAMAGE_PHOTOS,Damage photographs,2023-01-31,3,Completed,carol
+DOC-90176,CLM-2025-0055,FNOL_FORM,First Notice of Loss — claimant intake form,2023-01-31,3,Completed,carol
+DOC-90177,CLM-2025-0055,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-01-31,3,Completed,carol
+DOC-90178,CLM-2025-0056,DAMAGE_PHOTOS,Damage photographs,2023-07-27,3,Completed,carol
+DOC-90179,CLM-2025-0056,FNOL_FORM,First Notice of Loss — claimant intake form,2023-07-27,3,Completed,carol
+DOC-90180,CLM-2025-0056,POLICE_REPORT,Police report,2023-07-27,4,Completed,carol
+DOC-90181,CLM-2025-0056,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-07-27,3,Completed,carol
+DOC-90182,CLM-2025-0057,DAMAGE_PHOTOS,Damage photographs,2023-09-30,4,Completed,david
+DOC-90183,CLM-2025-0057,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-30,2,Completed,david
+DOC-90184,CLM-2025-0057,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-30,3,Completed,david
+DOC-90185,CLM-2025-0058,DAMAGE_PHOTOS,Damage photographs,2024-03-09,3,Completed,david
+DOC-90186,CLM-2025-0058,FNOL_FORM,First Notice of Loss — claimant intake form,2024-03-09,2,Completed,david
+DOC-90187,CLM-2025-0058,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-03-09,4,Completed,david
+DOC-90188,CLM-2025-0059,DAMAGE_PHOTOS,Damage photographs,2022-08-01,3,Completed,david
+DOC-90189,CLM-2025-0059,FNOL_FORM,First Notice of Loss — claimant intake form,2022-08-01,2,Completed,david
+DOC-90190,CLM-2025-0059,REPAIR_ESTIMATE,Repair estimate from the body shop,2022-08-01,4,Completed,david
+DOC-90191,CLM-2025-0060,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90192,CLM-2025-0060,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90193,CLM-2025-0060,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,4,Completed,alice
+DOC-90194,CLM-2025-0061,DAMAGE_PHOTOS,Damage photographs,2023-10-15,3,Completed,david
+DOC-90195,CLM-2025-0061,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-15,2,Completed,david
+DOC-90196,CLM-2025-0061,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-15,3,Completed,david
+DOC-90197,CLM-2025-0062,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,alice
+DOC-90198,CLM-2025-0062,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,alice
+DOC-90199,CLM-2025-0062,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2024-04-09,4,Completed,alice
+DOC-90200,CLM-2025-0062,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,alice
+DOC-90201,CLM-2025-0063,DAMAGE_PHOTOS,Damage photographs,2024-02-26,3,Completed,alice
+DOC-90202,CLM-2025-0063,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-26,2,Completed,alice
+DOC-90203,CLM-2025-0063,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-26,4,Completed,alice
+DOC-90204,CLM-2025-0064,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90205,CLM-2025-0064,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90206,CLM-2025-0064,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90207,CLM-2025-0064,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90208,CLM-2025-0065,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90209,CLM-2025-0065,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90210,CLM-2025-0065,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90211,CLM-2025-0065,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90212,CLM-2025-0066,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90213,CLM-2025-0066,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90214,CLM-2025-0066,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90215,CLM-2025-0066,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90216,CLM-2025-0067,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90217,CLM-2025-0067,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90218,CLM-2025-0067,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90219,CLM-2025-0067,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90220,CLM-2025-0068,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90221,CLM-2025-0068,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90222,CLM-2025-0068,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90223,CLM-2025-0068,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90224,CLM-2025-0069,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90225,CLM-2025-0069,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90226,CLM-2025-0069,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90227,CLM-2025-0069,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90228,CLM-2025-0070,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90229,CLM-2025-0070,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90230,CLM-2025-0070,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90231,CLM-2025-0070,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90232,CLM-2025-0071,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90233,CLM-2025-0071,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90234,CLM-2025-0071,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90235,CLM-2025-0071,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90236,CLM-2025-0072,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90237,CLM-2025-0072,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90238,CLM-2025-0072,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90239,CLM-2025-0072,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,5,Completed,alice
+DOC-90240,CLM-2025-0073,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90241,CLM-2025-0073,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90242,CLM-2025-0073,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90243,CLM-2025-0073,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90244,CLM-2025-0074,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90245,CLM-2025-0074,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90246,CLM-2025-0074,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90247,CLM-2025-0074,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90248,CLM-2025-0075,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90249,CLM-2025-0075,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90250,CLM-2025-0075,POLICE_REPORT,Police report,2024-02-14,4,Completed,alice
+DOC-90251,CLM-2025-0075,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,3,Completed,alice
+DOC-90252,CLM-2025-0076,DAMAGE_PHOTOS,Damage photographs,2024-02-14,4,Completed,alice
+DOC-90253,CLM-2025-0076,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90254,CLM-2025-0076,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90255,CLM-2025-0076,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,3,Completed,alice
+DOC-90256,CLM-2025-0077,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90257,CLM-2025-0077,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90258,CLM-2025-0077,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90259,CLM-2025-0077,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90260,CLM-2025-0078,DAMAGE_PHOTOS,Damage photographs,2024-02-14,3,Completed,alice
+DOC-90261,CLM-2025-0078,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-14,2,Completed,alice
+DOC-90262,CLM-2025-0078,POLICE_REPORT,Police report,2024-02-14,3,Completed,alice
+DOC-90263,CLM-2025-0078,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-14,4,Completed,alice
+DOC-90264,CLM-2025-0079,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90265,CLM-2025-0079,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,3,Completed,alice
+DOC-90266,CLM-2025-0079,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90267,CLM-2025-0080,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90268,CLM-2025-0080,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90269,CLM-2025-0080,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90270,CLM-2025-0081,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90271,CLM-2025-0081,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90272,CLM-2025-0081,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90273,CLM-2025-0082,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90274,CLM-2025-0082,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90275,CLM-2025-0082,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90276,CLM-2025-0083,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90277,CLM-2025-0083,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,3,Completed,alice
+DOC-90278,CLM-2025-0083,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90279,CLM-2025-0084,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90280,CLM-2025-0084,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90281,CLM-2025-0084,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90282,CLM-2025-0085,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90283,CLM-2025-0085,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90284,CLM-2025-0085,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90285,CLM-2025-0086,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90286,CLM-2025-0086,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90287,CLM-2025-0086,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90288,CLM-2025-0087,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90289,CLM-2025-0087,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90290,CLM-2025-0087,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90291,CLM-2025-0088,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90292,CLM-2025-0088,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90293,CLM-2025-0088,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90294,CLM-2025-0089,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90295,CLM-2025-0089,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,3,Completed,alice
+DOC-90296,CLM-2025-0089,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,3,Completed,alice
+DOC-90297,CLM-2025-0090,DAMAGE_PHOTOS,Damage photographs,2023-11-22,3,Completed,alice
+DOC-90298,CLM-2025-0090,FNOL_FORM,First Notice of Loss — claimant intake form,2023-11-22,2,Completed,alice
+DOC-90299,CLM-2025-0090,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-11-22,4,Completed,alice
+DOC-90300,CLM-2025-0091,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90301,CLM-2025-0091,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,2,Completed,bob
+DOC-90302,CLM-2025-0091,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2023-08-03,3,Completed,bob
+DOC-90303,CLM-2025-0091,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90304,CLM-2025-0091,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90305,CLM-2025-0092,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90306,CLM-2025-0092,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,3,Completed,bob
+DOC-90307,CLM-2025-0092,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90308,CLM-2025-0092,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90309,CLM-2025-0093,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90310,CLM-2025-0093,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,2,Completed,bob
+DOC-90311,CLM-2025-0093,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2023-08-03,3,Completed,bob
+DOC-90312,CLM-2025-0093,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90313,CLM-2025-0093,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90314,CLM-2025-0094,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90315,CLM-2025-0094,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,2,Completed,bob
+DOC-90316,CLM-2025-0094,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2023-08-03,3,Completed,bob
+DOC-90317,CLM-2025-0094,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90318,CLM-2025-0094,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90319,CLM-2025-0095,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90320,CLM-2025-0095,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,3,Completed,bob
+DOC-90321,CLM-2025-0095,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90322,CLM-2025-0095,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90323,CLM-2025-0096,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90324,CLM-2025-0096,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,2,Completed,bob
+DOC-90325,CLM-2025-0096,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2023-08-03,3,Completed,bob
+DOC-90326,CLM-2025-0096,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90327,CLM-2025-0096,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90328,CLM-2025-0097,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90329,CLM-2025-0097,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,3,Completed,bob
+DOC-90330,CLM-2025-0097,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90331,CLM-2025-0097,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90332,CLM-2025-0098,DAMAGE_PHOTOS,Damage photographs,2023-08-03,3,Completed,bob
+DOC-90333,CLM-2025-0098,FNOL_FORM,First Notice of Loss — claimant intake form,2023-08-03,2,Completed,bob
+DOC-90334,CLM-2025-0098,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2023-08-03,3,Completed,bob
+DOC-90335,CLM-2025-0098,POLICE_REPORT,Police report,2023-08-03,3,Completed,bob
+DOC-90336,CLM-2025-0098,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-08-03,3,Completed,bob
+DOC-90337,CLM-2025-0099,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,eve
+DOC-90338,CLM-2025-0099,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,eve
+DOC-90339,CLM-2025-0099,POLICE_REPORT,Police report,2024-04-09,3,Completed,eve
+DOC-90340,CLM-2025-0099,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,eve
+DOC-90341,CLM-2025-0100,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,eve
+DOC-90342,CLM-2025-0100,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,eve
+DOC-90343,CLM-2025-0100,POLICE_REPORT,Police report,2024-04-09,3,Completed,eve
+DOC-90344,CLM-2025-0100,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,eve
+DOC-90345,CLM-2025-0101,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,eve
+DOC-90346,CLM-2025-0101,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,eve
+DOC-90347,CLM-2025-0101,POLICE_REPORT,Police report,2024-04-09,3,Completed,eve
+DOC-90348,CLM-2025-0101,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,4,Completed,eve
+DOC-90349,CLM-2025-0102,DAMAGE_PHOTOS,Damage photographs,2024-04-09,4,Completed,eve
+DOC-90350,CLM-2025-0102,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,eve
+DOC-90351,CLM-2025-0102,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,eve
+DOC-90352,CLM-2025-0103,DAMAGE_PHOTOS,Damage photographs,2024-04-09,4,Completed,eve
+DOC-90353,CLM-2025-0103,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,eve
+DOC-90354,CLM-2025-0103,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,eve
+DOC-90355,CLM-2025-0104,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,eve
+DOC-90356,CLM-2025-0104,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,eve
+DOC-90357,CLM-2025-0104,POLICE_REPORT,Police report,2024-04-09,3,Completed,eve
+DOC-90358,CLM-2025-0104,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,eve
+DOC-90359,CLM-2025-0105,DAMAGE_PHOTOS,Damage photographs,2024-04-09,3,Completed,eve
+DOC-90360,CLM-2025-0105,FNOL_FORM,First Notice of Loss — claimant intake form,2024-04-09,2,Completed,eve
+DOC-90361,CLM-2025-0105,POLICE_REPORT,Police report,2024-04-09,3,Completed,eve
+DOC-90362,CLM-2025-0105,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-04-09,3,Completed,eve
+DOC-90363,CLM-2025-0106,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90364,CLM-2025-0106,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90365,CLM-2025-0106,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90366,CLM-2025-0107,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90367,CLM-2025-0107,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90368,CLM-2025-0107,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90369,CLM-2025-0108,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90370,CLM-2025-0108,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90371,CLM-2025-0109,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90372,CLM-2025-0109,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90373,CLM-2025-0110,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90374,CLM-2025-0110,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90375,CLM-2025-0111,DAMAGE_PHOTOS,Damage photographs,2023-09-07,3,Completed,alice
+DOC-90376,CLM-2025-0111,FNOL_FORM,First Notice of Loss — claimant intake form,2023-09-07,2,Completed,alice
+DOC-90377,CLM-2025-0111,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-09-07,3,Completed,alice
+DOC-90378,CLM-2025-0112,DAMAGE_PHOTOS,Damage photographs,2024-03-09,3,Completed,bob
+DOC-90379,CLM-2025-0112,FNOL_FORM,First Notice of Loss — claimant intake form,2024-03-09,2,Completed,bob
+DOC-90380,CLM-2025-0113,DAMAGE_PHOTOS,Damage photographs,2024-08-18,3,Completed,alice
+DOC-90381,CLM-2025-0113,FNOL_FORM,First Notice of Loss — claimant intake form,2024-08-18,2,Completed,alice
+DOC-90382,CLM-2025-0113,POLICE_REPORT,Police report,2024-08-18,3,Completed,alice
+DOC-90383,CLM-2025-0113,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-08-18,4,Completed,alice
+DOC-90384,CLM-2025-0114,DAMAGE_PHOTOS,Damage photographs,2024-08-18,3,Completed,alice
+DOC-90385,CLM-2025-0114,FNOL_FORM,First Notice of Loss — claimant intake form,2024-08-18,2,Completed,alice
+DOC-90386,CLM-2025-0114,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2024-08-18,3,Completed,alice
+DOC-90387,CLM-2025-0114,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-08-18,3,Completed,alice
+DOC-90388,CLM-2025-0115,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90389,CLM-2025-0115,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90390,CLM-2025-0115,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2024-02-16,3,Completed,alice
+DOC-90391,CLM-2025-0115,POLICE_REPORT,Police report,2024-02-16,3,Completed,alice
+DOC-90392,CLM-2025-0115,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90393,CLM-2025-0116,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90394,CLM-2025-0116,POLICE_REPORT,Police report,2024-02-16,3,Completed,alice
+DOC-90395,CLM-2025-0116,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90396,CLM-2025-0117,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90397,CLM-2025-0117,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90398,CLM-2025-0117,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2024-02-16,3,Completed,alice
+DOC-90399,CLM-2025-0117,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,4,Completed,alice
+DOC-90400,CLM-2025-0118,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90401,CLM-2025-0118,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90402,CLM-2025-0118,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90403,CLM-2025-0119,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90404,CLM-2025-0119,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90405,CLM-2025-0119,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90406,CLM-2025-0120,DAMAGE_PHOTOS,Damage photographs,2024-02-16,3,Completed,alice
+DOC-90407,CLM-2025-0120,FNOL_FORM,First Notice of Loss — claimant intake form,2024-02-16,2,Completed,alice
+DOC-90408,CLM-2025-0120,MEDICAL_REPORT,EMS or hospital discharge report for injury cases,2024-02-16,3,Completed,alice
+DOC-90409,CLM-2025-0120,REPAIR_ESTIMATE,Repair estimate from the body shop,2024-02-16,3,Completed,alice
+DOC-90410,CLM-2025-0121,DAMAGE_PHOTOS,Damage photographs,2023-10-25,3,Completed,david
+DOC-90411,CLM-2025-0121,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-25,2,Completed,david
+DOC-90412,CLM-2025-0121,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-25,3,Completed,david
+DOC-90413,CLM-2025-0122,DAMAGE_PHOTOS,Damage photographs,2023-10-25,3,Completed,david
+DOC-90414,CLM-2025-0122,FNOL_FORM,First Notice of Loss — claimant intake form,2023-10-25,2,Completed,david
+DOC-90415,CLM-2025-0122,REPAIR_ESTIMATE,Repair estimate from the body shop,2023-10-25,3,Completed,david

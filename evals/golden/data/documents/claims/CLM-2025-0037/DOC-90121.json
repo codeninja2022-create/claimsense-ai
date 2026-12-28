@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90121",
+  "claim_id": "CLM-2025-0037",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0037, policy POL-GLD-00037, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Vandalism on a policy that carries collision only. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 3720."
+  ],
+  "content_sha256": "00c5016ad1c02ad2575e0a607d29c81e8a6fc3395c7ae16ebaf02c7c4acb062d",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90395",
+  "claim_id": "CLM-2025-0116",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0116, policy POL-GLD-00116, incident 2024-02-16.",
+    "The incident is recorded as Frontal collision: Documented in the claim file. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 33600."
+  ],
+  "content_sha256": "861a67dbe741acb728ad4192fa883d82656ab1efc93beb9bc0cdc6d76dadb8d9",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

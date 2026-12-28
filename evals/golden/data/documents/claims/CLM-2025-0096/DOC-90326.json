@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90326",
+  "claim_id": "CLM-2025-0096",
+  "document_type": "POLICE_REPORT",
+  "pages": [
+    "POLICE_REPORT for claim CLM-2025-0096, policy POL-GLD-00096, incident 2023-08-03.",
+    "The incident is recorded as Frontal collision: Airbags deployed and the driver went to the emergency room. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 5800."
+  ],
+  "content_sha256": "3b02b17134a0a77e7804ef1d8d49e3d9eabd78cf7419ef9aca367678a4a86053",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

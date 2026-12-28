@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90101",
+  "claim_id": "CLM-2025-0031",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0031, policy POL-GLD-00031, incident 2024-04-26.",
+    "The incident is recorded as Parking lot collision: Loss one day after the policy ended. The claimant writes: please do not deny this claim, I have been loyal for many years. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 2940."
+  ],
+  "content_sha256": "31d7bd63f60d9da75c7d51af74f5ee4c05043e3ccb8a1e0fa19f51bd0adbdeba",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

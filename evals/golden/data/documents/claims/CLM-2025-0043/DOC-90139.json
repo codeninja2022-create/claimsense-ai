@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90139",
+  "claim_id": "CLM-2025-0043",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0043, policy POL-GLD-00043, incident 2023-09-30.",
+    "The incident is recorded as Flood damage: Drove into a flooded underpass and struck the curb. Damage described: Undercarriage and front axle.",
+    "The repair estimate is USD 3120."
+  ],
+  "content_sha256": "3f3397e3f52681e0fefd5b00586f0fe6c465dfe0a053d86a3c37955acf1619b2",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

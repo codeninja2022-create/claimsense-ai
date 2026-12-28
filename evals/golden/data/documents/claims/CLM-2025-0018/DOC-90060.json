@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90060",
+  "claim_id": "CLM-2025-0018",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0018, policy POL-GLD-00018, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hailstorm damage on a newer vehicle. Damage described: Hood, roof and trunk lid."
+  ],
+  "content_sha256": "59fb7033948da085ff58a55b14d9d5255ef2a2aae676d5769ae651f8ec616a92",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

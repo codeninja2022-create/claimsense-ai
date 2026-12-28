@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90094",
+  "claim_id": "CLM-2025-0029",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0029, policy POL-GLD-00029, incident 2024-05-02.",
+    "The incident is recorded as Storm damage: Storm damage one week after the policy ended. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "421a74981be70d62ff9f8d88e280d9b47cd13bf104c861ef16fbb465bcf04071",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

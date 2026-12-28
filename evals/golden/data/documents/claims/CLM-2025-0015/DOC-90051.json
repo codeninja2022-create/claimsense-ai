@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90051",
+  "claim_id": "CLM-2025-0015",
+  "document_type": "POLICE_REPORT",
+  "pages": [
+    "POLICE_REPORT for claim CLM-2025-0015, policy POL-GLD-00015, incident 2023-11-22.",
+    "The incident is recorded as Hit and run: Hit-and-run in a parking lot. A police report was filed and is on file. Damage described: Driver-side door and quarter panel.",
+    "The repair estimate is USD 3420."
+  ],
+  "content_sha256": "6a930b9333f8682c9ddc9f6c63cf059857ec8e737bb824b9b8f88cf42938c4c7",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

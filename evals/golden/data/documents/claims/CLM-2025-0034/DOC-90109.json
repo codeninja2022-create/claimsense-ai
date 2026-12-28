@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90109",
+  "claim_id": "CLM-2025-0034",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0034, policy POL-GLD-00034, incident 2024-03-09.",
+    "The incident is recorded as Hail damage: Hail damage to roof and hood on a policy that carries collision only. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "c57760f6b84bcf20d048a54d76ee16adb625f4a49f6206462f3b995862dcaa66",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

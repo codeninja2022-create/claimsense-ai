@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90386",
+  "claim_id": "CLM-2025-0114",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2025-0114, policy POL-GLD-00114, incident 2024-08-18.",
+    "The incident is recorded as Rear-end collision: Documented in the claim file. Damage described: Documented in the estimate.",
+    "Medical record: an injury evaluation and treatment information are present."
+  ],
+  "content_sha256": "37d40e98b03d97c1907d5ca1de57b057941649360846227e1b6ec57b3228ff9a",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

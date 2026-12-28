@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90385",
+  "claim_id": "CLM-2025-0114",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0114, policy POL-GLD-00114, incident 2024-08-18.",
+    "The incident is recorded as Rear-end collision: Documented in the claim file. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "2c7dc7645b50795aaab7b63600f30029fbc3e600fa30c6b1c053b22cad90991c",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

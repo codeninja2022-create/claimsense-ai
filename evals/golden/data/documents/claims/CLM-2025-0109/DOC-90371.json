@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90371",
+  "claim_id": "CLM-2025-0109",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0109, policy POL-GLD-00109, incident 2023-09-07.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. No photos are attached. Damage described: Rear bumper."
+  ],
+  "content_sha256": "89497b3bce899a87bdfa96eeebdfbae49f3f0928fe5a76bf9ea385235347ee95",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

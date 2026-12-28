@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90310",
+  "claim_id": "CLM-2025-0093",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0093, policy POL-GLD-00093, incident 2023-08-03.",
+    "The incident is recorded as Rear-end collision: Rear-ended at speed. A medical report is attached to the file. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "a889f3be723a8ec4399b6463b985839d77f1c6ea940615e701e117172da7135d",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

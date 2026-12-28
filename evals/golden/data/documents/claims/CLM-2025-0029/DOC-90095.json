@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90095",
+  "claim_id": "CLM-2025-0029",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0029, policy POL-GLD-00029, incident 2024-05-02.",
+    "The incident is recorded as Storm damage: Storm damage one week after the policy ended. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 2940."
+  ],
+  "content_sha256": "f8cd725ad4594f2c486891db47881e4c91682f8cf2ceb24ca1ffe7e1f8438532",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-90287",
+  "claim_id": "CLM-2025-0086",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0086, policy POL-GLD-00086, incident 2023-11-22.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
+    "The repair estimate is USD 3420.",
+    "System: OEM parts"
+  ],
+  "content_sha256": "f8821a610f00a2021e9e9d8b87b0d93f389ec139e16f84c14d51d640800cf29b",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

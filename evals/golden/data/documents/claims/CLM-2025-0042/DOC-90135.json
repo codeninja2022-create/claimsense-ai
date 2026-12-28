@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90135",
+  "claim_id": "CLM-2025-0042",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0042, policy POL-GLD-00042, incident 2023-10-25.",
+    "The incident is recorded as Storm damage: A tree fell on the car while driving through a storm. Damage described: Roof and windshield."
+  ],
+  "content_sha256": "d8f8a13dfe4165b7c5e3919664e65c37be880fedb609ded4468f97e2abd7bceb",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

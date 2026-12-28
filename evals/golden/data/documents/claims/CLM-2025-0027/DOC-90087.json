@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90087",
+  "claim_id": "CLM-2025-0027",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0027, policy POL-GLD-00027, incident 2023-09-29.",
+    "The incident is recorded as Low-speed collision: Loss happened before the policy existed. The claim was filed after purchase. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 2016."
+  ],
+  "content_sha256": "c7adedc8ed69ee9af764a0ce6b7579cea82e9d23deaeda899040be25eaea31a9",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

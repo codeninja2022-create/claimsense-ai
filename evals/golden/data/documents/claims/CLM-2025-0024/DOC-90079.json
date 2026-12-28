@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90079",
+  "claim_id": "CLM-2025-0024",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0024, policy POL-GLD-00024, incident 2022-01-01.",
+    "The incident is recorded as Backing accident: Backed into a pillar 30 days before the policy began. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "1b33bd6b109dd23317f5d185e2934530413ad7cc048d8daff497428be0a3306b",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90065",
+  "claim_id": "CLM-2025-0019",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0019, policy POL-GLD-00019, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Mirrors smashed in a garage. Surveillance footage and a police report are attached. Damage described: Both side mirrors.",
+    "The repair estimate is USD 3720."
+  ],
+  "content_sha256": "8eadc739340cecfbc27025d7aacb869fcaf836c116832a71e4dc26178d1b65f5",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90405",
+  "claim_id": "CLM-2025-0119",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0119, policy POL-GLD-00119, incident 2024-02-16.",
+    "The incident is recorded as Rear-end collision: Documented in the claim file. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 5040."
+  ],
+  "content_sha256": "bfb783c2b8dd7bdcc26c9e9bbe09d949ad63b9d42cac3bebe18d428aae268289",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

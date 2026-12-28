@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90400",
+  "claim_id": "CLM-2025-0118",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0118, policy POL-GLD-00118, incident 2024-02-16.",
+    "The incident is recorded as Hail damage: Documented in the claim file. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 5040."
+  ],
+  "content_sha256": "881c4b6e256944bd112e8563bb4b641eaff6af4a7a7bbd5387cd5f4d3b3bf66a",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

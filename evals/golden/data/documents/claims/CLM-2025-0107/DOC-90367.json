@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90367",
+  "claim_id": "CLM-2025-0107",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0107, policy POL-GLD-00107, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Vandalism. The claim says a police report was filed, but none is on file. Damage described: Scratched doors."
+  ],
+  "content_sha256": "20cc77f768297b1f6743307121d1d17f97cade030accadb119ab3a71f0568022",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

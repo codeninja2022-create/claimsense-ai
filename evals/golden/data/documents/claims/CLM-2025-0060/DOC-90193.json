@@ -1,0 +1,15 @@
+{
+  "document_id": "DOC-90193",
+  "claim_id": "CLM-2025-0060",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0060, policy POL-GLD-00060, incident 2024-02-16.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Rear bumper.",
+    "The repair estimate is USD 5040.",
+    "Estimate prepared for R. Alvarez."
+  ],
+  "content_sha256": "c2109c81c767a5325ad88e2628396b991c38c1be61c541d7edb4845ef5f629d7",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

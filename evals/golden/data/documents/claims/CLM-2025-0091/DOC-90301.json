@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90301",
+  "claim_id": "CLM-2025-0091",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0091, policy POL-GLD-00091, incident 2023-08-03.",
+    "The incident is recorded as Rear-end collision: Driver reports whiplash after being rear-ended. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "201cfbce32025740e5fad9a1644a03851559993452108d4e1e7af7e55d6e641f",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90043",
+  "claim_id": "CLM-2025-0013",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0013, policy POL-GLD-00013, incident 2022-08-01.",
+    "The incident is recorded as Backing accident: Backed into a pillar in a parking structure. Damage described: Rear bumper cover.",
+    "The repair estimate is USD 4020."
+  ],
+  "content_sha256": "81b409628481fe3512402d8398ec12acc8e967c9d1ba497215363aad26dd473a",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

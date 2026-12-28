@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90152",
+  "claim_id": "CLM-2025-0047",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0047, policy POL-GLD-00047, incident 2023-07-29.",
+    "The incident is recorded as Road debris damage: Road debris, not a pothole, caused a tire blowout. Damage described: Tire and wheel."
+  ],
+  "content_sha256": "3cf706f31bc96fb95dc1aa0e384ad365fcbd884102cde54fde4d36badd4ebf2f",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

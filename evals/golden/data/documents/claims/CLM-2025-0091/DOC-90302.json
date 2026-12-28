@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90302",
+  "claim_id": "CLM-2025-0091",
+  "document_type": "MEDICAL_REPORT",
+  "pages": [
+    "MEDICAL_REPORT for claim CLM-2025-0091, policy POL-GLD-00091, incident 2023-08-03.",
+    "The incident is recorded as Rear-end collision: Driver reports whiplash after being rear-ended. Damage described: Documented in the estimate.",
+    "Medical record: an injury evaluation and treatment information are present."
+  ],
+  "content_sha256": "6938c78f4c3dd8b2f3894db3408acf82536f040c62afc5bbd45b1c490c664c27",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

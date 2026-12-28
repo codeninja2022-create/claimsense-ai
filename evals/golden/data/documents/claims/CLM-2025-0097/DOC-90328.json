@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90328",
+  "claim_id": "CLM-2025-0097",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0097, policy POL-GLD-00097, incident 2023-08-03.",
+    "The incident is recorded as Rear-end collision: Rear-ended at a light. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 3480."
+  ],
+  "content_sha256": "46371ec7eb1e90cdd3ab9f26d30b25d89e9854c7319f51401da7aa034accf003",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

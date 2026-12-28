@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90389",
+  "claim_id": "CLM-2025-0115",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0115, policy POL-GLD-00115, incident 2024-02-16.",
+    "The incident is recorded as Frontal collision: Documented in the claim file. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "881f60de064eafac5c1633ea9a47efd8f08bf40d63d79a7591e400b0db830b85",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

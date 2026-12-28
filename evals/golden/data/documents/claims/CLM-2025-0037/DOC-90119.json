@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90119",
+  "claim_id": "CLM-2025-0037",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0037, policy POL-GLD-00037, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Vandalism on a policy that carries collision only. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "d3992fda1235907cf17725569877166da1cda85b8e759434ee2f1bef259de6ce",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

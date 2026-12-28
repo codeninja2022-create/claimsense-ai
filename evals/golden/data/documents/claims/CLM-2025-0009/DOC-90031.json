@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90031",
+  "claim_id": "CLM-2025-0009",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0009, policy POL-GLD-00009, incident 2023-10-06.",
+    "The incident is recorded as Theft recovery: Vehicle stolen and recovered within 24 hours. A police report is on file. Damage described: Ignition column and one door lock."
+  ],
+  "content_sha256": "d0f5b37c57197edaab051bfcbd743e8c8ea094dc9618ed38720f70288206fd89",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

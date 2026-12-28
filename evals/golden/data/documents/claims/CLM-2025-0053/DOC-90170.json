@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90170",
+  "claim_id": "CLM-2025-0053",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0053, policy POL-GLD-00053, incident 2023-11-22.",
+    "The incident is recorded as Side-swipe: Side-swipe in traffic. Damage described: Passenger-side doors."
+  ],
+  "content_sha256": "a1ee386c698fa38c6be34ecf2727cc228d60b3bd67eed7bab8c15e211c5db212",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

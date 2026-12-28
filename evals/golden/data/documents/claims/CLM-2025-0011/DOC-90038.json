@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90038",
+  "claim_id": "CLM-2025-0011",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0011, policy POL-GLD-00011, incident 2024-02-26.",
+    "The incident is recorded as Side-swipe: Side-swipe on a highway merge. Dashcam footage is attached. Damage described: Driver-side doors and mirror."
+  ],
+  "content_sha256": "7da8fba0eb693b58524dca15879a4a6e342aa34dce6524f2d2bad98b2acd4f90",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

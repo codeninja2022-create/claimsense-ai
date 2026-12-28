@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90130",
+  "claim_id": "CLM-2025-0040",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0040, policy POL-GLD-00040, incident 2022-08-01.",
+    "The incident is recorded as Backing accident: Backed into a pillar on a liability-only policy. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 4020."
+  ],
+  "content_sha256": "7a8aa790d67c8d828f9abfca011fa48a2ca0871993ac5fa2c2ddc8d4ee6cc05e",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

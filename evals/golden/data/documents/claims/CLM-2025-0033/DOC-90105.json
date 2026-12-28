@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90105",
+  "claim_id": "CLM-2025-0033",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0033, policy POL-GLD-00033, incident 2024-01-28.",
+    "The incident is recorded as Pothole damage: Pothole damage on the last day of the policy term. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 3840."
+  ],
+  "content_sha256": "45aa57976032de512d0cc8301690a95afef8df4e066639928c110464ec7ebdd4",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

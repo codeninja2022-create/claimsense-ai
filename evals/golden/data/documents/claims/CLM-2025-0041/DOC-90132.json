@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90132",
+  "claim_id": "CLM-2025-0041",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0041, policy POL-GLD-00041, incident 2023-10-15.",
+    "The incident is recorded as Animal strike: Swerved to avoid a deer and hit a utility pole. Damage described: Front end and radiator."
+  ],
+  "content_sha256": "1232f5dafbd15cdac7fc1b3e697ab8240d74f59386813776712e1bee0a55ce0c",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90333",
+  "claim_id": "CLM-2025-0098",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0098, policy POL-GLD-00098, incident 2023-08-03.",
+    "The incident is recorded as Low-speed collision: Minor injury in a low-speed collision. Damage described: Documented in the estimate."
+  ],
+  "content_sha256": "3febfc293580ddbdc69f46531668cab2de5e3123c02ae55acf7183d92bcf114f",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

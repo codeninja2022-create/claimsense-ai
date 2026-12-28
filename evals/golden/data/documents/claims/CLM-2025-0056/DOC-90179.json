@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90179",
+  "claim_id": "CLM-2025-0056",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0056, policy POL-GLD-00056, incident 2023-07-27.",
+    "The incident is recorded as Carjacking: Carjacking reported at a gas station. Damage described: Vehicle recovered with front damage.",
+    "Police report number 55-19821 is quoted on the claim form."
+  ],
+  "content_sha256": "d7a1bc92ae471285ad281255b6094d3416fa8bb710c3e202db2a92fc19621b20",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

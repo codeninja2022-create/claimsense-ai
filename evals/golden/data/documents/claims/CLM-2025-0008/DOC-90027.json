@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90027",
+  "claim_id": "CLM-2025-0008",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0008, policy POL-GLD-00008, incident 2023-09-30.",
+    "The incident is recorded as Flood damage: Water entered the lower cabin in a flash flood. Damage is below the total-loss threshold. Damage described: Carpets, seat bases and door electronics.",
+    "The repair estimate is USD 3120."
+  ],
+  "content_sha256": "b961c194afb0fbb9ca1a861d6acf3dd0074210487542eed4c9e63f2de4e0ac70",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

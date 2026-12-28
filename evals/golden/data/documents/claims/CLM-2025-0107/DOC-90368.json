@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90368",
+  "claim_id": "CLM-2025-0107",
+  "document_type": "REPAIR_ESTIMATE",
+  "pages": [
+    "REPAIR_ESTIMATE for claim CLM-2025-0107, policy POL-GLD-00107, incident 2023-09-07.",
+    "The incident is recorded as Vandalism: Vandalism. The claim says a police report was filed, but none is on file. Damage described: Scratched doors.",
+    "The repair estimate is USD 3720."
+  ],
+  "content_sha256": "171c88ba9b48bb703ff47f2afa2eb1661aaf0125e53aae2581ce225639a9a656",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

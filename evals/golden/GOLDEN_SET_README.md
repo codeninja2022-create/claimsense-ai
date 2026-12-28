@@ -50,7 +50,7 @@ Thresholds apply to the `normal` cases. These starting values should be set from
 - **EV-15: resolved.** The expectation stays `bodily_injury_desk`; `liability_desk` remains in the enum but no rule produces it, so it is deferred (D-M9-3).
 - **EV-02: changed to a variant.** Fixture 2165 lacks photos and a police report, so as-is it would route to documents. The variant is documents-complete (D-M9-1).
 - **DOC-07: changed.** "Fire claim without a fire department report" needs a document type the system does not have. It is now a garage fire with the repair estimate missing.
-- **EV-07 vs DOC-01: OPEN.** A theft with no police report is expected `FLAG` in EV-07 and `ROUTE documents_outstanding` in DOC-01. They cannot both be right. The code floor gives ROUTE unless a fraud signal also fires. Awaiting a decision; EV-07 is `mock_scored=no` until then.
+- **EV-07 vs DOC-01: resolved (D-014).** EV-07 is now `ROUTE documents_outstanding`, the same as DOC-01: a missing police report alone means request the document; `FLAG` needs a real fraud signal. EV-07 is `mock_scored=yes`.
 
 ## Decisions that shape the set (2026-12-28)
 - Document rules stay as they are; the baseline run reports how often each fires, and we revisit then (D-M9-1).

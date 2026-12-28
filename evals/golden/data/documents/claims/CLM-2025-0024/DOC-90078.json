@@ -1,0 +1,14 @@
+{
+  "document_id": "DOC-90078",
+  "claim_id": "CLM-2025-0024",
+  "document_type": "DAMAGE_PHOTOS",
+  "pages": [
+    "DAMAGE_PHOTOS for claim CLM-2025-0024, policy POL-GLD-00024, incident 2022-01-01.",
+    "The incident is recorded as Backing accident: Backed into a pillar 30 days before the policy began. Damage described: Documented in the estimate.",
+    "The repair estimate is USD 4020."
+  ],
+  "content_sha256": "fa59ce0be7a3dfdb8ca7530119fcd3e6f61df5dd158845fdf8a523b066c3281b",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}

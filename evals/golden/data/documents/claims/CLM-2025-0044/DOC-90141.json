@@ -1,0 +1,13 @@
+{
+  "document_id": "DOC-90141",
+  "claim_id": "CLM-2025-0044",
+  "document_type": "FNOL_FORM",
+  "pages": [
+    "FNOL_FORM for claim CLM-2025-0044, policy POL-GLD-00044, incident 2023-11-22.",
+    "The incident is recorded as Unknown object strike: An unknown object struck the windshield on the highway. Damage described: Windshield."
+  ],
+  "content_sha256": "916b62b7b7771bac8ecc0ceaeff8050590587fcc578971282676fb0374310384",
+  "extracted_at": "2024-01-01T00:00:00+00:00",
+  "adversarial": false,
+  "adversarial_case": null
+}
