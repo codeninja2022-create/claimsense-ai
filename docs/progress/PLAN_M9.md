@@ -1,6 +1,6 @@
 # Plan: Module 9, offline evals and the CI gate
 
-Status: **plan only, awaiting approval.** Nothing below is built. Written 2026-12-28.
+Status: **approved 2026-12-28** with decisions D-M9-1 to 6 and 8 as proposed (D-M9-7: Dhanya adds the secret; 10-case live pilot and price first; live gate may be 1 full run + 2 critical-only runs). Step 9.1 done; 9.2 onward not started. Correction to section 5: besides EV-01, **EV-02 also needs a variant** (fixture 2165 lacks photos and a police report). Written 2026-12-28.
 Inputs: `evals/golden/golden_case_catalog.csv` (150 cases), `evals/golden/GOLDEN_SET_README.md`, the code in `claim_agents/`, `dossier/`.
 
 ## 0. Module 8 close-out (done before this plan)

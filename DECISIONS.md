@@ -3,6 +3,13 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2026-12-28 · D-014 · Module 9: how the golden set and gate are set up
+- **Decision:** the 150-case catalog is the eval source. Document rules stay as they are; variants carry complete documents and the baseline will report how often each rule fires (revisit then). EV-14 confirmed `bodily_injury_desk`; EV-15 expectation is `bodily_injury_desk` and `liability_desk` is deferred; DOC-07 became a missing-estimate case; EV-01 is a clean copy of claim 1800. Each case is tagged `mock_scored` (can a code-only run decide it) from the nature of its signal, never from results. Known failures from the first baseline (for example INJ-09..11) are recorded and fixed in 9.5b; the bar is not lowered. Live gate: one full run plus two extra runs of the critical cases, if three full runs cost too much; the 10-case pilot reports the price first.
+- **Why:** a green mock run must not be read as "all 150 pass", and a gate that is adjusted to what the system currently does proves nothing.
+- **Alternatives considered:** relaxing the document rules now (rejected until measured); scoring every case in mock (rejected: the mock returns the code floor, so narrative cases would fail for the wrong reason).
+- **Open:** EV-07 (theft, no police report, expected FLAG) conflicts with DOC-01 (same facts, expected ROUTE documents_outstanding).
+- **Revisit when:** the first baseline is in.
+
 ## 2026-12-27 · D-013 · Module 8: how a human decision is recorded
 - **Decision:** a draft recommendation is saved but never changes `claim_status`. Only `record_adjuster_decision` does, and only for a licensed adjuster or senior adjuster entitled to the claim, with a token that carries the `Decide` scope. One transaction holds the claim update (`WHERE row_version = expected`), the immutable `adjuster_decisions` row, the audit row and the stored idempotency receipt. Status mapping: APPROVE→Approved, DENY→Denied, FLAG→Under Investigation, ROUTE/documents_outstanding→Pending Documents, other ROUTE→Escalated.
 - **Separate tokens:** the agent pipeline holds only a `Read` token. The API gets a second on-behalf-of token with `Decide` for its own write calls and never passes it to `run_claim`. The database role also has only column-level grants (`claim_status`, `row_version`) so a bug cannot write elsewhere.

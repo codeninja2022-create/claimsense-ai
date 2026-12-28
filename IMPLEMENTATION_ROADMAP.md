@@ -41,7 +41,7 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 6 | Governed MCP server for the 3 client systems | ✅ approved; follow-ups done (Coverage searches only via MCP, run_id before dossier load, `make up` loads the corpus); 176 tests pass |
 | 7 | Entra ID auth, on-behalf-of (OBO), RBAC, audit, two-user test | ✅ done: 221 tests pass; live Entra run with the model PASS (alice 200 succeeded, bob 403, nothing started for bob) |
 | 8 | Human approval, write-back, durable idempotency, concurrency | ✅ done: 304 backend + 14 frontend tests pass; scripted live Entra run PASS (`evidence/module8/decision_live.json`); browser sign-in and drafts confirmed; CI green |
-| 9 | 150-case evals + Promptfoo + CI gates | 📝 plan written (`docs/progress/PLAN_M9.md`), awaiting approval |
+| 9 | 150-case evals + Promptfoo + CI gates | 🟡 plan approved; 9.1 (catalog and README fixes) done; 9.2 builder next |
 | 10 | Tracing, metrics, dashboard, alarm | ⬜ |
 | 11 | Online evals and drift (optional stretch) | ⬜ |
 | 12 | AWS deployment, reliability, incident drill | ⬜ |
