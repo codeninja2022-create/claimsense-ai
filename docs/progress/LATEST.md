@@ -7,7 +7,8 @@ Updated 2026-12-27.
 |---|---|
 | Modules 1–6 | done / approved |
 | Module 7 (Entra ID auth, on-behalf-of, audit at both ends) | **done** (live Entra run with the model: PASS) |
-| Module 8 (human approval, write-back, idempotency, concurrency) | **built; scripted live run PASS**; browser sign-in not yet tried live |
+| Module 8 (human approval, write-back, idempotency, concurrency) | **done** (304 backend + 14 frontend tests, CI green, live Entra run PASS, browser sign-in works) |
+| Module 9 (offline evals, CI gate) | plan written, awaiting approval (`PLAN_M9.md`) |
 | Modules 9+ | not started |
 
 ## Module 8 in one paragraph
@@ -18,7 +19,7 @@ Steps: 8.1 schema (migration 0008) · 8.2 Postgres idempotency · 8.3 Decide sco
 ### Module 8 evidence so far
 - `python -m pytest -q`: **300 passed, 5 skipped** (before the last small test change; the frontend suite is separate). New files: `test_m8_schema` (8), `test_idempotency_postgres` (8), `test_scopes` (6), `test_m8_recommendations` (17), `test_m8_decisions` (32), `test_m8_api` (8). Module 7 API tests now poll the run.
 - `npm test` (vitest): 6 passed. `npm run build`: passes.
-- Live (Entra + model, scripted): Decide on-behalf-of works; two-user decision flow passes (see the checklist line). **Browser sign-in (8.8) has not been tried live yet.**
+- Live (Entra + model, scripted): Decide on-behalf-of works; two-user decision flow passes (see the checklist line). Browser sign-in (8.8) confirmed by Dhanya (the cross-origin error was portal propagation after removing the `http://localhost` desktop redirect). Review screen labels the claims-system status separately from the draft.
 - Found live: the dev database was unmigrated, and a database error inside an MCP tool came back as plain text (fixed: always a JSON envelope, test added); run errors now name their cause.
 
 ## Module 7 in one paragraph
