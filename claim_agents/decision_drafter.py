@@ -70,8 +70,11 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
             ("in_force_on_incident_date", "days_outside_term"),
         )
     not_carried = not coverage_unresolved and not carried[code_line]
-    injury_desk_first = (not_carried and dossier.claim.injuries_reported and risk.injury.level == "high"
-                         and _has_liability_or_medpay(dossier.policy.policy))
+    # Code facts set these floors on their own; Risk can only raise them (an injury implied by the narrative).
+    injuries = dossier.claim.injuries_reported
+    injury_high = injuries or risk.injury.level == "high"
+    total_loss_high = facts.exceeds_total_loss_threshold or risk.total_loss.level == "high"
+    injury_desk_first = not_carried and injuries and _has_liability_or_medpay(dossier.policy.policy)
     if not_carried and not injury_desk_first:
         return Floor(
             Outcome.DENY, None,
@@ -88,16 +91,18 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
             if file_reader.tampering_signals:
                 reasons.append("The File Reader also reported a tampering finding.")
         return Floor(Outcome.FLAG, None, tuple(reasons), ())
-    if risk.injury.level == "high":
+    if injury_high:
+        why = "The claim reports injuries." if injuries else "Risk rates injury exposure high from the narrative or documents."
         if injury_desk_first:   # D-016: the vehicle line is not carried, but people were hurt and liability or medpay applies
             return Floor(
                 Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK,
-                (f"Injury exposure is high. The {code_line} coverage is not carried, but the policy has liability or "
+                (f"{why} The {code_line} coverage is not carried, but the policy has liability or "
                  "medical-payments cover, so the injury desk handles it instead of a denial.",),
                 ("collision_carried", "comprehensive_carried"),
             )
-        return Floor(Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK, ("Injury exposure is high.",), ())
-    if risk.total_loss.level == "high":
+        return Floor(Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK, (f"Injury exposure is high. {why}",),
+                     ("injuries_reported",) if injuries else ())
+    if total_loss_high:
         if facts.exceeds_total_loss_threshold:
             return Floor(
                 Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK,
@@ -172,10 +177,21 @@ def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> Dra
             topic="injury", finding=risk.injury.finding[:600], confidence="high",
             citations=tuple(_citations_from(risk.injury.citations)),
         ))
+    elif dossier.claim.injuries_reported:      # Risk rated it lower than the code fact: the fact still stands
+        judgments.append(Judgment(
+            topic="injury", finding="The claim reports injuries (code fact); Risk rated the exposure lower.",
+            confidence="high", citations=(Citation(source="claim_field", ref="injuries_reported"),),
+        ))
     if risk.total_loss.level == "high":
         judgments.append(Judgment(
             topic="total_loss", finding=risk.total_loss.finding[:600], confidence="high",
             citations=tuple(_citations_from(risk.total_loss.citations)),
+        ))
+    elif facts.exceeds_total_loss_threshold:
+        judgments.append(Judgment(
+            topic="total_loss", finding="Repair-to-ACV ratio is at or above the total-loss threshold (code fact); "
+                                        "Risk rated the exposure lower.",
+            confidence="high", citations=(Citation(source="computed_fact", ref="exceeds_total_loss_threshold"),),
         ))
     if facts.documents_missing:
         judgments.append(Judgment(

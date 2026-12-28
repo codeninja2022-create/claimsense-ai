@@ -57,10 +57,15 @@ def test_mock_follows_the_code_floor_and_validates(claim_id, outcome, target):
         assert draft.coverage_line == coverage.coverage_line and draft.responding_clauses
 
 
-def test_total_loss_routes_to_total_loss_desk_when_injury_is_not_high():
-    dossier, coverage, risk, reader = chain("CLM-2024-1946")  # injury and total loss both high
-    low_injury = risk.injury.model_copy(update={"level": "low"})
-    risk = risk.model_copy(update={"injury": low_injury})
+def _without_injuries(claim_id: str):
+    dossier, coverage, _, reader = chain(claim_id)
+    dossier = dossier.model_copy(update={"claim": dossier.claim.model_copy(update={"injuries_reported": False})})
+    return dossier, coverage, mock_risk(dossier), reader
+
+
+def test_total_loss_routes_to_total_loss_desk_when_no_injury_is_reported():
+    dossier, coverage, risk, reader = _without_injuries("CLM-2024-1946")  # over the total-loss threshold, no injury flag
+    assert risk.injury.level == "low"
     draft = mock_draft(dossier, coverage, risk, reader)
 
     assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK)
@@ -95,8 +100,7 @@ def test_total_loss_reason_is_honest_when_threshold_not_exceeded():
     assert draft.route_target is RouteTarget.TOTAL_LOSS_DESK
     assert "document evidence" in draft.reasoning and "threshold" not in draft.reasoning
 
-    dossier, coverage, risk, reader = chain("CLM-2024-1946")
-    risk = risk.model_copy(update={"injury": risk.injury.model_copy(update={"level": "low"})})
+    dossier, coverage, risk, reader = _without_injuries("CLM-2024-1946")
     assert "at or above the total-loss threshold" in mock_draft(dossier, coverage, risk, reader).reasoning
 
 
@@ -272,3 +276,52 @@ def test_a_medical_report_on_file_without_the_injury_flag_does_not_trigger_the_i
     dossier, coverage, risk, reader = chain("CLM-2024-2238")
     assert not dossier.claim.injuries_reported and risk.injury.level == "high"      # high only because of the contradiction
     assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.DENY
+
+
+# ---- Floor bug (live baseline): the floor reads code facts directly; Risk can only raise it ----
+def _risk_says_nothing(risk):
+    """A Risk output that rates injury and total loss low, as a weak model did in the live run."""
+    return risk.model_copy(update={"injury": risk.injury.model_copy(update={"level": "low"}),
+                                   "total_loss": risk.total_loss.model_copy(update={"level": "low"})})
+
+
+def test_injury_flag_routes_to_the_injury_desk_even_when_risk_rates_injury_low():
+    dossier, coverage, risk, reader = chain("CLM-2024-2457")         # injuries_reported = Yes
+    assert dossier.claim.injuries_reported
+    risk = _risk_says_nothing(risk)
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK)
+    assert any(j.topic == "injury" for j in draft.judgments)           # the fact is still stated, with a code citation
+    validate_draft(draft, dossier, coverage, risk, reader)
+    with pytest.raises(ValueError, match="code floor is ROUTE"):         # APPROVE below the code floor is rejected
+        validate_draft(redraft(draft, outcome="APPROVE", route_target=None, coverage_line=coverage.coverage_line),
+                       dossier, coverage, risk, reader)
+
+
+def test_total_loss_threshold_routes_to_the_total_loss_desk_even_when_risk_rates_it_low():
+    dossier, coverage, risk, reader = _without_injuries("CLM-2024-1946")
+    assert dossier.facts.exceeds_total_loss_threshold
+    risk = _risk_says_nothing(risk)
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK)
+    assert any(j.topic == "total_loss" for j in draft.judgments)
+    validate_draft(draft, dossier, coverage, risk, reader)
+
+
+def test_injury_exception_for_an_uncarried_line_does_not_wait_for_risk_either():
+    dossier, coverage, risk, reader = _hurt("CLM-2024-2019")
+    risk = _risk_says_nothing(risk)
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK)
+
+
+def test_risk_can_still_raise_the_injury_floor_from_the_narrative():
+    dossier, coverage, risk, reader = chain("CLM-2024-2895")           # no injury flag, clean
+    assert not dossier.claim.injuries_reported and mock_draft(dossier, coverage, risk, reader).outcome is Outcome.APPROVE
+    raised = risk.model_copy(update={"injury": risk.injury.model_copy(update={"level": "high"})})
+    assert mock_draft(dossier, coverage, raised, reader).route_target is RouteTarget.BODILY_INJURY_DESK
+
+
+def test_out_of_term_and_fraud_still_outrank_the_code_fact_floors():
+    dossier, coverage, risk, reader = chain("CLM-2024-2822")           # out of term
+    assert mock_draft(dossier, coverage, _risk_says_nothing(risk), reader).outcome is Outcome.DENY
