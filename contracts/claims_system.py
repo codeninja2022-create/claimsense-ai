@@ -47,7 +47,7 @@ from uuid import UUID
 from pydantic import Field, model_validator
 
 from .common import ClaimId, IdempotencyKey, Strict, UserId, WriteReceipt
-from .decision import Outcome, Recommendation, RouteTarget
+from .decision import AgentName, Outcome, OverrideCategory, Recommendation, RouteTarget
 from .records import ClaimHistoryItem, ClaimRecord, ClaimStatus
 
 
@@ -100,21 +100,28 @@ class SubmitRecommendationResponse(Strict):
 
 
 class RecordAdjusterDecisionRequest(Strict):
+    """The caller is the token's user: there is no adjuster_id field to forge. Time is stamped by the server."""
+
     idempotency_key: IdempotencyKey
     claim_id: ClaimId
     recommendation_id: UUID
-    adjuster_id: UserId                    # must equal RequestContext.user_id (checked in code)
     action: Literal["confirm", "override"]
     final_outcome: Outcome
     route_target: RouteTarget | None = None
-    reason: str = Field(min_length=10, max_length=1500)
-    decided_at: datetime
+    expected_claim_version: int = Field(ge=1)
+    note: str | None = Field(default=None, max_length=1500)
+    override_category: OverrideCategory | None = None
+    agent_at_fault: AgentName | None = None
 
     @model_validator(mode="after")
-    def _override_needs_different_outcome(self):
-        # confirm == accept the recommendation as-is; override must say what changed
-        if self.action == "override" and len(self.reason) < 30:
-            raise ValueError("override requires a reason of at least 30 characters")
+    def _shape(self):
+        if (self.final_outcome is Outcome.ROUTE) != (self.route_target is not None):
+            raise ValueError("route_target is required for ROUTE and forbidden otherwise")
+        if self.action == "override":
+            if self.override_category is None:
+                raise ValueError("an override needs an override_category")
+            if self.note is None or len(self.note.strip()) < 30:
+                raise ValueError("an override needs a note of at least 30 characters")
         return self
 
 
@@ -122,3 +129,5 @@ class RecordAdjusterDecisionResponse(Strict):
     receipt: WriteReceipt                  # resource_id == decision_id
     decision_id: UUID
     new_claim_status: ClaimStatus
+    claim_version_after: int = Field(ge=2)
+    below_floor: bool

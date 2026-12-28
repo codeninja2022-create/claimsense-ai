@@ -22,20 +22,24 @@ def clean_database():
     with psycopg.connect(DATABASE_URL) as conn:
         with conn.transaction():
             with conn.cursor() as cur:
+                cur.execute("ALTER TABLE adjuster_decisions DISABLE TRIGGER USER")  # immutable table: tests may reset it
                 cur.execute("""
                     TRUNCATE TABLE
                         documents, claims, policies, policy_forms, users, vehicles, ingestion_runs
                     RESTART IDENTITY CASCADE
                 """)
+                cur.execute("ALTER TABLE adjuster_decisions ENABLE TRIGGER USER")
     yield
     with psycopg.connect(DATABASE_URL) as conn:
         with conn.transaction():
             with conn.cursor() as cur:
+                cur.execute("ALTER TABLE adjuster_decisions DISABLE TRIGGER USER")  # immutable table: tests may reset it
                 cur.execute("""
                     TRUNCATE TABLE
                         documents, claims, policies, policy_forms, users, vehicles, ingestion_runs
                     RESTART IDENTITY CASCADE
                 """)
+                cur.execute("ALTER TABLE adjuster_decisions ENABLE TRIGGER USER")
 
 
 def test_ingests_fixture_counts_and_claim_2822(clean_database):

@@ -24,21 +24,25 @@ def ingested_database():
     with psycopg.connect(DATABASE_URL) as conn:
         with conn.transaction():
             with conn.cursor() as cur:
+                cur.execute("ALTER TABLE adjuster_decisions DISABLE TRIGGER USER")  # immutable table: tests may reset it
                 cur.execute("""
                     TRUNCATE TABLE
                         documents, claims, policies, policy_forms, users, vehicles, ingestion_runs
                     RESTART IDENTITY CASCADE
                 """)
+                cur.execute("ALTER TABLE adjuster_decisions ENABLE TRIGGER USER")
     ingest_all(DATABASE_URL, ROOT / "data" / "fixtures", ROOT / "data" / "supplementary")
     yield
     with psycopg.connect(DATABASE_URL) as conn:
         with conn.transaction():
             with conn.cursor() as cur:
+                cur.execute("ALTER TABLE adjuster_decisions DISABLE TRIGGER USER")  # immutable table: tests may reset it
                 cur.execute("""
                     TRUNCATE TABLE
                         documents, claims, policies, policy_forms, users, vehicles, ingestion_runs
                     RESTART IDENTITY CASCADE
                 """)
+                cur.execute("ALTER TABLE adjuster_decisions ENABLE TRIGGER USER")
 
 
 @pytest.fixture()

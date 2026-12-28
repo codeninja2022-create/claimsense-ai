@@ -87,6 +87,7 @@ class ClaimStatus(str, Enum):
     ESCALATED = "Escalated"
     APPROVED = "Approved"
     DENIED = "Denied"              # not in fixtures yet
+    PENDING_DOCUMENTS = "Pending Documents"   # a confirmed ROUTE / documents_outstanding decision (Module 8)
 
 
 class ClaimRecord(Strict):

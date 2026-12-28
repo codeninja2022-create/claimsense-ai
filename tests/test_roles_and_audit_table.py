@@ -47,7 +47,7 @@ def test_app_role_cannot_read_client_tables_or_read_or_change_audit():
 def test_mcp_role_reads_client_tables_but_cannot_write_them_or_touch_workflow_tables():
     mcp = role_dsn("mcp")
     assert exec_as(mcp, "SELECT count(*) FROM claims") is not None
-    for statement in ("UPDATE claims SET claim_status = claim_status", "DELETE FROM documents",
+    for statement in ("UPDATE claims SET repair_estimate_usd = repair_estimate_usd", "DELETE FROM documents",
                       "INSERT INTO users (user_id, roles, licensed) VALUES ('mallory', '{adjuster}', true)",
                       "SELECT 1 FROM workflow_runs", "SELECT 1 FROM agent_outputs"):
         with pytest.raises(psycopg.errors.InsufficientPrivilege):

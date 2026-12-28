@@ -6,7 +6,8 @@
         "Under Investigation",
         "Escalated",
         "Approved",
-        "Denied"
+        "Denied",
+        "Pending Documents"
       ],
       "title": "ClaimStatus",
       "type": "string"
@@ -72,12 +73,23 @@
     },
     "new_claim_status": {
       "$ref": "#/$defs/ClaimStatus"
+    },
+    "claim_version_after": {
+      "minimum": 2,
+      "title": "Claim Version After",
+      "type": "integer"
+    },
+    "below_floor": {
+      "title": "Below Floor",
+      "type": "boolean"
     }
   },
   "required": [
     "receipt",
     "decision_id",
-    "new_claim_status"
+    "new_claim_status",
+    "claim_version_after",
+    "below_floor"
   ],
   "title": "RecordAdjusterDecisionResponse",
   "type": "object"

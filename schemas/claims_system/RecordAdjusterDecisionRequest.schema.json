@@ -1,5 +1,16 @@
 {
   "$defs": {
+    "AgentName": {
+      "enum": [
+        "file_reader",
+        "coverage",
+        "risk",
+        "drafter",
+        "none"
+      ],
+      "title": "AgentName",
+      "type": "string"
+    },
     "Outcome": {
       "enum": [
         "APPROVE",
@@ -8,6 +19,16 @@
         "DENY"
       ],
       "title": "Outcome",
+      "type": "string"
+    },
+    "OverrideCategory": {
+      "enum": [
+        "missed_fraud_signal",
+        "wrong_coverage",
+        "documents_insufficient",
+        "other"
+      ],
+      "title": "OverrideCategory",
       "type": "string"
     },
     "RouteTarget": {
@@ -24,6 +45,7 @@
     }
   },
   "additionalProperties": false,
+  "description": "The caller is the token's user: there is no adjuster_id field to forge. Time is stamped by the server.",
   "properties": {
     "idempotency_key": {
       "pattern": "^[A-Za-z0-9_-]{16,128}$",
@@ -38,11 +60,6 @@
     "recommendation_id": {
       "format": "uuid",
       "title": "Recommendation Id",
-      "type": "string"
-    },
-    "adjuster_id": {
-      "pattern": "^[a-z][a-z0-9_.-]{1,63}$",
-      "title": "Adjuster Id",
       "type": "string"
     },
     "action": {
@@ -67,27 +84,54 @@
       ],
       "default": null
     },
-    "reason": {
-      "maxLength": 1500,
-      "minLength": 10,
-      "title": "Reason",
-      "type": "string"
+    "expected_claim_version": {
+      "minimum": 1,
+      "title": "Expected Claim Version",
+      "type": "integer"
     },
-    "decided_at": {
-      "format": "date-time",
-      "title": "Decided At",
-      "type": "string"
+    "note": {
+      "anyOf": [
+        {
+          "maxLength": 1500,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    },
+    "override_category": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OverrideCategory"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "agent_at_fault": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AgentName"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [
     "idempotency_key",
     "claim_id",
     "recommendation_id",
-    "adjuster_id",
     "action",
     "final_outcome",
-    "reason",
-    "decided_at"
+    "expected_claim_version"
   ],
   "title": "RecordAdjusterDecisionRequest",
   "type": "object"

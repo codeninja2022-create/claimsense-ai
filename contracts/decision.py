@@ -32,6 +32,36 @@ class RouteTarget(str, Enum):
     MANUAL_REVIEW = "manual_review"          # the only target the deterministic fallback may use
 
 
+class OverrideCategory(str, Enum):
+    MISSED_FRAUD_SIGNAL = "missed_fraud_signal"
+    WRONG_COVERAGE = "wrong_coverage"
+    DOCUMENTS_INSUFFICIENT = "documents_insufficient"
+    OTHER = "other"
+
+
+class AgentName(str, Enum):
+    FILE_READER = "file_reader"
+    COVERAGE = "coverage"
+    RISK = "risk"
+    DRAFTER = "drafter"
+    NONE = "none"
+
+
+# Strictness rank used for "below the floor": a final outcome ranked lower than the code floor is flagged.
+OUTCOME_RANK = {Outcome.APPROVE: 0, Outcome.ROUTE: 1, Outcome.FLAG: 2, Outcome.DENY: 3}
+
+
+def claim_status_for(outcome: "Outcome", route_target: "RouteTarget | None") -> str:
+    """The only mapping from a human's final outcome to claim_status (D1)."""
+    if outcome is Outcome.APPROVE:
+        return "Approved"
+    if outcome is Outcome.DENY:
+        return "Denied"
+    if outcome is Outcome.FLAG:
+        return "Under Investigation"
+    return "Pending Documents" if route_target is RouteTarget.DOCUMENTS_OUTSTANDING else "Escalated"
+
+
 # ---------- Computed by code (the dossier) ----------
 class ComputedFacts(Strict):
     provenance: Literal[Provenance.CODE] = Provenance.CODE
@@ -99,6 +129,15 @@ class DraftDecision(Strict):
         return self
 
 
+class PartialOutput(Strict):
+    """A saved agent output from a fallback run. Shown labelled 'partial: fallback run, not a decision'."""
+
+    step: Literal["file_reader", "coverage", "risk", "drafter"]
+    status: Literal["ok", "failed"]
+    output: dict | None = None               # the agent's validated output when status == ok
+    error_class: str | None = None           # class name only: no provider text, URLs or ids
+
+
 # ---------- Final, validated recommendation (what gets written to the claims system) ----------
 class PayoutComputation(Strict):
     provenance: Literal[Provenance.CODE] = Provenance.CODE
@@ -126,6 +165,16 @@ class Recommendation(Strict):
     # responding_clauses, judgments, reasoning, payout, facts.
     field_provenance: dict[str, Provenance] = Field(default_factory=dict)
     requires_adjuster_confirmation: Literal[True] = True   # never false: no auto-decision path exists
+    # The code floor this recommendation was checked against (set by code); "below the floor" decisions compare to it.
+    floor_outcome: Outcome | None = None
+    floor_route_target: RouteTarget | None = None
+    partial_outputs: tuple[PartialOutput, ...] = ()        # only on a fallback recommendation
+
+    @model_validator(mode="after")
+    def _partial_outputs_only_on_fallback(self):
+        if self.partial_outputs and self.generated_by is not Provenance.DETERMINISTIC_FALLBACK:
+            raise ValueError("partial_outputs belong to fallback recommendations only")
+        return self
 
     @model_validator(mode="after")
     def _fallback_is_route_only(self):

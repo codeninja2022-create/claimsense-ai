@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "description": "A saved agent output from a fallback run. Shown labelled 'partial: fallback run, not a decision'.",
+  "properties": {
+    "step": {
+      "enum": [
+        "file_reader",
+        "coverage",
+        "risk",
+        "drafter"
+      ],
+      "title": "Step",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "output": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output"
+    },
+    "error_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Class"
+    }
+  },
+  "required": [
+    "step",
+    "status"
+  ],
+  "title": "PartialOutput",
+  "type": "object"
+}

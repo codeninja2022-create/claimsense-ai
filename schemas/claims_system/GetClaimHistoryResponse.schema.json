@@ -50,7 +50,8 @@
         "Under Investigation",
         "Escalated",
         "Approved",
-        "Denied"
+        "Denied",
+        "Pending Documents"
       ],
       "title": "ClaimStatus",
       "type": "string"

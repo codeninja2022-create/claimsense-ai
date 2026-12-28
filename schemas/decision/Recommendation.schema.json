@@ -299,6 +299,61 @@
       "title": "Outcome",
       "type": "string"
     },
+    "PartialOutput": {
+      "additionalProperties": false,
+      "description": "A saved agent output from a fallback run. Shown labelled 'partial: fallback run, not a decision'.",
+      "properties": {
+        "step": {
+          "enum": [
+            "file_reader",
+            "coverage",
+            "risk",
+            "drafter"
+          ],
+          "title": "Step",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output"
+        },
+        "error_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Class"
+        }
+      },
+      "required": [
+        "step",
+        "status"
+      ],
+      "title": "PartialOutput",
+      "type": "object"
+    },
     "PayoutComputation": {
       "additionalProperties": false,
       "properties": {
@@ -485,6 +540,36 @@
       "default": true,
       "title": "Requires Adjuster Confirmation",
       "type": "boolean"
+    },
+    "floor_outcome": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Outcome"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "floor_route_target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RouteTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "partial_outputs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PartialOutput"
+      },
+      "title": "Partial Outputs",
+      "type": "array"
     }
   },
   "required": [

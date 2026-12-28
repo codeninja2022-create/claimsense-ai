@@ -16,21 +16,25 @@ DATABASE_URL = os.getenv(
 def conn():
     connection = psycopg.connect(DATABASE_URL)
     with connection.cursor() as cur:
+        cur.execute("ALTER TABLE adjuster_decisions DISABLE TRIGGER USER")  # immutable table: tests may reset it
         cur.execute("""
             TRUNCATE TABLE
                 documents, claims, policies, policy_forms, users, vehicles, ingestion_runs
             RESTART IDENTITY CASCADE
         """)
+        cur.execute("ALTER TABLE adjuster_decisions ENABLE TRIGGER USER")
     connection.commit()
     try:
         yield connection
     finally:
         with connection.cursor() as cur:
+            cur.execute("ALTER TABLE adjuster_decisions DISABLE TRIGGER USER")  # immutable table: tests may reset it
             cur.execute("""
                 TRUNCATE TABLE
                     documents, claims, policies, policy_forms, users, vehicles, ingestion_runs
                 RESTART IDENTITY CASCADE
             """)
+            cur.execute("ALTER TABLE adjuster_decisions ENABLE TRIGGER USER")
         connection.commit()
         connection.close()
 
