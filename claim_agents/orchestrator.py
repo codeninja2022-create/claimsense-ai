@@ -237,13 +237,14 @@ async def run_claim(
     resume_run_id: str | None = None,
     user_token: str | None = None,       # Entra on-behalf-of token for MCP (in memory only); None = local mode
     request_id: str | None = None,       # the API request id, so audit rows at both ends correlate
+    run_id: str | None = None,           # a new run's id when the caller already told the user (async API)
 ) -> RunResult:
     """Run the pipeline for `user_id` (required: every governed read is made on that user's behalf)."""
     store = store or WorkflowStore()
     client = None
     # The id exists before the first read, so dossier-read audit rows carry it. A resumed run keeps its own id.
     # (A takeover of a stuck run by claim finds its id only in begin(); its reads carry the new id.)
-    run_id = resume_run_id or str(uuid.uuid4())
+    run_id = resume_run_id or run_id or str(uuid.uuid4())
     if dossier_loader is None:
         dossier_loader, client = source_for(user_id, run_id, user_token, request_id)
 

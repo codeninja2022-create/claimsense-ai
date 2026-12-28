@@ -76,6 +76,14 @@ def bearer(token):
     return {"Authorization": f"Bearer {token}"}
 
 
+def finished(api, response, token):
+    """The run a 202 started (background tasks finish before the test client returns): its poll record."""
+    assert response.status_code == 202, response.text
+    polled = api.get(response.headers["Location"], headers=bearer(token))
+    assert polled.status_code == 200 and polled.json()["status"] in ("succeeded", "fallback"), polled.text
+    return polled.json()
+
+
 def test_two_same_role_adjusters_one_gets_200_the_other_403_with_no_data_and_no_agent_run(api, caplog):
     caplog.set_level(logging.DEBUG)
     started = db("SELECT now()")[0][0]       # audit_events is append-only: judge only the rows this test makes
@@ -85,9 +93,11 @@ def test_two_same_role_adjusters_one_gets_200_the_other_403_with_no_data_and_no_
     denied = api.post(URL, headers=bearer(bob_token))
     unknown = api.post(f"/claims/CLM-2024-9999/recommendation?as_of=2024-12-31", headers=bearer(bob_token))
 
-    # alice: 200 with a recommendation, run owned by alice
-    assert ok.status_code == 200 and ok.json()["recommendation"]["claim_id"] == CLAIM
-    run_id = ok.json()["run_id"]
+    # alice: 202, then the run succeeds and the draft is saved; run owned by alice
+    run = finished(api, ok, alice_token)
+    saved = api.get(f"/claims/{CLAIM}/recommendation", headers=bearer(alice_token)).json()
+    assert saved["recommendation"]["payload"]["claim_id"] == CLAIM and run["recommendation_id"]
+    run_id = run["run_id"]
     assert db("SELECT triggered_by FROM workflow_runs WHERE run_id = %s", run_id) == [("alice",)]
     assert api.runs == ["alice"]
     # bob: 403, identical to an unknown claim, no data in the body
@@ -122,7 +132,7 @@ def test_two_same_role_adjusters_one_gets_200_the_other_403_with_no_data_and_no_
             "note": "Offline demo: tokens signed with a local test key and Entra-shaped claims; the on-behalf-of "
                     "exchange is faked. It proves our code paths, not Entra. The live Entra run is separate.",
             "request": f"POST {URL}",
-            "alice": {"status": ok.status_code, "run_id": run_id, "outcome": ok.json()["recommendation"]["outcome"]},
+            "alice": {"status": ok.status_code, "run_id": run_id, "outcome": saved["recommendation"]["payload"]["outcome"]},
             "bob": {"status": denied.status_code, "body": denied.json()},
             "bob_unknown_claim": {"status": unknown.status_code, "body": unknown.json()},
             "agent_runs_started": api.runs,
@@ -155,7 +165,7 @@ def test_unauthenticated_requests_are_401_run_nothing_and_are_audited(api, label
 
 
 def test_every_response_returns_the_request_id_that_the_audit_rows_carry(api):
-    cases = [("alice 200", user_token("alice"), 200), ("bob 403", user_token("bob"), 403), ("no token 401", None, 401)]
+    cases = [("alice 202", user_token("alice"), 202), ("bob 403", user_token("bob"), 403), ("no token 401", None, 401)]
     for label, token, status in cases:
         response = api.post(URL, headers=bearer(token) if token else {})
         request_id = response.headers.get("X-Request-Id")
@@ -180,8 +190,7 @@ def test_siu_and_auditor_are_refused_on_a_claim(api):
 
 def test_sweep_abandons_a_stuck_run_and_the_next_authorised_request_resumes_it(api):
     first = api.post(URL, headers=bearer(user_token("alice")))
-    assert first.status_code == 200
-    run_id = first.json()["run_id"]
+    run_id = finished(api, first, user_token("alice"))["run_id"]
     db("UPDATE workflow_runs SET status = 'running', finished_at = NULL, heartbeat_at = now() - interval '10 minutes' "
        "WHERE run_id = %s", run_id)
     db("DELETE FROM agent_outputs WHERE run_id = %s AND step = 'drafter'", run_id)
@@ -191,8 +200,9 @@ def test_sweep_abandons_a_stuck_run_and_the_next_authorised_request_resumes_it(a
     assert api.runs == ["alice"]                                   # the sweep ran no agent
 
     again = api.post(URL, headers=bearer(user_token("alice")))     # a real user token resumes it
-    assert again.status_code == 200 and again.json()["run_id"] == run_id
-    notes = " ".join(again.json()["recommendation"]["validator_notes"])
+    assert again.status_code == 202
+    assert db("SELECT count(*), max(status) FROM workflow_runs") == [(1, "succeeded")]      # the same run, resumed
+    notes = " ".join(db("SELECT recommendation FROM workflow_runs WHERE run_id = %s", run_id)[0][0]["validator_notes"])
     assert "RESUMED: reused saved steps: " in notes and all(s in notes for s in ("file_reader", "coverage", "risk"))
 
 
