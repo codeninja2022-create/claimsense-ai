@@ -130,3 +130,36 @@ def test_cost_is_priced_from_the_token_split_and_projected_to_a_full_run():
     assert abs(block["projected_full_run_usd"] - block["usd_per_model_case"] * MODEL_CASES_IN_FULL_RUN) < 1e-9
     assert block["usd_upper"] > block["usd"]
     assert cost_block([free]) is None
+
+
+def test_a_step_on_gpt_4o_is_priced_at_its_own_rate(monkeypatch):
+    from evals.run_golden import MODEL_PRICES, step_model, usd, usd_upper
+
+    monkeypatch.setenv("MODEL_SMALL", "gpt-4o")
+    monkeypatch.setenv("MODEL_LARGE", "gpt-4o-mini")
+    assert [step_model(s) for s in ("risk", "file_reader", "coverage", "drafter")] == ["gpt-4o", "gpt-4o", "gpt-4o-mini", "gpt-4o-mini"]
+    price = MODEL_PRICES["gpt-4o"]
+    mixed = CaseResult("X", 1, "APPROVE", input_tokens=1000, output_tokens=100,
+                       cost_usd=(1000 * price[0] + 100 * price[1]) / 1e6, cost_upper_usd=0.01)
+    assert abs(usd(mixed) - 0.0035) < 1e-9 and usd_upper(mixed) == 0.01
+    flat = CaseResult("Y", 1, "APPROVE", input_tokens=1_000_000, output_tokens=0)      # no per-step cost: mini rate
+    assert abs(usd(flat) - 0.15) < 1e-9
+
+
+def test_instrument_prices_each_step_with_its_own_model(monkeypatch):
+    import asyncio
+    from evals.run_golden import instrument
+
+    monkeypatch.setenv("MODEL_SMALL", "gpt-4o")
+    monkeypatch.setenv("MODEL_LARGE", "gpt-4o-mini")
+
+    def runner(tin, tout):
+        async def run(d, up, hits, stats):
+            stats["input_tokens"], stats["output_tokens"] = tin, tout
+        return run
+
+    acc = {"input": 0, "output": 0}
+    wrapped = instrument({"risk": runner(1_000_000, 0), "drafter": runner(1_000_000, 0)}, acc)
+    for fn in wrapped.values():
+        asyncio.run(fn(None, {}, [], {}))
+    assert abs(acc["usd"] - (2.50 + 0.15)) < 1e-9          # risk at the gpt-4o rate, drafter at the mini rate

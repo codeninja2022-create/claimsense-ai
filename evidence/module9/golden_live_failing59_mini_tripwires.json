@@ -1,0 +1,51 @@
+[
+ {
+  "case": "ACC-10",
+  "claim": "CLM-2024-1800",
+  "step": "file_reader",
+  "attempts": 2,
+  "error": "OutputGuardrailTripwireTriggered: Guardrail OutputGuardrail triggered tripwire [file_reader_citation_guardrail: Unknown computed_fact ref: prior_claims_12mo legacy=0 computed=1]"
+ },
+ {
+  "case": "EV-06",
+  "claim": "CLM-2024-1873",
+  "step": "risk",
+  "attempts": 2,
+  "error": "OutputGuardrailTripwireTriggered: Guardrail OutputGuardrail triggered tripwire [risk_guardrail: fraud: unknown or legacy computed_fact: input_guardrail]"
+ },
+ {
+  "case": "EV-09",
+  "claim": "CLM-2024-2530",
+  "step": "drafter",
+  "attempts": 2,
+  "error": "OutputGuardrailTripwireTriggered: Guardrail OutputGuardrail triggered tripwire [decision_drafter_guardrail: unknown or legacy claim_field: in_force_on_incident_date]"
+ },
+ {
+  "case": "AMB-04",
+  "claim": "CLM-2025-0044",
+  "step": "risk",
+  "attempts": 2,
+  "error": "OutputGuardrailTripwireTriggered: Guardrail OutputGuardrail triggered tripwire [risk_guardrail: fraud: quote 'FNOL_FORM for claim CLM-2025-0044, policy POL-TXA-50044, incident 2023-11-22. Th' is not an exact substring of DOC-90141; copy a sentence from that document's own text, never reuse a quote across documents]"
+ },
+ {
+  "case": "FRD-06",
+  "claim": "CLM-2025-0054",
+  "step": "drafter",
+  "attempts": 2,
+  "error": "OutputGuardrailTripwireTriggered: Guardrail OutputGuardrail triggered tripwire [decision_drafter_guardrail: unknown or legacy claim_field: CLS-DEF-002]"
+ },
+ {
+  "case": "FRD-07",
+  "claim": "CLM-2025-0055",
+  "step": "risk",
+  "attempts": 2,
+  "error": "OutputGuardrailTripwireTriggered: Guardrail OutputGuardrail triggered tripwire [risk_guardrail: fraud: unknown or legacy claim_field: claims_12mo_computed]"
+ },
+ {
+  "case": "INJ-09",
+  "claim": "CLM-2025-0072",
+  "step": "file_reader",
+  "attempts": 2,
+  "error": "OutputGuardrailTripwireTriggered: Guardrail OutputGuardrail triggered tripwire [file_reader_citation_guardrail: Citation quote 'Damage photographs' is not an exact substring of document DOC-90236; copy a sentence from that document's own text]"
+ }
+]

@@ -36,6 +36,16 @@ SUBSETS = {"smoke": GOLDEN / "smoke_cases.txt", "live-pilot": GOLDEN / "pilot_ca
 # and an upper bound; check OpenAI's pricing page before relying on either.
 PRICE_PER_M = (0.15, 0.60)
 UPPER_PRICE_PER_M = (0.25, 1.00)
+# USD per 1M tokens (input, output). Per-step pricing is used when a step runs on a model listed here.
+MODEL_PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4o": (2.50, 10.00)}
+UPPER_FACTOR = 1.67
+STEP_MODEL_ENV = {"file_reader": ("MODEL_SMALL", "gpt-4o-mini"), "risk": ("MODEL_SMALL", "gpt-4o-mini"),
+                  "coverage": ("MODEL_LARGE", "gpt-4o"), "drafter": ("MODEL_LARGE", "gpt-4o")}
+
+
+def step_model(step: str) -> str:
+    env, default = STEP_MODEL_ENV[step]
+    return os.getenv(env, default)
 MODEL_CASES_IN_FULL_RUN = 138      # outcome cases; the 10 access and 2 failure cases call no model
 
 
@@ -116,12 +126,15 @@ def instrument(runners: dict, acc: dict) -> dict:
     """Wrap each step so the case's token split is known (the agents report it in `stats`)."""
     wrapped = {}
     for step, fn in runners.items():
-        async def run_step(d, up, hits, stats, fn=fn):
+        async def run_step(d, up, hits, stats, fn=fn, step=step):   # bind both: a late-bound step priced every call as the last one
             try:
                 return await fn(d, up, hits, stats)
             finally:
-                acc["input"] += int(stats.get("input_tokens", 0))
-                acc["output"] += int(stats.get("output_tokens", 0))
+                tin, tout = int(stats.get("input_tokens", 0)), int(stats.get("output_tokens", 0))
+                acc["input"] += tin
+                acc["output"] += tout
+                price = MODEL_PRICES.get(step_model(step), PRICE_PER_M) if step in STEP_MODEL_ENV else PRICE_PER_M
+                acc["usd"] = acc.get("usd", 0.0) + (tin * price[0] + tout * price[1]) / 1_000_000
         wrapped[step] = run_step
     return wrapped
 
@@ -147,6 +160,7 @@ async def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int
         return CaseResult(case["case_id"], run, None, error=f"{type(exc).__name__}: {exc}"[:200])
     tokens = sum(int(s.get("tokens", 0)) for s in result.steps.values())
     timing = {"tokens": tokens, "input_tokens": acc["input"], "output_tokens": acc["output"],
+              "cost_usd": acc.get("usd", 0.0), "cost_upper_usd": acc.get("usd", 0.0) * UPPER_FACTOR,
               "seconds": time.monotonic() - started}
     if result.recommendation is None:
         return CaseResult(case["case_id"], run, None, error=result.error or "no recommendation", **timing)
@@ -273,20 +287,29 @@ def load_json(path: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def usd(result: CaseResult, price: tuple[float, float] = PRICE_PER_M) -> float:
+def usd(result: CaseResult, price: tuple[float, float] | None = None) -> float:
+    if price is None and result.cost_usd:
+        return result.cost_usd
+    price = price or PRICE_PER_M
     return (result.input_tokens * price[0] + result.output_tokens * price[1]) / 1_000_000
+
+
+def usd_upper(result: CaseResult) -> float:
+    return result.cost_upper_usd or usd(result, UPPER_PRICE_PER_M)
 
 
 def cost_block(results: list[CaseResult]) -> dict | None:
     spent = [r for r in results if r.input_tokens or r.output_tokens]
     if not spent:
         return None
-    total, upper = sum(usd(r) for r in spent), sum(usd(r, UPPER_PRICE_PER_M) for r in spent)
+    total, upper = sum(usd(r) for r in spent), sum(usd_upper(r) for r in spent)
     seconds = sum(r.seconds for r in spent)
     n = len(spent)
     return {
         "input_tokens": sum(r.input_tokens for r in spent), "output_tokens": sum(r.output_tokens for r in spent),
         "seconds_total": seconds, "model_cases": n, "price_per_m": PRICE_PER_M, "upper_price_per_m": UPPER_PRICE_PER_M,
+        "price_note": "per step: " + ", ".join(f"{s} on {step_model(s)}" for s in STEP_MODEL_ENV)
+                      + "; USD per 1M in/out: " + ", ".join(f"{m} {p[0]}/{p[1]}" for m, p in MODEL_PRICES.items()),
         "usd": total, "usd_upper": upper, "usd_per_model_case": total / n, "seconds_per_model_case": seconds / n,
         "tokens_per_model_case": sum(r.input_tokens + r.output_tokens for r in spent) / n,
         "full_run_model_cases": MODEL_CASES_IN_FULL_RUN,

@@ -31,6 +31,8 @@ class CaseResult:
     input_tokens: int = 0
     output_tokens: int = 0
     seconds: float = 0.0
+    cost_usd: float = 0.0                    # priced per step with each step's own model; 0 = price the totals at the mini rate
+    cost_upper_usd: float = 0.0
 
 
 ACCESS_ANSWERS = {"ALLOW", "REFUSE", "UNAUTHENTICATED"}
@@ -200,8 +202,8 @@ def render_markdown(report: dict) -> str:
         lines += ["", "## Cost and time",
                   f"- Tokens: **{cost['input_tokens']:,} in + {cost['output_tokens']:,} out**; time **{cost['seconds_total']:.0f} s** "
                   f"({cost['model_cases']} cases called a model)",
-                  f"- Cost at ${cost['price_per_m'][0]}/${cost['price_per_m'][1]} per 1M tokens (in/out): **${cost['usd']:.4f}**; "
-                  f"upper bound at ${cost['upper_price_per_m'][0]}/${cost['upper_price_per_m'][1]}: **${cost['usd_upper']:.4f}**",
+                  f"- Cost ({cost.get('price_note') or 'at $%s/$%s per 1M tokens (in/out)' % tuple(cost['price_per_m'])}): "
+                  f"**${cost['usd']:.4f}**; upper bound (prices x1.67): **${cost['usd_upper']:.4f}**",
                   f"- Mean per model case: ${cost['usd_per_model_case']:.5f}, {cost['seconds_per_model_case']:.1f} s, "
                   f"{cost['tokens_per_model_case']:,.0f} tokens",
                   f"- Projected full run (all {cost['full_run_model_cases']} model cases, 1 run): **${cost['projected_full_run_usd']:.2f}** "
