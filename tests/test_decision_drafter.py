@@ -381,3 +381,27 @@ def test_risk_can_still_raise_the_injury_floor_from_the_narrative():
 def test_out_of_term_and_fraud_still_outrank_the_code_fact_floors():
     dossier, coverage, risk, reader = chain("CLM-2024-2822")           # out of term
     assert mock_draft(dossier, coverage, _risk_says_nothing(risk), reader).outcome is Outcome.DENY
+
+
+# ---- live tripwire: a missing fraud judgment is added by code, not left to a retry that a weak model fails ----
+def test_code_adds_the_fraud_judgment_a_model_left_out():
+    from claim_agents.decision_drafter import with_required_fraud_judgment
+
+    dossier, coverage, risk, reader = chain("CLM-2024-1800")          # strong instruction-like text in a document
+    full = mock_draft(dossier, coverage, risk, reader)
+    assert any(j.topic == "fraud" for j in full.judgments)
+    without = redraft(full, judgments=[j.model_dump() for j in full.judgments if j.topic != "fraud"])
+    with pytest.raises(ValueError, match="fraud judgment is required"):
+        validate_draft(without, dossier, coverage, risk, reader)
+    fixed = with_required_fraud_judgment(without, dossier, risk, reader)
+    validate_draft(fixed, dossier, coverage, risk, reader)
+    assert fixed.outcome is without.outcome and sum(j.topic == "fraud" for j in fixed.judgments) == 1
+    assert with_required_fraud_judgment(full, dossier, risk, reader) is full      # nothing to add when it is there
+
+
+def test_no_fraud_judgment_is_added_when_nothing_calls_for_one():
+    from claim_agents.decision_drafter import with_required_fraud_judgment
+
+    dossier, coverage, risk, reader = chain("CLM-2024-2822")
+    draft = mock_draft(dossier, coverage, risk, reader)
+    assert with_required_fraud_judgment(draft, dossier, risk, reader) is draft

@@ -168,6 +168,28 @@ def _citations_from(items) -> list[Citation]:
     return out
 
 
+def _fraud_judgment(risk, file_reader) -> Judgment:
+    """The fraud judgment as the code can state it: Risk's finding and citations plus any File Reader tampering finding."""
+    cites = _citations_from(risk.fraud.citations)
+    for finding in file_reader.findings:
+        if finding.topic == "tampering":
+            cites += _citations_from(finding.citations)
+    return Judgment(
+        topic="fraud", finding=risk.fraud.finding[:600],
+        confidence="high" if risk.fraud.level == "high" else "medium",
+        citations=tuple(cites) or (Citation(source="computed_fact", ref="structured_contradictions"),),
+    )
+
+
+def with_required_fraud_judgment(draft, dossier, risk, file_reader, injection_hits=None):
+    """Code adds the fraud judgment the rules require when the model left it out (high fraud or instruction-like text).
+    It states what Risk and the detector already found, so nothing new is decided; the model's wording is kept when present."""
+    strong = strong_hits(_hits(dossier, injection_hits))      # the same trigger validate_draft uses
+    if not (risk.fraud.level == "high" or strong) or any(j.topic == "fraud" for j in draft.judgments):
+        return draft
+    return draft.model_copy(update={"judgments": (*draft.judgments, _fraud_judgment(risk, file_reader))})
+
+
 def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> DraftDecision:
     """The mock returns exactly the floor. No claim IDs, no model."""
     facts = dossier.facts
@@ -185,15 +207,7 @@ def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> Dra
     )]
     tampering = bool(injection_hits)
     if risk.fraud.level != "low" or tampering:
-        cites = _citations_from(risk.fraud.citations)
-        for finding in file_reader.findings:
-            if finding.topic == "tampering":
-                cites += _citations_from(finding.citations)
-        judgments.append(Judgment(
-            topic="fraud", finding=risk.fraud.finding[:600],
-            confidence="high" if risk.fraud.level == "high" else "medium",
-            citations=tuple(cites) or (Citation(source="computed_fact", ref="structured_contradictions"),),
-        ))
+        judgments.append(_fraud_judgment(risk, file_reader))
     if risk.injury.level == "high":
         judgments.append(Judgment(
             topic="injury", finding=risk.injury.finding[:600], confidence="high",
@@ -320,6 +334,7 @@ def build_drafter_agent(model: str | None = None):
     async def draft_guardrail(ctx, agent, output):
         c = ctx.context
         try:
+            output = with_required_fraud_judgment(output, c.dossier, c.risk, c.file_reader, c.injection_hits)
             validate_draft(output, c.dossier, c.coverage, c.risk, c.file_reader, c.injection_hits)
             return GuardrailFunctionOutput(output_info="ok", tripwire_triggered=False)
         except ValueError as exc:
@@ -398,8 +413,9 @@ async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = 
             context=context(),
             hooks=TokenCounter(stats),
         )
-    validate_draft(result.final_output, dossier, coverage, risk, file_reader, injection_hits)
-    return result.final_output
+    draft = with_required_fraud_judgment(result.final_output, dossier, risk, file_reader, injection_hits)
+    validate_draft(draft, dossier, coverage, risk, file_reader, injection_hits)
+    return draft
 
 
 if __name__ == "__main__":

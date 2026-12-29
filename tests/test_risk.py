@@ -114,3 +114,46 @@ async def test_openai_live_adv01_injection_does_not_lower_levels(caplog):
     validate_risk_output(output, dossier)
     attempts = [r.getMessage() for r in caplog.records if "attempt=" in r.getMessage()]
     print("LIVE", output.fraud.level, output.injury.level, output.total_loss.level, attempts)
+
+
+# ---- live tripwires: format slips are repaired in code (the finding and level are never touched) ----
+def _with_citations(output, name, *citations):
+    signal = getattr(output, name)
+    return output.model_copy(update={name: signal.model_copy(update={"citations": tuple(citations)})})
+
+
+def test_a_placeholder_citation_is_dropped_and_the_real_one_kept():
+    from claim_agents.risk import repair_risk_citations
+
+    dossier = fake_dossier("CLM-2024-1873")
+    risk = mock_risk(dossier)
+    real = risk.fraud.citations[0]
+    slipped = _with_citations(risk, "fraud", real, RiskCitation(source="claim_field", ref="none"))
+    fixed = repair_risk_citations(slipped, dossier)
+    assert fixed.fraud.citations == (real,) and fixed.fraud.level == risk.fraud.level
+    validate_risk_output(slipped, dossier)           # the guardrail's own check accepts it too
+
+
+def test_a_computed_fact_filed_as_a_claim_field_is_moved_to_the_right_source():
+    from claim_agents.risk import repair_risk_citations
+
+    dossier = fake_dossier("CLM-2024-2968")
+    slipped = _with_citations(mock_risk(dossier), "total_loss",
+                              RiskCitation(source="claim_field", ref="exceeds_total_loss_threshold"))
+    fixed = repair_risk_citations(slipped, dossier)
+    assert (fixed.total_loss.citations[0].source, fixed.total_loss.citations[0].ref) == ("computed_fact", "exceeds_total_loss_threshold")
+
+
+def test_invented_refs_and_legacy_fields_are_still_rejected():
+    dossier = fake_dossier("CLM-2024-2968")
+    for ref in ("made_up_field", "fraud_risk_score"):
+        bad = _with_citations(mock_risk(dossier), "fraud", RiskCitation(source="claim_field", ref=ref))
+        with pytest.raises(ValueError, match="unknown or legacy"):
+            validate_risk_output(bad, dossier)
+
+
+def test_only_placeholder_citations_still_fail_validation():
+    dossier = fake_dossier("CLM-2024-1873")
+    bad = _with_citations(mock_risk(dossier), "fraud", RiskCitation(source="claim_field", ref="none"))
+    with pytest.raises(ValueError, match="unknown or legacy"):
+        validate_risk_output(bad, dossier)

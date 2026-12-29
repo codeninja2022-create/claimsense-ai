@@ -100,7 +100,35 @@ def mock_risk(dossier) -> RiskOutput:
     return RiskOutput(claim_id=str(claim.claim_id), fraud=fraud, injury=injury, total_loss=total_loss)
 
 
+NOT_A_REFERENCE = {"", "none", "n/a", "na", "null", "nil", "-"}
+
+
+def repair_risk_citations(output: RiskOutput, dossier) -> RiskOutput:
+    """Fix two format slips weak models make, in code, without changing any finding or level:
+    a placeholder ref ("none") is not a citation and is dropped (a signal keeps at least one real citation or is left to
+    fail validation), and a claim_field/computed_fact citation filed under the wrong source is moved to the right one when
+    the name exists in exactly one of the two. Document citations are never touched."""
+    claim_fields = set(type(dossier.claim).model_fields) - set(LEGACY_CLAIM_FIELDS)
+    fact_fields = set(type(dossier.facts).model_fields) - set(LEGACY_FACT_FIELDS)
+    updates = {}
+    for name in ("fraud", "injury", "total_loss"):
+        signal = getattr(output, name)
+        fixed = []
+        for c in signal.citations:
+            if c.source != "document" and c.ref.strip().lower() in NOT_A_REFERENCE:
+                continue
+            if c.source == "claim_field" and c.ref not in claim_fields and c.ref in fact_fields:
+                c = c.model_copy(update={"source": "computed_fact"})
+            elif c.source == "computed_fact" and c.ref not in fact_fields and c.ref in claim_fields:
+                c = c.model_copy(update={"source": "claim_field"})
+            fixed.append(c)
+        if tuple(fixed) != signal.citations and fixed:
+            updates[name] = signal.model_copy(update={"citations": tuple(fixed)})
+    return output.model_copy(update=updates) if updates else output
+
+
 def validate_risk_output(output: RiskOutput, dossier) -> None:
+    output = repair_risk_citations(output, dossier)
     claim, facts = dossier.claim, dossier.facts
     if output.claim_id != str(claim.claim_id):
         raise ValueError(f"claim_id mismatch: {output.claim_id}")
@@ -211,8 +239,9 @@ async def run_risk(dossier, model: str | None = None, stats: dict | None = None)
             context=SimpleNamespace(dossier=dossier),
             hooks=TokenCounter(stats),
         )
-    validate_risk_output(result.final_output, dossier)
-    return result.final_output
+    output = repair_risk_citations(result.final_output, dossier)
+    validate_risk_output(output, dossier)
+    return output
 
 
 if __name__ == "__main__":
