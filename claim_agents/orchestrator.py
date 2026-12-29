@@ -24,6 +24,7 @@ from claim_agents import risk as risk_mod
 from claim_agents.decision_drafter import outcome_floor, validate_draft
 from claim_agents.injection import scan_document_texts, strong_hits, weak_hits
 from claim_agents.payout import compute_payout
+from claim_agents.runstats import describe_error
 from claim_agents.workflow_store import RunBusy, RunNotResumable, WorkflowStore
 from contracts.common import Provenance
 from contracts.coverage import CoverageOutput
@@ -288,11 +289,11 @@ async def run_claim(
         except Exception as exc:
             store.save_step(run_id, step, status="failed", input_hash=input_hash, prompt_version=prompt_version,
                             model=model, output=None, attempts=stats.get("attempts", 1), tokens=stats.get("tokens", 0),
-                            latency_ms=int((time.monotonic() - started) * 1000), error=f"{type(exc).__name__}: {exc}"[:500])
+                            latency_ms=int((time.monotonic() - started) * 1000), error=describe_error(exc)[:1000])
             store.heartbeat(run_id)
             steps_info[step] = {"source": "failed", "attempts": stats.get("attempts", 1), "tokens": stats.get("tokens", 0)}
             spent["tokens"] += stats.get("tokens", 0)  # failed attempts still cost tokens
-            raise StepFailed(f"{step}: {type(exc).__name__}: {exc}") from exc
+            raise StepFailed(f"{step}: {describe_error(exc)}") from exc
         store.save_step(run_id, step, status="ok", input_hash=input_hash, prompt_version=prompt_version, model=model,
                         output=output.model_dump(mode="json"), attempts=stats.get("attempts", 1),
                         tokens=stats.get("tokens", 0), latency_ms=int((time.monotonic() - started) * 1000))

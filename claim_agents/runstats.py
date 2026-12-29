@@ -23,3 +23,17 @@ class TokenCounter(RunHooks):
             # The split is what a price is computed from (the eval harness reads it; nothing in the pipeline depends on it).
             self.stats["input_tokens"] = self.stats.get("input_tokens", 0) + int(getattr(usage, "input_tokens", 0) or 0)
             self.stats["output_tokens"] = self.stats.get("output_tokens", 0) + int(getattr(usage, "output_tokens", 0) or 0)
+
+
+def describe_error(exc: BaseException) -> str:
+    """`Class: message`, plus which output guardrail tripped and why. The SDK's own message for a tripwire
+    ("Guardrail OutputGuardrail triggered tripwire") says neither, so the reason is read from the guardrail result."""
+    text = f"{type(exc).__name__}: {exc}"
+    result = getattr(exc, "guardrail_result", None)
+    if result is not None:
+        try:
+            name = result.guardrail.get_name()
+            text += f" [{name}: {result.output.output_info}]"
+        except AttributeError:
+            pass
+    return text

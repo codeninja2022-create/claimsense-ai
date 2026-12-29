@@ -27,6 +27,17 @@ class CoverageRunContext:
     retrieved: list[dict[str, object]] = field(default_factory=list)
     # async (claim_id, query) -> {"hits": [...]}. The governed MCP search, or a fake injected by tests/mock mode.
     search: object = None
+    searches: int = 0       # how many times the model has called the search tool
+
+
+def max_searches() -> int:
+    """Cap on search_coverage_clauses calls per Coverage run. Past it the tool stops searching and returns what it has."""
+    return int(os.getenv("COVERAGE_MAX_SEARCHES", "3"))
+
+
+def max_turns() -> int:
+    """Model turns allowed per Coverage run: the searches, one answer, and two turns of slack."""
+    return int(os.getenv("COVERAGE_MAX_TURNS", str(max_searches() + 3)))
 
 
 @function_tool
@@ -36,6 +47,13 @@ async def search_coverage_clauses(
 ) -> str:
     if ctx.context.search is None:
         raise RuntimeError("Coverage has no search function: inject the MCP search (or a fake in mock mode)")
+    ctx.context.searches += 1
+    if ctx.context.searches > max_searches():
+        # Stop the loop: no more searching, hand back what was already retrieved and tell the model to answer.
+        return json.dumps({
+            "note": f"Search limit of {max_searches()} reached. Answer now using only these already retrieved clauses.",
+            "hits": ctx.context.retrieved,
+        }, ensure_ascii=False)
     result = await ctx.context.search(ctx.context.claim_id, query)
     hits = result["hits"]
     ctx.context.retrieved.extend(hits)
@@ -170,7 +188,7 @@ async def run_coverage(dossier, model: str | None = None, stats: dict | None = N
     logger.info("coverage claim=%s attempt=1", context.claim_id)
     note(stats, 1)
     try:
-        result = await Runner.run(agent, prompt, context=context, hooks=TokenCounter(stats))
+        result = await Runner.run(agent, prompt, context=context, hooks=TokenCounter(stats), max_turns=max_turns())
     except OutputGuardrailTripwireTriggered as exc:
         reason = exc.guardrail_result.output.output_info
         logger.info("coverage claim=%s attempt=2 reason=%s", context.claim_id, reason)
@@ -185,6 +203,7 @@ async def run_coverage(dossier, model: str | None = None, stats: dict | None = N
             "with exact quotes.",
             context=context,
             hooks=TokenCounter(stats),
+            max_turns=max_turns(),
         )
     validate_coverage_citations(result.final_output, context)
     return result.final_output

@@ -188,3 +188,55 @@ def test_mock_coverage_and_default_runners_require_a_search():
         mock_coverage(fake_dossier("CLM-2024-2895"))
     with pytest.raises(ValueError):
         default_runners("mock")
+
+
+@pytest.mark.asyncio
+async def test_search_tool_stops_searching_after_the_cap_and_returns_what_it_has(monkeypatch):
+    """A weak model that keeps searching must not loop: past the cap the tool no longer calls the search."""
+    import json
+    from agents.tool_context import ToolContext
+    from claim_agents.coverage import search_coverage_clauses
+    from tests.fake_search import fake_search_async
+
+    monkeypatch.setenv("COVERAGE_MAX_SEARCHES", "2")
+    calls = []
+
+    async def counting(claim_id, query):
+        calls.append(query)
+        return await fake_search_async(claim_id, query)
+
+    context = CoverageRunContext(claim_id="CLM-2024-2822", search=counting)
+    args = '{"query":"pothole collision"}'
+    outputs = []
+    for _ in range(4):
+        wrapper = ToolContext(context=context, tool_name="search_coverage_clauses", tool_call_id="t", tool_arguments=args)
+        outputs.append(await search_coverage_clauses.on_invoke_tool(wrapper, args))
+
+    assert len(calls) == 2 and context.searches == 4          # the 3rd and 4th calls never reached the search
+    capped = json.loads(outputs[3])
+    assert "limit" in capped["note"] and capped["hits"]       # told to answer, handed the clauses already found
+    assert {h["clause_id"] for h in capped["hits"]} == set(context.retrieved_ids)
+
+
+def test_turn_limit_follows_the_search_cap(monkeypatch):
+    from claim_agents.coverage import max_searches, max_turns
+
+    assert (max_searches(), max_turns()) == (3, 6)
+    monkeypatch.setenv("COVERAGE_MAX_SEARCHES", "1")
+    assert max_turns() == 4
+    monkeypatch.setenv("COVERAGE_MAX_TURNS", "9")
+    assert max_turns() == 9
+
+
+def test_describe_error_names_the_guardrail_and_the_reason():
+    from types import SimpleNamespace
+    from claim_agents.runstats import describe_error
+
+    exc = RuntimeError("Guardrail OutputGuardrail triggered tripwire")
+    exc.guardrail_result = SimpleNamespace(
+        guardrail=SimpleNamespace(get_name=lambda: "risk_guardrail"),
+        output=SimpleNamespace(output_info="injury cannot be low: injuries_reported is true"),
+    )
+    text = describe_error(exc)
+    assert "risk_guardrail" in text and "injury cannot be low" in text
+    assert describe_error(ValueError("plain")) == "ValueError: plain"

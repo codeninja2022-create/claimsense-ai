@@ -12,6 +12,7 @@ from claim_agents.coverage_line import code_coverage_line
 from claim_agents.file_reader import normalize_quote
 from claim_agents.injection import InjectionHit, guardrail_summary, scan_document_texts, strong_hits
 from claim_agents.risk import LEGACY_CLAIM_FIELDS, LEGACY_FACT_FIELDS, fraud_contradictions
+from contracts.records import DocumentType
 from contracts.decision import Citation, DraftDecision, Judgment, Outcome, RouteTarget
 
 logger = logging.getLogger(__name__)
@@ -41,13 +42,31 @@ def _hits(dossier, injection_hits) -> tuple[InjectionHit, ...]:
     return scan_document_texts(dossier.document_texts) if injection_hits is None else tuple(injection_hits)
 
 
-def _has_liability_or_medpay(policy) -> bool:
-    """Third-party injury or medical-payments cover exists on the policy (code reads the limits)."""
+# Incident types where another person or vehicle was involved, so bodily-injury liability can respond (D-016, refined D-018).
+# Decided from the incident type label in code, never by a model.
+OTHER_PARTY_WORDS = (
+    "rear-end", "side-swipe", "t-bone", "frontal", "multi-vehicle", "pileup", "pedestrian", "hit and run",
+    "parking lot collision", "backing", "low-speed collision", "underride", "parked vehicle struck",
+)
+
+
+def other_party_involved(claim) -> bool:
+    label = claim.incident_type.lower()
+    return "single-vehicle" not in label and any(word in label for word in OTHER_PARTY_WORDS)
+
+
+def injury_cover_applies(policy, claim) -> bool:
+    """Medpay pays the policyholder's own people. Liability pays other people, so it needs another party in the incident."""
     try:
         bodily_injury_limit = int(str(policy.liability_limit).split("/")[0])
     except ValueError:
         bodily_injury_limit = 0
-    return bodily_injury_limit > 0 or policy.medpay_limit_usd > 0
+    return policy.medpay_limit_usd > 0 or (bodily_injury_limit > 0 and other_party_involved(claim))
+
+
+def medical_report_on_file(dossier) -> bool:
+    """A MEDICAL_REPORT document exists for the claim: someone was treated, whatever the injury box says."""
+    return any(d.document_type is DocumentType.MEDICAL_REPORT for d in dossier.documents.documents)
 
 
 def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> Floor:
@@ -71,10 +90,10 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
         )
     not_carried = not coverage_unresolved and not carried[code_line]
     # Code facts set these floors on their own; Risk can only raise them (an injury implied by the narrative).
-    injuries = dossier.claim.injuries_reported
+    injuries = dossier.claim.injuries_reported or medical_report_on_file(dossier)
     injury_high = injuries or risk.injury.level == "high"
     total_loss_high = facts.exceeds_total_loss_threshold or risk.total_loss.level == "high"
-    injury_desk_first = not_carried and injuries and _has_liability_or_medpay(dossier.policy.policy)
+    injury_desk_first = not_carried and injuries and injury_cover_applies(dossier.policy.policy, dossier.claim)
     if not_carried and not injury_desk_first:
         return Floor(
             Outcome.DENY, None,
@@ -92,7 +111,9 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
                 reasons.append("The File Reader also reported a tampering finding.")
         return Floor(Outcome.FLAG, None, tuple(reasons), ())
     if injury_high:
-        why = "The claim reports injuries." if injuries else "Risk rates injury exposure high from the narrative or documents."
+        why = ("The claim reports injuries." if dossier.claim.injuries_reported else
+               "A medical report is on file, so someone was treated even though the injury box says no." if injuries else
+               "Risk rates injury exposure high from the narrative or documents.")
         if injury_desk_first:   # D-016: the vehicle line is not carried, but people were hurt and liability or medpay applies
             return Floor(
                 Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK,
@@ -101,7 +122,8 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
                 ("collision_carried", "comprehensive_carried"),
             )
         return Floor(Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK, (f"Injury exposure is high. {why}",),
-                     ("injuries_reported",) if injuries else ())
+                     (("injuries_reported",) if dossier.claim.injuries_reported else ("structured_contradictions",))
+                     if injuries else ())
     if total_loss_high:
         if facts.exceeds_total_loss_threshold:
             return Floor(
@@ -177,10 +199,15 @@ def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> Dra
             topic="injury", finding=risk.injury.finding[:600], confidence="high",
             citations=tuple(_citations_from(risk.injury.citations)),
         ))
-    elif dossier.claim.injuries_reported:      # Risk rated it lower than the code fact: the fact still stands
+    elif dossier.claim.injuries_reported or medical_report_on_file(dossier):   # a code fact Risk rated lower still stands
+        flag = dossier.claim.injuries_reported
         judgments.append(Judgment(
-            topic="injury", finding="The claim reports injuries (code fact); Risk rated the exposure lower.",
-            confidence="high", citations=(Citation(source="claim_field", ref="injuries_reported"),),
+            topic="injury",
+            finding=("The claim reports injuries" if flag else "A medical report is on file although the injury box says no")
+                    + " (code fact); Risk rated the exposure lower.",
+            confidence="high",
+            citations=(Citation(source="claim_field", ref="injuries_reported") if flag
+                       else Citation(source="computed_fact", ref="structured_contradictions"),),
         ))
     if risk.total_loss.level == "high":
         judgments.append(Judgment(

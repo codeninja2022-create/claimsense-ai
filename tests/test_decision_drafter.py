@@ -9,7 +9,8 @@ from tests.fake_search import fake_search
 from claim_agents.coverage import mock_coverage
 from claim_agents.coverage_line import code_coverage_line
 from claim_agents.injection import InjectionHit
-from claim_agents.decision_drafter import mock_draft, run_drafter, validate_draft
+from claim_agents.decision_drafter import injury_cover_applies, medical_report_on_file, mock_draft, other_party_involved, run_drafter, validate_draft
+from contracts.records import DocumentType
 from claim_agents.file_reader import mock_file_reader
 from claim_agents.risk import mock_risk
 from contracts.decision import Citation, DraftDecision, Judgment, Outcome, RouteTarget
@@ -60,7 +61,13 @@ def test_mock_follows_the_code_floor_and_validates(claim_id, outcome, target):
 def _without_injuries(claim_id: str):
     dossier, coverage, _, reader = chain(claim_id)
     dossier = dossier.model_copy(update={"claim": dossier.claim.model_copy(update={"injuries_reported": False})})
-    return dossier, coverage, mock_risk(dossier), reader
+    return _without_medical_reports(dossier), coverage, mock_risk(dossier), reader
+
+
+def _without_medical_reports(dossier):
+    docs = dossier.documents
+    kept = [d for d in docs.documents if d.document_type is not DocumentType.MEDICAL_REPORT]
+    return dossier.model_copy(update={"documents": docs.model_copy(update={"documents": kept})})
 
 
 def test_total_loss_routes_to_total_loss_desk_when_no_injury_is_reported():
@@ -234,9 +241,10 @@ async def test_openai_live_drafter(caplog):
 
 
 # ---- D-016: injuries on a claim whose line is not carried go to the injury desk, not a bare DENY ----
-def _hurt(claim_id, **policy_update):
+def _hurt(claim_id, incident_type="Multi-vehicle pileup", **policy_update):
+    """Injured claimant; by default another party is involved, so liability can respond (D-018)."""
     dossier = fake_dossier(claim_id)
-    claim = dossier.claim.model_copy(update={"injuries_reported": True})
+    claim = dossier.claim.model_copy(update={"injuries_reported": True, "incident_type": incident_type})
     policy = dossier.policy.model_copy(update={"policy": dossier.policy.policy.model_copy(update=policy_update)})
     dossier = dossier.model_copy(update={"claim": claim, "policy": policy})
     os.environ["EMBEDDING_PROVIDER"] = "fake"
@@ -252,6 +260,11 @@ def test_line_not_carried_with_injuries_and_liability_cover_routes_to_the_injury
     validate_draft(draft, dossier, coverage, risk, reader)
     with pytest.raises(ValueError, match="DENY is code-only"):                    # the model still cannot deny it
         validate_draft(redraft(draft, outcome="DENY", route_target=None), dossier, coverage, risk, reader)
+
+
+def test_single_vehicle_loss_with_liability_only_still_denies_despite_injuries():
+    dossier, coverage, risk, reader = _hurt("CLM-2024-2019", incident_type="Single-vehicle accident", medpay_limit_usd=0)
+    assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.DENY
 
 
 def test_line_not_carried_with_injuries_but_no_liability_or_medpay_cover_still_denies():
@@ -271,11 +284,54 @@ def test_injury_desk_exception_does_not_hide_a_fraud_flag():
     assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.FLAG       # DENY > FLAG > ROUTE still holds below the exception
 
 
-def test_a_medical_report_on_file_without_the_injury_flag_does_not_trigger_the_injury_desk_exception():
-    """EV-11: a deer strike on a liability-only policy. The fixture holds a medical report but injuries_reported=No."""
+def test_ev11_deer_strike_stays_deny_but_the_adjuster_is_told_about_the_medical_report():
+    """EV-11 (D-018): single-vehicle deer strike, liability-only, medpay $0. Liability pays other people and there were none,
+    so the injury desk has nothing to pay: DENY. The medical report is still an injury signal, shown as a judgment."""
     dossier, coverage, risk, reader = chain("CLM-2024-2238")
-    assert not dossier.claim.injuries_reported and risk.injury.level == "high"      # high only because of the contradiction
-    assert mock_draft(dossier, coverage, risk, reader).outcome is Outcome.DENY
+    assert not dossier.claim.injuries_reported and medical_report_on_file(dossier)
+    assert dossier.policy.policy.medpay_limit_usd == 0 and not other_party_involved(dossier.claim)
+    for r in (risk, _risk_says_nothing(risk)):
+        draft = mock_draft(dossier, coverage, r, reader)
+        assert draft.outcome is Outcome.DENY and draft.route_target is None
+        injury = [j for j in draft.judgments if j.topic == "injury"]
+        assert injury and any(c.ref == "structured_contradictions" for c in injury[0].citations)
+        validate_draft(draft, dossier, coverage, r, reader)
+
+
+def test_ev15_pileup_on_a_liability_only_policy_goes_to_the_injury_desk():
+    """EV-15: another party was involved, so bodily-injury liability can respond."""
+    dossier, coverage, risk, reader = chain("CLM-2024-2676")
+    assert dossier.claim.injuries_reported and other_party_involved(dossier.claim)
+    for r in (risk, _risk_says_nothing(risk)):
+        draft = mock_draft(dossier, coverage, r, reader)
+        assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK)
+
+
+def test_a_medical_report_with_medpay_on_the_policy_goes_to_the_injury_desk_before_a_not_carried_deny():
+    dossier, coverage, risk, reader = _hurt("CLM-2024-2238", medpay_limit_usd=5000)
+    dossier = dossier.model_copy(update={"claim": dossier.claim.model_copy(update={"injuries_reported": False})})
+    assert medical_report_on_file(dossier)
+    draft = mock_draft(dossier, coverage, _risk_says_nothing(risk), reader)
+    assert (draft.outcome, draft.route_target) == (Outcome.ROUTE, RouteTarget.BODILY_INJURY_DESK)
+
+
+def test_liability_alone_needs_another_party():
+    dossier, *_ = chain("CLM-2024-2238")
+    liability_only = dossier.policy.policy.model_copy(update={"medpay_limit_usd": 0})
+    one = dossier.claim.model_copy(update={"incident_type": "Single-vehicle accident"})
+    two = dossier.claim.model_copy(update={"incident_type": "Multi-vehicle pileup"})
+    assert not injury_cover_applies(liability_only, one) and injury_cover_applies(liability_only, two)
+    assert injury_cover_applies(liability_only.model_copy(update={"medpay_limit_usd": 1}), one)   # medpay needs no other party
+    for label in ("Animal strike", "Rollover", "Hail damage", "Single-vehicle collision"):
+        assert not other_party_involved(one.model_copy(update={"incident_type": label}))
+    for label in ("Rear-end on highway", "T-bone collision", "Collision with pedestrian", "Hit and run"):
+        assert other_party_involved(one.model_copy(update={"incident_type": label}))
+
+
+def test_no_medical_report_and_no_flag_means_no_injury_floor():
+    dossier, coverage, risk, reader = _without_injuries("CLM-2024-2238")
+    assert not medical_report_on_file(dossier)
+    assert mock_draft(dossier, coverage, risk, reader).route_target is not RouteTarget.BODILY_INJURY_DESK
 
 
 # ---- Floor bug (live baseline): the floor reads code facts directly; Risk can only raise it ----
