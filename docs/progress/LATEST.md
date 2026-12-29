@@ -8,7 +8,7 @@ Updated 2026-12-27.
 | Modules 1–6 | done / approved |
 | Module 7 (Entra ID auth, on-behalf-of, audit at both ends) | **done** (live Entra run with the model: PASS) |
 | Module 8 (human approval, write-back, idempotency, concurrency) | **done** (304 backend + 14 frontend tests, CI green, live Entra run PASS, browser sign-in works) |
-| Module 9 (offline evals, CI gate) | plan written, awaiting approval (`PLAN_M9.md`) |
+| Module 9 (offline evals, CI gate) | built (150 cases, mock + live runners, CI gate); mock gate green, live gate FAIL on gpt-4o-mini, known gaps in `BASELINE_M9.md` |
 | Modules 9+ | not started |
 
 ## Module 8 in one paragraph
