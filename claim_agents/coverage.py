@@ -13,11 +13,11 @@ from claim_agents.coverage_line import code_coverage_line
 from contracts.coverage import CoverageCitation, CoverageOutput
 
 logger = logging.getLogger(__name__)
-PROMPT_VERSION = "coverage-3"  # bump when instructions or prompt layout change; part of the checkpoint hash
+PROMPT_VERSION = "coverage-4"  # bump when instructions or prompt layout change; part of the checkpoint hash
 
 
 def resolve_model(model: str | None = None) -> str:
-    return model or os.getenv("MODEL_LARGE", "gpt-4o")
+    return model or os.getenv("MODEL_LARGE", "gpt-4o-mini")
 
 
 @dataclass
@@ -147,6 +147,23 @@ def validate_coverage_citations(output: CoverageOutput, context: CoverageRunCont
                     )
 
 
+LINE_TABLE = (
+    "Coverage line definitions (coverage_line must follow them; code applies the same table, and a different line "
+    "sends the claim to a human):\n"
+    "- comprehensive: damage NOT caused by hitting or being hit as part of a driving collision: hail, flood, "
+    "theft, carjacking, fire, vandalism (keyed paint), storm damage, falling objects or branches, and animal strikes "
+    "(a deer or other animal).\n"
+    "- collision: the vehicle hit, or was hit by, another vehicle or an object, or overturned: rear-end, side-swipe, "
+    "T-bone, parking-lot and backing accidents, hitting a pole, pothole or curb, single-vehicle crash, rollover, "
+    "hit and run, and any other loss that is not in the comprehensive list.\n"
+    "- none: only when the loss fits neither line (wear and tear, mechanical failure, an intentional act) or when "
+    "the wording supports both lines and you cannot tell which; say why in the reasoning. Never pick a line "
+    "to match the policy, because which lines the policy carries is decided elsewhere.\n"
+    "A loss that mentions an animal or a storm but was caused by hitting an object (swerving into a pole) is "
+    "ambiguous: use none and explain.\n\n"
+)
+
+
 def build_coverage_agent(model: str | None = None):
     from agents import Agent, GuardrailFunctionOutput, output_guardrail
 
@@ -164,6 +181,7 @@ def build_coverage_agent(model: str | None = None):
     return Agent(
         name="Coverage",
         instructions=(
+            LINE_TABLE +
             "Classify the loss from its wording and search policy coverage and exclusion wording "
             "with search_coverage_clauses. Cite clause IDs with quotes copied character for character from the "
             "retrieved clause text. List every clause ID you cite as a coverage-granting or exclusion clause in "

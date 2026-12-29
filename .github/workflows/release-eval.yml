@@ -1,0 +1,46 @@
+name: release-eval
+
+# The release gate: the full 150-case golden set against the real model. Manual only (it costs money: about $0.50 per run
+# on gpt-4o-mini, D-019). Needs a repository secret OPENAI_API_KEY. The mock gate in ci.yml runs on every push instead.
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Runs per case (the gate uses the worst run per metric)"
+        default: "1"
+      max_cost_usd:
+        description: "Stop starting new cases once the spend passes this many USD"
+        default: "2"
+
+jobs:
+  live-gate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: claimsense
+          POSTGRES_USER: claimsense
+          POSTGRES_PASSWORD: claimsense
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U claimsense" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://claimsense:claimsense@localhost:5432/claimsense
+      PYTHONPATH: .
+      MODEL_SMALL: gpt-4o-mini
+      MODEL_LARGE: gpt-4o-mini
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt python-dotenv
+      - name: Load the evaluation database
+        run: python -m evals.golden.load --reset
+      - name: Golden-set gate (live)
+        run: python -m evals.run_golden --mode live --runs "${{ inputs.runs }}" --max-cost "${{ inputs.max_cost_usd }}" --gate --out release_live
+      - name: Golden-set report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: golden-live-report, path: "evidence/module9/release_live.*", if-no-files-found: ignore }

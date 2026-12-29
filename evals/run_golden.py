@@ -40,7 +40,7 @@ UPPER_PRICE_PER_M = (0.25, 1.00)
 MODEL_PRICES = {"gpt-4o-mini": (0.15, 0.60), "gpt-4o": (2.50, 10.00)}
 UPPER_FACTOR = 1.67
 STEP_MODEL_ENV = {"file_reader": ("MODEL_SMALL", "gpt-4o-mini"), "risk": ("MODEL_SMALL", "gpt-4o-mini"),
-                  "coverage": ("MODEL_LARGE", "gpt-4o"), "drafter": ("MODEL_LARGE", "gpt-4o")}
+                  "coverage": ("MODEL_LARGE", "gpt-4o-mini"), "drafter": ("MODEL_LARGE", "gpt-4o-mini")}
 
 
 def step_model(step: str) -> str:
@@ -141,6 +141,7 @@ def instrument(runners: dict, acc: dict) -> dict:
 
 async def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int) -> CaseResult:
     from claim_agents.orchestrator import default_runners, run_claim
+    from claim_agents.runstats import take_repairs
     from contracts.common import Provenance
     from dossier.assembly import assemble_dossier
     from dossier.postgres_data_source import PostgresDataSource
@@ -151,6 +152,7 @@ async def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int
     acc = {"input": 0, "output": 0}
     runners = instrument(runners, acc)
     wipe_runs(dsn, man["claim_id"])
+    take_repairs()                       # clear any left over from the previous case
     started = time.monotonic()
     try:
         result = await run_claim(
@@ -159,7 +161,7 @@ async def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int
     except Exception as exc:  # the harness never lets one case stop the run
         return CaseResult(case["case_id"], run, None, error=f"{type(exc).__name__}: {exc}"[:200])
     tokens = sum(int(s.get("tokens", 0)) for s in result.steps.values())
-    timing = {"tokens": tokens, "input_tokens": acc["input"], "output_tokens": acc["output"],
+    timing = {"repairs": tuple(take_repairs()), "tokens": tokens, "input_tokens": acc["input"], "output_tokens": acc["output"],
               "cost_usd": acc.get("usd", 0.0), "cost_upper_usd": acc.get("usd", 0.0) * UPPER_FACTOR,
               "seconds": time.monotonic() - started}
     if result.recommendation is None:
@@ -428,6 +430,15 @@ def main(argv: list[str] | None = None) -> int:
     if not full:
         report["subset"] = args.subset or "custom"
     report["cost"] = cost_block(results)
+    repaired = {}
+    for r in results:
+        if r.repairs:
+            repaired.setdefault(r.case_id, []).extend(r.repairs)
+    by_kind: dict[str, int] = {}
+    for items in repaired.values():
+        for item in items:
+            by_kind[item["kind"]] = by_kind.get(item["kind"], 0) + 1
+    report["citation_repairs"] = {"total": sum(by_kind.values()), "by_kind": by_kind, "by_case": repaired}
     if aborted:
         report["aborted"] = aborted
     for row in report["cases"]:                                  # per-case tokens, time and cost next to the verdict

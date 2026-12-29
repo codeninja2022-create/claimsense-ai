@@ -5,7 +5,7 @@ import os
 import logging
 from types import SimpleNamespace
 
-from claim_agents.runstats import TokenCounter, note
+from claim_agents.runstats import TokenCounter, note, record_repair
 from claim_agents.file_reader import normalize_quote, wrap_document_text
 from claim_agents.injection import guardrail_summary, scan_document_texts, strong_hits
 from contracts.risk import RiskCitation, RiskOutput, RiskSignal
@@ -100,29 +100,38 @@ def mock_risk(dossier) -> RiskOutput:
     return RiskOutput(claim_id=str(claim.claim_id), fraud=fraud, injury=injury, total_loss=total_loss)
 
 
-NOT_A_REFERENCE = {"", "none", "n/a", "na", "null", "nil", "-"}
-
-
-def repair_risk_citations(output: RiskOutput, dossier) -> RiskOutput:
-    """Fix two format slips weak models make, in code, without changing any finding or level:
-    a placeholder ref ("none") is not a citation and is dropped (a signal keeps at least one real citation or is left to
-    fail validation), and a claim_field/computed_fact citation filed under the wrong source is moved to the right one when
-    the name exists in exactly one of the two. Document citations are never touched."""
+def repair_risk_citations(output: RiskOutput, dossier, record: bool = False) -> RiskOutput:
+    """Fix citation slips weak models make, in code, without changing any finding or level (D-020):
+    a claim_field/computed_fact citation filed under the wrong source moves to the right one when the name exists in
+    exactly one of the two; a placeholder ref ("none") or a ref that exists nowhere (or is a legacy field) is dropped,
+    but only if the signal keeps at least one valid citation. Document citations are never touched, and a signal left
+    with no valid citation still fails validation. `record` logs and counts each repair (the persisted output only)."""
     claim_fields = set(type(dossier.claim).model_fields) - set(LEGACY_CLAIM_FIELDS)
     fact_fields = set(type(dossier.facts).model_fields) - set(LEGACY_FACT_FIELDS)
     updates = {}
     for name in ("fraud", "injury", "total_loss"):
         signal = getattr(output, name)
-        fixed = []
+        fixed, dropped, moved = [], [], []
         for c in signal.citations:
-            if c.source != "document" and c.ref.strip().lower() in NOT_A_REFERENCE:
-                continue
             if c.source == "claim_field" and c.ref not in claim_fields and c.ref in fact_fields:
+                moved.append(c.ref)
                 c = c.model_copy(update={"source": "computed_fact"})
             elif c.source == "computed_fact" and c.ref not in fact_fields and c.ref in claim_fields:
+                moved.append(c.ref)
                 c = c.model_copy(update={"source": "claim_field"})
             fixed.append(c)
-        if tuple(fixed) != signal.citations and fixed:
+        valid = [c for c in fixed if c.source == "document"
+                 or (c.source == "claim_field" and c.ref in claim_fields)
+                 or (c.source == "computed_fact" and c.ref in fact_fields)]
+        if valid and len(valid) < len(fixed):
+            dropped = [c.ref for c in fixed if c not in valid]
+            fixed = valid
+        if record:
+            for ref in moved:
+                record_repair("risk", "source_moved", f"{name}: {ref}")
+            for ref in dropped:
+                record_repair("risk", "citation_dropped", f"{name}: {ref}")
+        if tuple(fixed) != signal.citations:
             updates[name] = signal.model_copy(update={"citations": tuple(fixed)})
     return output.model_copy(update=updates) if updates else output
 
@@ -239,7 +248,7 @@ async def run_risk(dossier, model: str | None = None, stats: dict | None = None)
             context=SimpleNamespace(dossier=dossier),
             hooks=TokenCounter(stats),
         )
-    output = repair_risk_citations(result.final_output, dossier)
+    output = repair_risk_citations(result.final_output, dossier, record=True)
     validate_risk_output(output, dossier)
     return output
 

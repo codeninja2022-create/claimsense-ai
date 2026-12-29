@@ -37,3 +37,21 @@ def describe_error(exc: BaseException) -> str:
         except AttributeError:
             pass
     return text
+
+
+# Citation repairs (D-020): each time code fixes or drops a citation slip, it is logged and counted here.
+# The eval harness reads and clears the list per case; nothing in the pipeline depends on it.
+import logging as _logging
+
+_repairs: list[dict] = []
+
+
+def record_repair(step: str, kind: str, detail: str) -> None:
+    _logging.getLogger("claim_agents.repairs").info("citation repair step=%s kind=%s %s", step, kind, detail)
+    _repairs.append({"step": step, "kind": kind, "detail": detail[:200]})
+
+
+def take_repairs() -> list[dict]:
+    out = list(_repairs)
+    _repairs.clear()
+    return out

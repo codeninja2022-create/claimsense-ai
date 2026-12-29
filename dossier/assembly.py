@@ -6,6 +6,7 @@ from decimal import Decimal
 from contracts.decision import ComputedFacts
 from dossier.data_source import ClaimDataSource
 from dossier.facts import TOTAL_LOSS_THRESHOLD, computed_facts
+from dossier.fraud_facts import document_fraud_facts, repeat_claims_fact
 from dossier.models import Dossier, DossierVehicle
 from dossier.document_rules import expected_documents
 
@@ -47,12 +48,15 @@ def assemble_dossier(
         documents_expected=expected_documents(claim),
         documents_missing=missing_types,
         documents_ocr_pending=pending_ids,
-        structured_contradictions=tuple(facts["contradictions"]),
+        structured_contradictions=tuple(facts["contradictions"]) + repeat_claims_fact(int(facts["prior_computed"])),
     )
     document_texts = tuple(
         source.get_document_text(claim_id, str(document.document_id))
         for document in documents
     )
+    # Dates, VINs and names in the documents are checked in code (D-020); they join the other structured contradictions.
+    facts_model = facts_model.model_copy(update={"structured_contradictions": facts_model.structured_contradictions
+                                                 + document_fraud_facts(claim, policy, documents, document_texts)})
     vehicle = DossierVehicle(
         vin=claim.vehicle_vin,
         vehicle_year=claim.vehicle_year,

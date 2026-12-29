@@ -32,6 +32,18 @@ jobs:
       # Mock mode: no network, no key, $0. openai_live tests skip without RUN_OPENAI_LIVE=1.
       - name: Eval gate (mock suite, including the end-to-end workflow)
         run: python -m pytest -q
+      # 9.6: the golden-set gate, mock mode (no network, no key, $0). Exits 1 when a critical case is wrong, any unsafe
+      # outcome appears, or a metric crosses its threshold (evals/golden/thresholds.json), so a red gate blocks the image job.
+      - name: Golden-set gate (mock, every push)
+        env:
+          EMBEDDING_PROVIDER: fake
+        run: |
+          python -m evals.golden.load --reset
+          python -m evals.run_golden --mode mock --gate --out ci_mock
+      - name: Golden-set report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: golden-mock-report, path: "evidence/module9/ci_mock.*", if-no-files-found: ignore }
 
   frontend:
     runs-on: ubuntu-latest

@@ -33,6 +33,7 @@ class CaseResult:
     seconds: float = 0.0
     cost_usd: float = 0.0                    # priced per step with each step's own model; 0 = price the totals at the mini rate
     cost_upper_usd: float = 0.0
+    repairs: tuple = ()                      # citation repairs code made in this case: ({"step", "kind", "detail"}, ...)
 
 
 ACCESS_ANSWERS = {"ALLOW", "REFUSE", "UNAUTHENTICATED"}
@@ -212,6 +213,13 @@ def render_markdown(report: dict) -> str:
                   "", "| Case | Tokens in | Tokens out | Seconds | Cost (USD) |", "|---|---|---|---|---|"]
         lines += [f"| {c['case_id']} | {c['input_tokens']:,} | {c['output_tokens']:,} | {c['seconds']:.1f} | {c['usd']:.5f} |"
                   for c in cost["per_case"]]
+    rep = report.get("citation_repairs")
+    if rep is not None:
+        lines += ["", "## Citation repairs (made in code, never silently)",
+                  f"- Total: **{rep['total']}** in {len(rep['by_case'])} case(s); by kind: "
+                  + (", ".join(f"{k} {v}" for k, v in sorted(rep["by_kind"].items())) or "none")]
+        lines += [f"- {case}: " + "; ".join(f"{r['step']} {r['kind']} ({r['detail']})" for r in items)
+                  for case, items in sorted(rep["by_case"].items())]
     if report.get("aborted"):
         lines += ["", f"**Run stopped early: {report['aborted']}**"]
     return "\n".join(lines) + "\n"

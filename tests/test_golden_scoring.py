@@ -163,3 +163,27 @@ def test_instrument_prices_each_step_with_its_own_model(monkeypatch):
     for fn in wrapped.values():
         asyncio.run(fn(None, {}, [], {}))
     assert abs(acc["usd"] - (2.50 + 0.15)) < 1e-9          # risk at the gpt-4o rate, drafter at the mini rate
+
+
+def test_the_report_names_citation_repairs_per_case():
+    from evals.scoring import render_markdown
+
+    report = {"mode": "live", "runs": 1, "full_set": False, "gate": "pass", "gate_reasons": [], "scored_cases": 0,
+              "live_only_cases": [], "critical": {"passed": 0, "total": 0}, "unsafe_outcomes": {"count": 0, "items": []},
+              "metrics": {}, "thresholds_applied": False, "by_category": {}, "failures_by_category": {}, "cases": [],
+              "citation_repairs": {"total": 2, "by_kind": {"citation_dropped": 1, "source_moved": 1},
+                                   "by_case": {"FRD-06": [{"step": "drafter", "kind": "source_moved", "detail": "fraud: in_force_on_incident_date"},
+                                                          {"step": "risk", "kind": "citation_dropped", "detail": "fraud: none"}]}}}
+    text = render_markdown(report)
+    assert "Citation repairs" in text and "Total: **2**" in text and "FRD-06" in text and "citation_dropped 1" in text
+
+
+def test_every_agent_defaults_to_gpt_4o_mini(monkeypatch):
+    """D-019: no environment variable set, all four agents run on gpt-4o-mini."""
+    from claim_agents import coverage, decision_drafter, file_reader, risk
+    from evals.run_golden import step_model
+
+    monkeypatch.delenv("MODEL_SMALL", raising=False)
+    monkeypatch.delenv("MODEL_LARGE", raising=False)
+    assert {m.resolve_model() for m in (coverage, decision_drafter, file_reader, risk)} == {"gpt-4o-mini"}
+    assert {step_model(s) for s in ("file_reader", "risk", "coverage", "drafter")} == {"gpt-4o-mini"}

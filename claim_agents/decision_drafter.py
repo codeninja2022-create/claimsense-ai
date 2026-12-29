@@ -7,12 +7,13 @@ import re
 from dataclasses import dataclass
 from types import SimpleNamespace
 
-from claim_agents.runstats import TokenCounter, note
+from claim_agents.runstats import TokenCounter, note, record_repair
 from claim_agents.coverage_line import code_coverage_line
 from claim_agents.file_reader import normalize_quote
 from claim_agents.injection import InjectionHit, guardrail_summary, scan_document_texts, strong_hits
 from claim_agents.risk import LEGACY_CLAIM_FIELDS, LEGACY_FACT_FIELDS, fraud_contradictions
 from contracts.records import DocumentType
+from dossier.fraud_facts import code_fraud_facts
 from contracts.decision import Citation, DraftDecision, Judgment, Outcome, RouteTarget
 
 logger = logging.getLogger(__name__)
@@ -20,7 +21,7 @@ PROMPT_VERSION = "decision_drafter-3"  # bump when instructions or prompt layout
 
 
 def resolve_model(model: str | None = None) -> str:
-    return model or os.getenv("MODEL_LARGE", "gpt-4o")
+    return model or os.getenv("MODEL_LARGE", "gpt-4o-mini")
 
 QUOTE_LIMIT = 300  # Citation.quote max length
 ID_PATTERN = re.compile(r"\b(?:CLM-\d{4}-\d{4}|POL-[A-Z]{3}-\d{5})\b")
@@ -100,8 +101,11 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
             (f"The policy does not carry the {code_line} coverage this loss falls under.",),
             ("collision_carried", "comprehensive_carried"),
         )
-    if risk.fraud.level == "high" or injection_hits:
+    code_fraud = code_fraud_facts(facts.structured_contradictions)
+    if risk.fraud.level == "high" or injection_hits or code_fraud:
         reasons = []
+        if code_fraud:       # D-020: code-checkable contradictions set the FLAG floor on their own
+            reasons.append("Code found: " + "; ".join(code_fraud))
         if risk.fraud.level == "high":
             reasons.append("Risk rates fraud exposure high.")
         if injection_hits:
@@ -181,11 +185,48 @@ def _fraud_judgment(risk, file_reader) -> Judgment:
     )
 
 
+def repair_draft_citations(draft, dossier, coverage, record: bool = False):
+    """Citation slips fixed in code, never touching a finding, an outcome or a quoted document text (D-020):
+    a claim_field/computed_fact filed under the wrong source moves to the right one; a clause id filed as a field becomes a
+    clause citation with the quote Coverage already gave for it; a ref that exists nowhere (or is legacy) is dropped, but only
+    when its judgment keeps at least one valid citation. `record` logs and counts each repair (the persisted draft only)."""
+    claim_fields = set(type(dossier.claim).model_fields) - set(LEGACY_CLAIM_FIELDS)
+    fact_fields = set(type(dossier.facts).model_fields) - set(LEGACY_FACT_FIELDS)
+    clause_quotes = {c.ref: c.quote for c in coverage.citations if c.source == "clause" and c.quote and len(c.quote) <= 300}
+    changed, judgments = False, []
+    for judgment in draft.judgments:
+        fixed = []
+        for c in judgment.citations:
+            new, kind = c, None
+            if c.source in ("claim_field", "computed_fact"):
+                if c.ref in clause_quotes:
+                    new, kind = Citation(source="clause", ref=c.ref, quote=clause_quotes[c.ref]), "clause_id_filed_as_field"
+                elif c.source == "claim_field" and c.ref not in claim_fields and c.ref in fact_fields:
+                    new, kind = c.model_copy(update={"source": "computed_fact"}), "source_moved"
+                elif c.source == "computed_fact" and c.ref not in fact_fields and c.ref in claim_fields:
+                    new, kind = c.model_copy(update={"source": "claim_field"}), "source_moved"
+            if kind and record:
+                record_repair("drafter", kind, f"{judgment.topic}: {c.ref}")
+            changed = changed or kind is not None
+            fixed.append(new)
+        valid = [c for c in fixed if c.source in ("clause", "document")
+                 or (c.source == "claim_field" and c.ref in claim_fields)
+                 or (c.source == "computed_fact" and c.ref in fact_fields)]
+        if valid and len(valid) < len(fixed):
+            if record:
+                for c in fixed:
+                    if c not in valid:
+                        record_repair("drafter", "citation_dropped", f"{judgment.topic}: {c.ref}")
+            fixed, changed = valid, True
+        judgments.append(judgment.model_copy(update={"citations": tuple(fixed)}) if tuple(fixed) != judgment.citations else judgment)
+    return draft.model_copy(update={"judgments": tuple(judgments)}) if changed else draft
+
+
 def with_required_fraud_judgment(draft, dossier, risk, file_reader, injection_hits=None):
     """Code adds the fraud judgment the rules require when the model left it out (high fraud or instruction-like text).
     It states what Risk and the detector already found, so nothing new is decided; the model's wording is kept when present."""
     strong = strong_hits(_hits(dossier, injection_hits))      # the same trigger validate_draft uses
-    if not (risk.fraud.level == "high" or strong) or any(j.topic == "fraud" for j in draft.judgments):
+    if not (risk.fraud.level == "high" or strong or code_fraud_facts(dossier.facts.structured_contradictions)) or any(j.topic == "fraud" for j in draft.judgments):
         return draft
     return draft.model_copy(update={"judgments": (*draft.judgments, _fraud_judgment(risk, file_reader))})
 
@@ -206,7 +247,7 @@ def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> Dra
         ) or (Citation(source="computed_fact", ref="in_force_on_incident_date"),),
     )]
     tampering = bool(injection_hits)
-    if risk.fraud.level != "low" or tampering:
+    if risk.fraud.level != "low" or tampering or code_fraud_facts(facts.structured_contradictions):
         judgments.append(_fraud_judgment(risk, file_reader))
     if risk.injury.level == "high":
         judgments.append(Judgment(
@@ -253,6 +294,7 @@ def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> Dra
 
 
 def validate_draft(draft: DraftDecision, dossier, coverage, risk, file_reader, injection_hits=None) -> None:
+    draft = repair_draft_citations(draft, dossier, coverage)
     claim, facts = dossier.claim, dossier.facts
     all_hits = _hits(dossier, injection_hits)
     injection_hits = strong_hits(all_hits)
@@ -282,7 +324,7 @@ def validate_draft(draft: DraftDecision, dossier, coverage, risk, file_reader, i
         )
     if draft.outcome is Outcome.APPROVE and draft.coverage_line != coverage.coverage_line:
         raise ValueError("APPROVE coverage_line must match the Coverage output")
-    if (risk.fraud.level == "high" or injection_hits) and not any(
+    if (risk.fraud.level == "high" or injection_hits or code_fraud_facts(facts.structured_contradictions)) and not any(
         j.topic == "fraud" for j in draft.judgments
     ):
         raise ValueError("a fraud judgment is required when fraud is high or instruction-like text is present")
@@ -413,7 +455,8 @@ async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = 
             context=context(),
             hooks=TokenCounter(stats),
         )
-    draft = with_required_fraud_judgment(result.final_output, dossier, risk, file_reader, injection_hits)
+    draft = repair_draft_citations(result.final_output, dossier, coverage, record=True)
+    draft = with_required_fraud_judgment(draft, dossier, risk, file_reader, injection_hits)
     validate_draft(draft, dossier, coverage, risk, file_reader, injection_hits)
     return draft
 
