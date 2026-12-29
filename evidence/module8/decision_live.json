@@ -3,11 +3,11 @@
   "mode": "live (model calls)",
   "claim": "CLM-2024-1800",
   "claim_status_before": [
-    "Approved",
+    "Pending Review",
     1
   ],
   "claim_status_after_bob_attempt": [
-    "Approved",
+    "Pending Review",
     1
   ],
   "claim_status_after": [
@@ -134,7 +134,7 @@
     "outcome": "FLAG",
     "route_target": null,
     "generated_by": "model",
-    "claim_status": "Approved",
+    "claim_status": "Pending Review",
     "claim_version": 1
   },
   "bob_poll_alice_run": 403,
