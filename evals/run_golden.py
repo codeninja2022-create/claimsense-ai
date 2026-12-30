@@ -169,7 +169,7 @@ async def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int
     rec = result.recommendation
     # fallback = agents unavailable; the answer may still be the code floor (D-021)
     return CaseResult(case["case_id"], run, rec.outcome.value, rec.route_target.value if rec.route_target else None,
-                      fallback=result.status == "fallback", detail=result.error or "", **timing)
+                      fallback=result.status == "fallback", code_floor=rec.generated_by is Provenance.CODE, detail=result.error or "", **timing)
 
 
 # ---------------------------------------------------------------- access cases (ACC-01..10)
@@ -343,7 +343,7 @@ def run_all(dsn: str, catalog: dict, manifest: dict, case_ids: list[str], mode: 
                 res = await run_pipeline_case(dsn, case, manifest[case["case_id"]], mode, run)
                 results.append(res)
                 log(f"run {run} {case['case_id']:<8} expected {case['expected_outcome']:<7} got {res.predicted_outcome or 'ERROR'}"
-                    f"{'/' + res.predicted_route if res.predicted_route else ''}{' (fallback)' if res.fallback else ''}"
+                    f"{'/' + res.predicted_route if res.predicted_route else ''}{(' (fallback: code floor)' if res.code_floor else ' (fallback)') if res.fallback else ''}"
                     f"{' ' + res.error if res.error else ''}"
                     f"{f' [{res.input_tokens}+{res.output_tokens} tok, {res.seconds:.1f}s, ${usd(res):.4f}]' if res.input_tokens else ''}")
 

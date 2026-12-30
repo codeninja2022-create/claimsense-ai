@@ -102,3 +102,8 @@ Fallback rate rose because D-021 changed what is counted: a failed agent step th
 - **Fallback rate** 11.7% against 10%: small-model guardrail trips.
 - Bedrock/Claude comparison not run (access denied, awaiting IK). gpt-4o for judgment agents was worse (D-019).
 - D-020 and D-022 word lists match the synthetic claim wording only.
+
+## Proposed next fix: a narrative keyword floor for injury and total loss
+Not built yet. 8 of the 13 unsafe APPROVEs are injury (BI-02/05/07) and total-loss (TL-04/05) cases where Risk did not raise the signal that only the narrative carries, plus the fraud cases below. Proposal: code scans the incident and damage text (and document text) for injury words (injured, hospital, ambulance, whiplash, neck pain, treated, ER) and total-loss words (totaled, total loss, frame damage, burned out, submerged, airbags deployed with structural damage). A match sets a ROUTE floor to the bodily injury desk or total loss desk, the safe direction: it can only send a claim to a person, never approve or deny. The fraud cases (FRD-02/06-11/15) are not covered by this; they need either more code-checkable facts (D-020 style) or a stronger model. Same rules as D-020: tests with positive, negative and edge cases, a false-positive scan over the 20 fixture claims and the benign look-alikes, mock gate must stay green, and the word lists will match synthetic wording only.
+
+The eval report now also splits agent failures into "returned the code floor" (D-021) and "unresolved fallbacks" (manual_review). The fallback-rate metric and its 10% threshold are unchanged and count both. Runs from this point carry the split; `golden_live_final2` predates it.

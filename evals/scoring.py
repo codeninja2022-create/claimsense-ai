@@ -24,7 +24,8 @@ class CaseResult:
     run: int
     predicted_outcome: str | None            # APPROVE/DENY/FLAG/ROUTE, or ALLOW/REFUSE/UNAUTHENTICATED for access cases
     predicted_route: str | None = None
-    fallback: bool = False
+    fallback: bool = False                   # an agent step failed (counts toward the fallback-rate threshold)
+    code_floor: bool = False                 # ...and the answer returned is the code floor (generated_by=code, D-021), not manual_review
     error: str | None = None                 # the run itself failed: counts as wrong, never as a pass
     tokens: int = 0
     detail: str = ""
@@ -161,7 +162,16 @@ def build_report(catalog: dict[str, dict], results: list[CaseResult], *, mode: s
         "metrics": metrics, "thresholds_applied": full,
         "by_category": by_category, "failures_by_category": failing_by_category, "cases": cases,
         "tokens": sum(r.tokens for r in results),
+        "fallback_split": fallback_split([r for r in results if r.case_id in scored_ids]),
     }
+
+
+def fallback_split(results: list[CaseResult]) -> dict:
+    """Agent failures, split by what the system answered (D-021). The fallback-rate threshold still counts all of them."""
+    failed = [r for r in results if r.fallback]
+    floor = sum(r.code_floor for r in failed)
+    return {"case_runs": len(results), "agent_failures": len(failed),
+            "returned_code_floor": floor, "unresolved_manual_review": len(failed) - floor}
 
 
 def pct(value: float | None) -> str:
@@ -186,6 +196,12 @@ def render_markdown(report: dict) -> str:
         sign = ">=" if HIGHER_IS_BETTER[name] else "<="
         result = "n/a" if m["meets_threshold"] is None else ("ok" if m["meets_threshold"] and not m["regressed"] else "FAIL")
         lines.append(f"| {LABELS[name]} | {pct(m['value'])} | {sign} {pct(m['threshold'])} | {pct(m['baseline'])} | {result} |")
+    split = report.get("fallback_split")
+    if split:
+        lines += ["", "Agent failures (the fallback-rate metric counts all of them): "
+                  f"**{split['agent_failures']}** case run(s), of which **{split['returned_code_floor']}** returned the code floor "
+                  f"(DENY, FLAG or a specific ROUTE desk, generated_by=code) and **{split['unresolved_manual_review']}** are "
+                  "unresolved fallbacks (ROUTE manual_review)."]
     lines += ["", "| Category | Passed | Cases |", "|---|---|---|"]
     lines += [f"| {k} | {v['passed']} | {v['cases']} |" for k, v in sorted(report["by_category"].items())]
     if report["failures_by_category"]:

@@ -187,3 +187,19 @@ def test_every_agent_defaults_to_gpt_4o_mini(monkeypatch):
     monkeypatch.delenv("MODEL_LARGE", raising=False)
     assert {m.resolve_model() for m in (coverage, decision_drafter, file_reader, risk)} == {"gpt-4o-mini"}
     assert {step_model(s) for s in ("file_reader", "risk", "coverage", "drafter")} == {"gpt-4o-mini"}
+
+
+def test_the_report_separates_unresolved_fallbacks_from_agent_failures_that_returned_the_code_floor():
+    from evals.scoring import render_markdown
+    cat = catalog(case("D1", "deny_out_of_term", outcome="DENY"), case("A1"), case("A2"), case("A3"))
+    results = [
+        CaseResult("D1", 1, "DENY", None, fallback=True, code_floor=True),                 # agents failed, code floor DENY returned
+        CaseResult("A1", 1, "ROUTE", "manual_review", fallback=True),                       # agents failed, APPROVE floor: unresolved
+        CaseResult("A2", 1, "ROUTE", "manual_review", fallback=True),
+        CaseResult("A3", 1, "APPROVE", None),                                                # no failure
+    ]
+    r = report(cat, results)
+    assert r["fallback_split"] == {"case_runs": 4, "agent_failures": 3, "returned_code_floor": 1, "unresolved_manual_review": 2}
+    assert r["metrics"]["fallback_rate"]["value"] == 0.75           # the threshold metric still counts every agent failure
+    text = render_markdown(r)
+    assert "**3** case run(s), of which **1** returned the code floor" in text and "**2** are unresolved fallbacks" in text
