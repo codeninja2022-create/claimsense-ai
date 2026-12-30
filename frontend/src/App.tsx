@@ -118,7 +118,7 @@ export default function App() {
               </li>
             ))}
           </ul>
-          <Review creds={creds} claimId={selected!} canDecide={!readOnly} />
+          <Review creds={creds} claimId={selected!} claim={detail.claim} canDecide={!readOnly} />
         </section>
       )}
     </main>

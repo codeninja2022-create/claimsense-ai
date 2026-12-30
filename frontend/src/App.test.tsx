@@ -126,3 +126,48 @@ test("the claims-system status is labelled and shown apart from the AI draft, so
   expect(draft).not.toHaveTextContent("Approved");
   expect(status.contains(draft)).toBe(false);
 });
+
+const approvedFacts = { documents_missing: [], repair_estimate_usd: "900.00", vehicle_acv_usd: "18500.00", repair_to_acv_ratio: "0.0486",
+  total_loss_threshold: "0.750", exceeds_total_loss_threshold: false, in_force_on_incident_date: true, days_outside_term: 0,
+  collision_deductible_usd: "1000.00", comprehensive_deductible_usd: "500.00" };
+
+test("the review screen shows key-fact cards and the code and model panels side by side", async () => {
+  drafted({ ...rec, outcome: "APPROVE", floor_outcome: "APPROVE", facts: approvedFacts, coverage_line: "collision",
+    responding_clauses: ["COLL-1"], payout: { basis: "repair", gross_usd: "900.00", deductible_usd: "1000.00", net_usd: "0.00" },
+    judgments: [{ topic: "coverage", finding: "x", confidence: "high", citations: [
+      { source: "clause", ref: "COLL-1", quote: "q" }, { source: "document", ref: "DOC-00054", quote: "q" }] }] });
+  await open();
+  const cards = screen.getByLabelText("Key facts");
+  expect(cards).toHaveTextContent("Incident date");
+  expect(cards).toHaveTextContent("$900.00");
+  expect(cards).toHaveTextContent("$18,500.00");
+  expect(cards).toHaveTextContent("$1,000.00");
+  expect(cards).toHaveTextContent("Injury reported");
+  const code = screen.getByLabelText("Computed by code");
+  expect(code).toHaveTextContent("4.9%");
+  expect(code).toHaveTextContent("75%");
+  expect(code).toHaveTextContent("Minimum outcome (floor)APPROVE");
+  const model = screen.getByLabelText("Model judgment");
+  expect(model).toHaveTextContent("collision");
+  expect(model).toHaveTextContent("COLL-1");
+  expect(model).toHaveTextContent("DOC-00054");
+});
+
+test("a loss below the deductible is labelled as approved with nothing payable, not denied", async () => {
+  drafted({ ...rec, outcome: "APPROVE", floor_outcome: "APPROVE", facts: approvedFacts,
+    payout: { basis: "repair", gross_usd: "900.00", deductible_usd: "1000.00", net_usd: "0.00" } });
+  await open();
+  expect(screen.getByLabelText("Computed by code")).toHaveTextContent(/below deductible: approved, nothing payable/);
+  expect(screen.getByLabelText("Computed by code")).not.toHaveTextContent(/deny|denied/i);
+});
+
+test("an above-deductible payout carries no below-deductible label, and a code-only draft shows no model judgment", async () => {
+  drafted({ ...rec, outcome: "APPROVE", floor_outcome: "APPROVE", facts: approvedFacts,
+    payout: { basis: "repair", gross_usd: "2000.00", deductible_usd: "1000.00", net_usd: "1000.00" } });
+  await open();
+  expect(screen.getByLabelText("Computed by code")).not.toHaveTextContent(/below deductible/);
+  cleanup();
+  drafted({ ...rec, generated_by: "code", outcome: "DENY", floor_outcome: "DENY", facts: approvedFacts });
+  await open();
+  expect(screen.getByLabelText("Model judgment")).toHaveTextContent(/No model judgment/);
+});

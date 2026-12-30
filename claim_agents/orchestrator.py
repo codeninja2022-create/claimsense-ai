@@ -209,6 +209,9 @@ def build_recommendation(dossier, run_id, draft: DraftDecision, up, hits, resume
     payout = compute_payout(dossier.facts, draft.coverage_line) if draft.outcome is Outcome.APPROVE else None
     notes = [f"FLOOR {floor.outcome.value}" + (f" ({floor.route_target.value})" if floor.route_target else "")
              + ": " + " ".join(floor.reasons)]
+    if payout is not None and payout.net_usd == 0 and payout.gross_usd > 0:
+        notes.append(f"BELOW_DEDUCTIBLE: the loss (${payout.gross_usd}) does not exceed the {draft.coverage_line} deductible "
+                     f"(${payout.deductible_usd}), so the claim is approved with a $0.00 payout.")
     if not at_floor:
         notes.append(f"ESCALATION: the model raised the outcome from {floor.outcome.value} to {draft.outcome.value}.")
     notes.extend(_guardrail_note(hits))

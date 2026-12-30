@@ -200,6 +200,28 @@ def test_a_code_floor_recommendation_can_be_confirmed_unlike_a_fallback():
     assert Recommendation.model_validate(result.recommendation.model_dump(mode="json")).generated_by is Provenance.CODE
 
 
+def test_a_loss_below_the_deductible_is_approved_with_zero_payout_and_labelled_not_denied():
+    def small_loss(claim_id, as_of):
+        d = fake_dossier(claim_id)
+        facts = d.facts.model_copy(update={"repair_estimate_usd": Decimal("100.00"), "repair_to_acv_ratio": Decimal("0.0100"),
+                                           "exceeds_total_loss_threshold": False})
+        return d.model_copy(update={"facts": facts})
+
+    result = asyncio.run(run_claim("CLM-2024-2895", AS_OF, user_id="alice", mode="mock", dossier_loader=small_loss,
+                                   runners=default_runners("mock", fake_search=fake_search)))
+    rec = result.recommendation
+    assert result.status == "succeeded" and rec.outcome is Outcome.APPROVE
+    assert rec.payout.gross_usd == Decimal("100.00") and rec.payout.net_usd == Decimal("0.00")
+    assert rec.payout.deductible_usd >= Decimal("100.00")
+    assert any(n.startswith("BELOW_DEDUCTIBLE") for n in rec.validator_notes)
+
+
+def test_a_loss_above_the_deductible_carries_no_below_deductible_label():
+    rec = run("CLM-2024-2895").recommendation
+    assert rec.outcome is Outcome.APPROVE and rec.payout.net_usd > 0
+    assert not any(n.startswith("BELOW_DEDUCTIBLE") for n in rec.validator_notes)
+
+
 def test_dossier_load_failure_is_an_error_not_a_fallback():
     def broken(claim_id, as_of):
         raise LookupError(claim_id)

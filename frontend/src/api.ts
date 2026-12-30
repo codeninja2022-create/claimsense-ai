@@ -26,7 +26,8 @@ export type Recommendation = {
   reasoning: string;
   payout: { basis: string; gross_usd: string; deductible_usd: string; net_usd: string } | null;
   validator_notes: string[];
-  judgments: Array<{ question?: string; answer?: string; evidence?: unknown }>;
+  judgments: Array<{ topic?: string; finding?: string; confidence?: string; citations?: Array<{ source: string; ref: string; quote?: string | null }> }>;
+  responding_clauses?: string[];
   facts: { documents_missing: string[] } & Record<string, unknown>;
   floor_outcome: Outcome | null;
   floor_route_target: string | null;

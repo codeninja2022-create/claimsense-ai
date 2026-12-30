@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   ApiError, getHistory, getRecommendation, newKey, recordDecision, requestDocuments, startRun, waitForRun,
-  type CurrentRecommendation, type Credentials, type Decision, type Outcome,
+  type CurrentRecommendation, type Credentials, type Decision, type Outcome, type Recommendation,
 } from "./api";
 
 const RANK: Record<Outcome, number> = { APPROVE: 0, ROUTE: 1, FLAG: 2, DENY: 3 };
@@ -11,7 +11,89 @@ const CATEGORIES = ["missed_fraud_signal", "wrong_coverage", "documents_insuffic
 const AGENTS = ["file_reader", "coverage", "risk", "drafter", "none"];
 const MIN_NOTE = 30;
 
-export default function Review({ creds, claimId, canDecide }: { creds: Credentials; claimId: string; canDecide: boolean }) {
+const dash = "—";
+const money = (v: unknown) => (v === null || v === undefined || v === "" ? dash : `$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+const yesNo = (v: unknown) => (v === true || String(v).toLowerCase() === "yes" || String(v).toLowerCase() === "true" ? "Yes"
+  : v === false || String(v).toLowerCase() === "no" || String(v).toLowerCase() === "false" ? "No" : dash);
+
+function Card({ label, value, note }: { label: string; value: string; note?: string }) {
+  return (
+    <div className="fact-card">
+      <div className="fact-label">{label}</div>
+      <div className="fact-value">{value}</div>
+      {note && <div className="fact-note">{note}</div>}
+    </div>
+  );
+}
+
+/** The deductible that applies: the payout's, else the draft's coverage line's, else both lines. */
+function deductibleCard(rec: Recommendation): { value: string; note?: string } {
+  const f = rec.facts as Record<string, unknown>;
+  if (rec.payout) return { value: money(rec.payout.deductible_usd), note: rec.coverage_line ?? undefined };
+  if (rec.coverage_line === "collision") return { value: money(f.collision_deductible_usd), note: "collision" };
+  if (rec.coverage_line === "comprehensive") return { value: money(f.comprehensive_deductible_usd), note: "comprehensive" };
+  return { value: dash, note: `collision ${money(f.collision_deductible_usd)} / comprehensive ${money(f.comprehensive_deductible_usd)}` };
+}
+
+function KeyFacts({ rec, claim }: { rec: Recommendation; claim?: Record<string, unknown> }) {
+  const f = rec.facts as Record<string, unknown>;
+  const ded = deductibleCard(rec);
+  return (
+    <div className="fact-cards" aria-label="Key facts">
+      <Card label="Incident date" value={String(claim?.incident_date ?? dash)} />
+      <Card label="Repair estimate" value={money(f.repair_estimate_usd)} />
+      <Card label="Vehicle value" value={money(f.vehicle_acv_usd)} />
+      <Card label="Deductible" value={ded.value} note={ded.note} />
+      <Card label="Injury reported" value={yesNo(claim?.injuries_reported)} />
+    </div>
+  );
+}
+
+function CodePanel({ rec, floor }: { rec: Recommendation; floor: string | null }) {
+  const f = rec.facts as Record<string, unknown>;
+  const ratio = f.repair_to_acv_ratio === undefined ? dash : `${(Number(f.repair_to_acv_ratio) * 100).toFixed(1)}%`;
+  const threshold = f.total_loss_threshold === undefined ? dash : `${(Number(f.total_loss_threshold) * 100).toFixed(0)}%`;
+  const inForce = f.in_force_on_incident_date === undefined ? dash
+    : f.in_force_on_incident_date ? "Yes" : `No (${String(f.days_outside_term)} days outside the term)`;
+  const belowDeductible = rec.payout !== null && Number(rec.payout.net_usd) === 0 && Number(rec.payout.gross_usd) > 0;
+  return (
+    <div className="panel" aria-label="Computed by code">
+      <h3>Computed by code</h3>
+      <dl>
+        <dt>Policy in force on incident date</dt><dd>{inForce}</dd>
+        <dt>Repair-to-value ratio</dt><dd>{ratio}{f.exceeds_total_loss_threshold ? " (at or above the total-loss threshold)" : ""}</dd>
+        <dt>Total-loss threshold</dt><dd>{threshold}</dd>
+        <dt>Payout</dt>
+        <dd>{rec.payout
+          ? <>net {money(rec.payout.net_usd)} (gross {money(rec.payout.gross_usd)}, deductible {money(rec.payout.deductible_usd)})
+              {belowDeductible && <strong> — below deductible: approved, nothing payable</strong>}</>
+          : "none (only an APPROVE has a payout)"}</dd>
+        <dt>Minimum outcome (floor)</dt><dd>{floor ?? dash}{rec.floor_route_target ? ` (${rec.floor_route_target})` : ""}</dd>
+      </dl>
+    </div>
+  );
+}
+
+function ModelPanel({ rec }: { rec: Recommendation }) {
+  const cites = rec.judgments.flatMap((j) => j.citations ?? []);
+  const unique = (source: string) => [...new Set(cites.filter((c) => c.source === source).map((c) => c.ref))];
+  const clauses = [...new Set([...(rec.responding_clauses ?? []), ...unique("clause")])];
+  const documents = unique("document");
+  return (
+    <div className="panel" aria-label="Model judgment">
+      <h3>Model judgment</h3>
+      {rec.generated_by !== "model" ? <p>No model judgment: the agents were unavailable.</p> : (
+        <dl>
+          <dt>Coverage line</dt><dd>{rec.coverage_line ?? dash}</dd>
+          <dt>Cited clauses</dt><dd>{clauses.length ? clauses.join(", ") : dash}</dd>
+          <dt>Cited documents</dt><dd>{documents.length ? documents.join(", ") : dash}</dd>
+        </dl>
+      )}
+    </div>
+  );
+}
+
+export default function Review({ creds, claimId, claim, canDecide }: { creds: Credentials; claimId: string; claim?: Record<string, unknown>; canDecide: boolean }) {
   const [current, setCurrent] = useState<CurrentRecommendation | null>(null);
   const [history, setHistory] = useState<Decision[]>([]);
   const [asOf, setAsOf] = useState("2024-12-31");
@@ -107,6 +189,7 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
       {!rec && !progress && <p>No draft yet.</p>}
       {rec && (
         <div>
+          <KeyFacts rec={rec} claim={claim} />
           {fallback && (
             <p role="note"><strong>Automated drafting did not complete.</strong> This is a fallback, not a judgment: it can
               only be overridden, not confirmed. Partial results below are labelled and are not a decision.</p>
@@ -119,7 +202,7 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
             {" "}A licensed adjuster must confirm or change it.</p>
           {floor && <p>Minimum outcome set by code: {floor}</p>}
           <p>{rec.reasoning}</p>
-          {rec.payout && <p><strong>Payout (computed by code):</strong> net ${rec.payout.net_usd} (gross ${rec.payout.gross_usd}, deductible ${rec.payout.deductible_usd})</p>}
+          <div className="panels"><CodePanel rec={rec} floor={floor} /><ModelPanel rec={rec} /></div>
           {rec.validator_notes.length > 0 && (<details><summary>Checks that fired</summary><ul>{rec.validator_notes.map((n, i) => <li key={i}>{n}</li>)}</ul></details>)}
           {rec.generated_by !== "model" && rec.partial_outputs.length > 0 && (
             <details open><summary>Partial: fallback run, not a decision</summary>
