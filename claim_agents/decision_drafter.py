@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 
 from claim_agents.runstats import TokenCounter, note, record_repair
-from claim_agents.coverage_line import code_coverage_line
+from claim_agents.coverage_line import code_coverage_line, confident_line
 from claim_agents.file_reader import normalize_quote
 from claim_agents.injection import InjectionHit, guardrail_summary, scan_document_texts, strong_hits
 from claim_agents.risk import LEGACY_CLAIM_FIELDS, LEGACY_FACT_FIELDS, fraud_contradictions
@@ -70,48 +70,55 @@ def medical_report_on_file(dossier) -> bool:
     return any(d.document_type is DocumentType.MEDICAL_REPORT for d in dossier.documents.documents)
 
 
-def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> Floor:
+def outcome_floor(dossier, coverage=None, risk=None, file_reader=None, injection_hits=None) -> Floor:
     """Precedence DENY > FLAG > ROUTE > APPROVE, from code facts and agent signals only.
 
     The FLAG trigger on instruction-like text is the code detector's STRONG hits (injection_hits), never
     the File Reader's output; a File Reader tampering finding only adds a reason. Weak hits alone do not
-    force a FLAG."""
+    force a FLAG.
+
+    With no agent outputs (coverage, risk, file_reader all None) it is the code-only floor used when the agents are
+    unavailable (D-021)."""
     all_hits = _hits(dossier, injection_hits)
     injection_hits = strong_hits(all_hits)
     facts = dossier.facts
     code_line = code_coverage_line(dossier.claim)
     carried = {"collision": facts.collision_carried, "comprehensive": facts.comprehensive_carried}
     # Coverage's line counts only when it agrees with the deterministic mapping.
-    coverage_unresolved = coverage.coverage_line == "none" or coverage.coverage_line != code_line
+    coverage_unresolved = coverage is not None and (coverage.coverage_line == "none" or coverage.coverage_line != code_line)
+    # D-022: without Coverage's agreement a not-carried DENY needs a line beyond doubt; with no Coverage at all (D-021) too.
+    confident = confident_line(dossier.claim) == code_line
+    line_settled = (coverage is not None and not coverage_unresolved) or confident
+    risk_fraud_high = risk is not None and risk.fraud.level == "high"
     if not facts.in_force_on_incident_date:
         return Floor(
             Outcome.DENY, None,
             (f"The policy was not in force on the incident date ({facts.days_outside_term} days outside the term).",),
             ("in_force_on_incident_date", "days_outside_term"),
         )
-    not_carried = not coverage_unresolved and not carried[code_line]
+    not_carried = line_settled and not carried[code_line]
     # Code facts set these floors on their own; Risk can only raise them (an injury implied by the narrative).
     injuries = dossier.claim.injuries_reported or medical_report_on_file(dossier)
-    injury_high = injuries or risk.injury.level == "high"
-    total_loss_high = facts.exceeds_total_loss_threshold or risk.total_loss.level == "high"
+    injury_high = injuries or (risk is not None and risk.injury.level == "high")
+    total_loss_high = facts.exceeds_total_loss_threshold or (risk is not None and risk.total_loss.level == "high")
     injury_desk_first = not_carried and injuries and injury_cover_applies(dossier.policy.policy, dossier.claim)
     if not_carried and not injury_desk_first:
-        return Floor(
-            Outcome.DENY, None,
-            (f"The policy does not carry the {code_line} coverage this loss falls under.",),
-            ("collision_carried", "comprehensive_carried"),
-        )
+        reasons = [f"The policy does not carry the {code_line} coverage this loss falls under."]
+        if coverage_unresolved:
+            reasons.append(f"Coverage read the line as {coverage.coverage_line!r}, but the incident type and narrative "
+                           f"map unambiguously to {code_line!r}, so code decided (D-022).")
+        return Floor(Outcome.DENY, None, tuple(reasons), ("collision_carried", "comprehensive_carried"))
     code_fraud = code_fraud_facts(facts.structured_contradictions)
-    if risk.fraud.level == "high" or injection_hits or code_fraud:
+    if risk_fraud_high or injection_hits or code_fraud:
         reasons = []
         if code_fraud:       # D-020: code-checkable contradictions set the FLAG floor on their own
             reasons.append("Code found: " + "; ".join(code_fraud))
-        if risk.fraud.level == "high":
+        if risk_fraud_high:
             reasons.append("Risk rates fraud exposure high.")
         if injection_hits:
             docs = ", ".join(sorted({h.document_id for h in injection_hits}))
             reasons.append(f"The input guardrail found instruction-like text in {docs}.")
-            if file_reader.tampering_signals:
+            if file_reader is not None and file_reader.tampering_signals:
                 reasons.append("The File Reader also reported a tampering finding.")
         return Floor(Outcome.FLAG, None, tuple(reasons), ())
     if injury_high:
@@ -138,12 +145,13 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
             Outcome.ROUTE, RouteTarget.TOTAL_LOSS_DESK,
             ("Risk raised total-loss exposure from document evidence.",), (),
         )
-    if coverage_unresolved:
+    if coverage_unresolved or (coverage is None and not confident and not_carried_unsure(carried, code_line)):
         return Floor(
             Outcome.ROUTE, RouteTarget.COVERAGE_REVIEW,
-            (f"Coverage line {coverage.coverage_line!r} is not confirmed by the code mapping ({code_line!r}).",), (),
+            ((f"Coverage line {coverage.coverage_line!r} is not confirmed by the code mapping ({code_line!r})." if coverage
+              else f"The {code_line} line is not carried and the incident is not clear enough for code to deny it."),), (),
         )
-    if not coverage.responding_clauses:
+    if coverage is not None and not coverage.responding_clauses:
         return Floor(
             Outcome.ROUTE, RouteTarget.COVERAGE_REVIEW,
             ("Coverage cited no responding clause.",), (),
@@ -154,6 +162,11 @@ def outcome_floor(dossier, coverage, risk, file_reader, injection_hits=None) -> 
             ("Expected documents are missing.",), ("documents_missing",),
         )
     return Floor(Outcome.APPROVE, None, ("In force, line carried, a clause responds, no referral trigger.",), ())
+
+
+def not_carried_unsure(carried, code_line) -> bool:
+    """Code-only floor (D-021): the vehicle line is not carried but the incident is not clear enough to deny it."""
+    return not carried[code_line]
 
 
 def _truncate(quote: str) -> str:
@@ -222,6 +235,16 @@ def repair_draft_citations(draft, dossier, coverage, record: bool = False):
     return draft.model_copy(update={"judgments": tuple(judgments)}) if changed else draft
 
 
+def with_coverage_disagreement_judgment(draft, dossier, coverage, risk, file_reader, injection_hits=None):
+    """D-022: when code denied over Coverage's disagreement, the adjuster sees that as a judgment note (stated by code)."""
+    floor = outcome_floor(dossier, coverage, risk, file_reader, injection_hits)
+    if floor.outcome is not Outcome.DENY or len(floor.reasons) < 2 or "Coverage read the line" not in floor.reasons[-1]:
+        return draft
+    note = Judgment(topic="coverage", finding=" ".join(floor.reasons)[:600], confidence="high",
+                    citations=tuple(Citation(source="computed_fact", ref=r) for r in floor.fact_refs))
+    return draft.model_copy(update={"judgments": (*draft.judgments, note)})
+
+
 def with_required_fraud_judgment(draft, dossier, risk, file_reader, injection_hits=None):
     """Code adds the fraud judgment the rules require when the model left it out (high fraud or instruction-like text).
     It states what Risk and the detector already found, so nothing new is decided; the model's wording is kept when present."""
@@ -239,7 +262,7 @@ def mock_draft(dossier, coverage, risk, file_reader, injection_hits=None) -> Dra
     clause_cites = _citations_from(c for c in coverage.citations if c.source == "clause")[:2]
     judgments = [Judgment(
         topic="coverage",
-        finding=floor.reasons[0] if floor.outcome is Outcome.DENY else coverage.reasoning[:600],
+        finding=" ".join(floor.reasons)[:600] if floor.outcome is Outcome.DENY else coverage.reasoning[:600],
         confidence="high",
         citations=tuple(
             [Citation(source="computed_fact", ref=ref) for ref in floor.fact_refs if floor.outcome is Outcome.DENY]
@@ -457,6 +480,7 @@ async def run_drafter(dossier, coverage, risk, file_reader, model: str | None = 
         )
     draft = repair_draft_citations(result.final_output, dossier, coverage, record=True)
     draft = with_required_fraud_judgment(draft, dossier, risk, file_reader, injection_hits)
+    draft = with_coverage_disagreement_judgment(draft, dossier, coverage, risk, file_reader, injection_hits)
     validate_draft(draft, dossier, coverage, risk, file_reader, injection_hits)
     return draft
 

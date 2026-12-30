@@ -27,6 +27,6 @@ class AuditEvent(Strict):
     decision: Literal["granted", "denied"]
     reason: str = Field(max_length=120)                  # rule id, e.g. "AZ-02 not assigned"
     outcome: Literal["APPROVE", "FLAG", "ROUTE", "DENY"] | None = None
-    generated_by: Literal["model", "deterministic_fallback"] | None = None
+    generated_by: Literal["model", "deterministic_fallback", "code"] | None = None
     latency_ms: int | None = Field(default=None, ge=0)
     # never contains claim narrative, document text or holder names

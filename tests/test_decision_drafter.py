@@ -7,7 +7,7 @@ import pytest
 from api.claimsense_api.ingest import ingest_all
 from tests.fake_search import fake_search
 from claim_agents.coverage import mock_coverage
-from claim_agents.coverage_line import code_coverage_line
+from claim_agents.coverage_line import code_coverage_line, confident_line
 from claim_agents.injection import InjectionHit
 from claim_agents.decision_drafter import injury_cover_applies, medical_report_on_file, mock_draft, other_party_involved, run_drafter, validate_draft
 from contracts.records import DocumentType
@@ -87,9 +87,10 @@ def test_line_not_carried_denies_only_when_coverage_agrees_with_code_mapping():
     validate_draft(draft, dossier, coverage, risk, reader)
 
 
-@pytest.mark.parametrize("claim_id, wrong_line", [("CLM-2024-2019", "collision"), ("CLM-2024-2019", "none"), ("CLM-2024-2895", "collision")])
-def test_coverage_disagreeing_with_code_routes_to_coverage_review_never_denies(claim_id, wrong_line):
+@pytest.mark.parametrize("claim_id, wrong_line", [("CLM-2024-2895", "collision"), ("CLM-2024-2895", "none")])
+def test_coverage_disagreeing_with_code_routes_to_coverage_review_when_the_line_is_not_beyond_doubt(claim_id, wrong_line):
     dossier, coverage, risk, reader = chain(claim_id)
+    assert confident_line(dossier.claim) is None
     coverage = coverage.model_copy(update={"coverage_line": wrong_line})
     draft = mock_draft(dossier, coverage, risk, reader)
 
@@ -97,6 +98,20 @@ def test_coverage_disagreeing_with_code_routes_to_coverage_review_never_denies(c
     validate_draft(draft, dossier, coverage, risk, reader)
     with pytest.raises(ValueError, match="DENY is code-only"):
         validate_draft(redraft(draft, outcome="DENY", route_target=None), dossier, coverage, risk, reader)
+
+
+@pytest.mark.parametrize("wrong_line", ["collision", "none"])
+def test_confident_hail_denies_over_coverage_disagreement_and_shows_the_disagreement(wrong_line):
+    """D-022: hail maps to comprehensive with no second cause, so code denies even if Coverage says otherwise."""
+    dossier, coverage, risk, reader = chain("CLM-2024-2019")
+    assert confident_line(dossier.claim) == "comprehensive"
+    coverage = coverage.model_copy(update={"coverage_line": wrong_line})
+    draft = mock_draft(dossier, coverage, risk, reader)
+
+    assert draft.outcome is Outcome.DENY
+    note = [j for j in draft.judgments if j.topic == "coverage"][0]
+    assert "Coverage read the line as" in note.finding and "D-022" in note.finding
+    validate_draft(draft, dossier, coverage, risk, reader)
 
 
 def test_total_loss_reason_is_honest_when_threshold_not_exceeded():

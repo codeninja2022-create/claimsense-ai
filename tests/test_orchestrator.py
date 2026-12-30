@@ -122,7 +122,7 @@ def test_stuck_run_is_taken_over_only_after_the_heartbeat_timeout():
 
 
 @pytest.mark.parametrize("case", ["agent_fails_twice", "timeout", "budget", "invalid_draft"])
-def test_failures_end_in_deterministic_fallback_never_approve_or_deny(case, monkeypatch):
+def test_failures_with_an_approve_floor_end_in_manual_review_never_approve(case, monkeypatch):
     runners = default_runners("mock", fake_search=fake_search)
     claim = "CLM-2024-2895"
     if case == "agent_fails_twice":
@@ -141,13 +141,12 @@ def test_failures_end_in_deterministic_fallback_never_approve_or_deny(case, monk
             stats["tokens"] = 999
             return await inner(d, up, hits, stats)
         runners["file_reader"] = spend
-    else:  # the drafter returns APPROVE on an out-of-term claim: the validator rejects it
-        claim = "CLM-2024-2822"
+    else:  # the drafter returns something the validator rejects (an out-of-range outcome on a claim whose floor is APPROVE)
         inner = runners["drafter"]
 
         async def bad(d, up, hits, stats):
             draft = await inner(d, up, hits, stats)
-            return type(draft).model_validate({**draft.model_dump(), "outcome": "APPROVE", "coverage_line": "collision"})
+            return type(draft).model_validate({**draft.model_dump(), "outcome": "DENY", "coverage_line": None})
         runners["drafter"] = bad
 
     result = run(claim, runners=runners)
@@ -157,6 +156,48 @@ def test_failures_end_in_deterministic_fallback_never_approve_or_deny(case, monk
     assert rec.generated_by is Provenance.DETERMINISTIC_FALLBACK and rec.judgments == () and rec.payout is None
     assert all(rec.field_provenance[k] is Provenance.DETERMINISTIC_FALLBACK for k in ("outcome", "route_target", "payout"))
     assert db("SELECT status, generated_by FROM workflow_runs WHERE run_id = %s", result.run_id) == [("fallback", "deterministic_fallback")]
+
+
+def failing(step_name):
+    runners, _ = counting(default_runners("mock", fake_search=fake_search), fail=lambda step, n: step == step_name)
+    return runners
+
+
+@pytest.mark.parametrize("claim, outcome, target", [
+    ("CLM-2024-2822", Outcome.DENY, None),                       # out of term
+    ("CLM-2024-1800", Outcome.FLAG, None),                       # instruction-like text in a document
+    ("CLM-2024-2019", Outcome.DENY, None),                       # hail, comprehensive not carried: a confident line
+])
+def test_agents_unavailable_returns_the_code_floor_labelled_code(claim, outcome, target):
+    """D-021: a DENY, FLAG or specific ROUTE the code facts set is returned instead of manual_review."""
+    result = run(claim, runners=failing("coverage"))
+    rec = result.recommendation
+    assert result.status == "fallback" and "coverage" in result.error
+    assert (rec.outcome, rec.route_target) == (outcome, target)
+    assert rec.generated_by is Provenance.CODE and rec.judgments == () and rec.payout is None
+    assert rec.reasoning.startswith("AI agents unavailable; decided from code facts.")
+    assert rec.floor_outcome is outcome and any(n.startswith("CODE FLOOR") for n in rec.validator_notes)
+    assert db("SELECT status, generated_by FROM workflow_runs WHERE run_id = %s", result.run_id) == [("fallback", "code")]
+
+
+def test_agents_unavailable_with_a_specific_desk_floor_returns_that_desk():
+    result = run("CLM-2024-1873", runners=failing("risk"))   # single-vehicle claim with injuries reported
+    rec = result.recommendation
+    assert rec.generated_by is Provenance.CODE and rec.outcome is Outcome.ROUTE
+    assert rec.route_target is RouteTarget.BODILY_INJURY_DESK
+
+
+def test_agents_unavailable_with_an_approve_floor_keeps_manual_review():
+    result = run("CLM-2024-2895", runners=failing("drafter"))
+    rec = result.recommendation
+    assert rec.generated_by is Provenance.DETERMINISTIC_FALLBACK
+    assert (rec.outcome, rec.route_target) == (Outcome.ROUTE, RouteTarget.MANUAL_REVIEW)
+
+
+def test_a_code_floor_recommendation_can_be_confirmed_unlike_a_fallback():
+    from contracts.decision import Recommendation
+    result = run("CLM-2024-2822", runners=failing("risk"))
+    assert Recommendation.model_validate(result.recommendation.model_dump(mode="json")).generated_by is Provenance.CODE
 
 
 def test_dossier_load_failure_is_an_error_not_a_fallback():

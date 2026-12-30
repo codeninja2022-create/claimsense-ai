@@ -8,3 +8,6 @@ __pycache__/
 
 # Entra object ids of the test users (tenant data)
 data/supplementary/entra_oids.local.csv
+
+# Editor settings
+.vscode/

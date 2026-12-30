@@ -167,8 +167,9 @@ async def run_pipeline_case(dsn: str, case: dict, man: dict, mode: str, run: int
     if result.recommendation is None:
         return CaseResult(case["case_id"], run, None, error=result.error or "no recommendation", **timing)
     rec = result.recommendation
+    # fallback = agents unavailable; the answer may still be the code floor (D-021)
     return CaseResult(case["case_id"], run, rec.outcome.value, rec.route_target.value if rec.route_target else None,
-                      fallback=rec.generated_by is Provenance.DETERMINISTIC_FALLBACK, detail=result.error or "", **timing)
+                      fallback=result.status == "fallback", detail=result.error or "", **timing)
 
 
 # ---------------------------------------------------------------- access cases (ACC-01..10)

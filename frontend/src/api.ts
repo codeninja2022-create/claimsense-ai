@@ -19,7 +19,7 @@ export type PartialOutput = { step: string; status: "ok" | "failed"; error_class
 export type Recommendation = {
   claim_id: string;
   run_id: string;
-  generated_by: "model" | "deterministic_fallback";
+  generated_by: "model" | "deterministic_fallback" | "code";
   outcome: Outcome;
   route_target: string | null;
   coverage_line: string | null;

@@ -111,13 +111,17 @@ export default function Review({ creds, claimId, canDecide }: { creds: Credentia
             <p role="note"><strong>Automated drafting did not complete.</strong> This is a fallback, not a judgment: it can
               only be overridden, not confirmed. Partial results below are labelled and are not a decision.</p>
           )}
-          <p><strong>AI draft (not a decision):</strong> {rec.outcome}{rec.route_target ? ` (${rec.route_target})` : ""} — {fallback ? "fallback" : "model draft"}.
+          {rec.generated_by === "code" && (
+            <p role="note"><strong>AI agents unavailable; decided from code facts.</strong> The outcome below is the minimum code
+              sets from the claim, policy and document records. It carries no model judgment. You can confirm or change it.</p>
+          )}
+          <p><strong>AI draft (not a decision):</strong> {rec.outcome}{rec.route_target ? ` (${rec.route_target})` : ""} — {fallback ? "fallback" : rec.generated_by === "code" ? "code floor" : "model draft"}.
             {" "}A licensed adjuster must confirm or change it.</p>
           {floor && <p>Minimum outcome set by code: {floor}</p>}
           <p>{rec.reasoning}</p>
           {rec.payout && <p><strong>Payout (computed by code):</strong> net ${rec.payout.net_usd} (gross ${rec.payout.gross_usd}, deductible ${rec.payout.deductible_usd})</p>}
           {rec.validator_notes.length > 0 && (<details><summary>Checks that fired</summary><ul>{rec.validator_notes.map((n, i) => <li key={i}>{n}</li>)}</ul></details>)}
-          {fallback && rec.partial_outputs.length > 0 && (
+          {rec.generated_by !== "model" && rec.partial_outputs.length > 0 && (
             <details open><summary>Partial: fallback run, not a decision</summary>
               <ul>{rec.partial_outputs.map((p) => <li key={p.step}>{p.step}: {p.status === "ok" ? "finished" : `failed (${p.error_class ?? "error"})`}</li>)}</ul>
             </details>

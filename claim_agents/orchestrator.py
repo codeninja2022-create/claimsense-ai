@@ -3,7 +3,8 @@ parallel, then the Decision Drafter, then validation, payout and the Recommendat
 
 Every step is checkpointed (workflow_runs / agent_outputs). A rerun skips steps whose saved input
 hash still matches. Any step that fails twice, a timeout or a budget breach produces the
-deterministic fallback: ROUTE manual_review, tagged deterministic_fallback, no model judgments.
+deterministic fallback: the code floor when it is a DENY, FLAG or specific ROUTE desk (generated_by=code, D-021), else
+ROUTE manual_review tagged deterministic_fallback; never APPROVE; no model judgments.
 A dossier that cannot be loaded produces an error result, never a Recommendation."""
 from __future__ import annotations
 
@@ -163,7 +164,31 @@ def partial_outputs(store, run_id: str) -> tuple[PartialOutput, ...]:
     return tuple(out)
 
 
+def code_floor_recommendation(dossier, run_id: str, reason: str, hits, partial: tuple = ()) -> Recommendation | None:
+    """D-021: with the agents unavailable, a DENY, FLAG or specific ROUTE desk that code facts alone set is returned,
+    labelled generated_by=code. An APPROVE floor returns None (the caller keeps ROUTE manual_review): never fall back to APPROVE."""
+    floor = outcome_floor(dossier, injection_hits=hits)
+    if floor.outcome is Outcome.APPROVE:
+        return None
+    tag = Provenance.CODE
+    return Recommendation(
+        claim_id=str(dossier.claim.claim_id), run_id=run_id, generated_by=tag,
+        outcome=floor.outcome, route_target=floor.route_target, coverage_line=None,
+        facts=dossier.facts, judgments=(), responding_clauses=(),
+        reasoning="AI agents unavailable; decided from code facts. " + " ".join(floor.reasons),
+        payout=None,
+        validator_notes=(f"CODE FLOOR {floor.outcome.value}" + (f" ({floor.route_target.value})" if floor.route_target else "")
+                         + f": agents unavailable ({reason})", *_guardrail_note(hits)),
+        partial_outputs=partial, floor_outcome=floor.outcome, floor_route_target=floor.route_target,
+        field_provenance={k: tag for k in ("outcome", "route_target", "reasoning")}
+        | {"facts": Provenance.CODE, "coverage_line": Provenance.CODE},
+    )
+
+
 def fallback_recommendation(dossier, run_id: str, reason: str, hits, partial: tuple = ()) -> Recommendation:
+    code_rec = code_floor_recommendation(dossier, run_id, reason, hits, partial)
+    if code_rec is not None:
+        return code_rec
     tag = Provenance.DETERMINISTIC_FALLBACK
     return Recommendation(
         claim_id=str(dossier.claim.claim_id), run_id=run_id, generated_by=tag,

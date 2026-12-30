@@ -150,7 +150,7 @@ class PayoutComputation(Strict):
 class Recommendation(Strict):
     claim_id: ClaimId
     run_id: str
-    generated_by: Literal[Provenance.MODEL, Provenance.DETERMINISTIC_FALLBACK]
+    generated_by: Literal[Provenance.MODEL, Provenance.DETERMINISTIC_FALLBACK, Provenance.CODE]
     outcome: Outcome
     route_target: RouteTarget | None
     coverage_line: Literal["collision", "comprehensive"] | None
@@ -172,7 +172,7 @@ class Recommendation(Strict):
 
     @model_validator(mode="after")
     def _partial_outputs_only_on_fallback(self):
-        if self.partial_outputs and self.generated_by is not Provenance.DETERMINISTIC_FALLBACK:
+        if self.partial_outputs and self.generated_by is Provenance.MODEL:
             raise ValueError("partial_outputs belong to fallback recommendations only")
         return self
 
@@ -183,6 +183,11 @@ class Recommendation(Strict):
                 raise ValueError("deterministic fallback may only ROUTE to manual_review")
             if self.judgments:
                 raise ValueError("fallback output carries no model judgments")
+        if self.generated_by is Provenance.CODE:      # D-021: the code floor, returned when the agents are unavailable
+            if self.outcome is Outcome.APPROVE or self.route_target is RouteTarget.MANUAL_REVIEW:
+                raise ValueError("a code-only recommendation is a DENY, FLAG or a specific ROUTE desk, never APPROVE")
+            if self.judgments:
+                raise ValueError("a code-only recommendation carries no model judgments")
         return self
 
     @model_validator(mode="after")

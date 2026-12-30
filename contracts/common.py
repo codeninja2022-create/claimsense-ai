@@ -79,6 +79,7 @@ class Provenance(str, Enum):
     CODE = "code"                    # computed by deterministic code from system records
     MODEL = "model"                  # judgment from an agent, with citations
     DETERMINISTIC_FALLBACK = "deterministic_fallback"  # model unavailable/invalid; code-only ROUTE
+    # (generated_by=code is the same situation when the code floor is a DENY, FLAG or specific ROUTE desk; D-021)
     SYSTEM_RECORD = "system_record"  # copied verbatim from a client system
 
 
