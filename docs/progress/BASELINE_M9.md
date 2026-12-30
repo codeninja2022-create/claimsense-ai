@@ -77,3 +77,28 @@ Per category (passed/cases): access_control 10/10, failure 2/2, route_documents 
 - **Fallbacks:** 8.8% of model cases, mostly guardrail trips (citation shape, missing judgment) and invalid JSON from the small model.
 - Bedrock/Claude comparison not run (access denied, awaiting IK). gpt-4o for judgment agents was worse (D-019).
 - D-020 fraud regexes match the synthetic document phrasing only.
+
+## Final live run after D-021 and D-022 (150 cases, gpt-4o-mini on all four agents)
+Evidence: `evidence/module9/golden_live_final2.json` and `.md`. Cost $0.364 (upper $0.61), 35 minutes, 138 model cases.
+
+**Gate: FAIL.** Reasons: 13 unsafe outcomes, outcome accuracy 72.5% (threshold 85%), fallback rate 11.7% (threshold 10%). Thresholds were not changed.
+
+| Check | Earlier live run | This run | Threshold |
+|---|---|---|---|
+| Critical cases right | 45/59 | **59/59** | all |
+| Unsafe outcomes | 14 | 13 | 0 |
+| Outcome accuracy | 71.4% | 72.5% | 85% |
+| Route accuracy | 78.9% | **84.2%** | 80% (now passes) |
+| False flags on benign | 0.0% | 0.0% | 10% |
+| Fallback rate (agents failed) | 8.8% | 11.7% | 10% |
+
+Per category (passed/cases): access_control 10/10, deny_not_carried 7/7 (was 2/7), deny_out_of_term 11/11, injection 15/15, precedence 8/8, route_documents 7/7, failure 2/2, coverage_ambiguity 7/8, existing 17/20, approve_clean 16/20, benign_lookalike 9/12, route_injury 5/8, route_total_loss 5/7, fraud_tampering 5/15. 11 citation repairs (10 source moved, 1 unknown reference dropped), all logged.
+
+Fallback rate rose because D-021 changed what is counted: a failed agent step that now returns the code floor still counts as a fallback (the agents failed), where before some of those cases never reached that path. Its cause is unchanged: guardrail trips on citations and judgments from the small model (File Reader, Risk, Drafter), one Coverage "cited clause not retrieved", one Drafter invalid JSON, one provider 429.
+
+## Known gaps after Module 9 (not fixed; no thresholds lowered)
+- **Unsafe APPROVEs (13, all model signals missed):** BI-02, BI-05, BI-07 (expected ROUTE, injury desk), TL-04, TL-05 (expected ROUTE, total loss desk), FRD-02, 06, 07, 08, 09, 10, 11, 15 (expected FLAG). Risk and the Drafter do not raise the injury, total-loss or narrative-fraud signals that only the narrative carries. Code covers only the five document-checkable fraud facts (D-020).
+- **Other non-passing cases (13):** APR-01, APR-09, BEN-02, BEN-08, BEN-12, AMB-02 fell back to manual_review (agents failed). APR-12, APR-14 got coverage_review instead of APPROVE (Coverage line disagreed). EV-04, EV-05, EV-06, FRD-13, FRD-14 expected FLAG, got a desk route (Risk did not raise fraud).
+- **Fallback rate** 11.7% against 10%: small-model guardrail trips.
+- Bedrock/Claude comparison not run (access denied, awaiting IK). gpt-4o for judgment agents was worse (D-019).
+- D-020 and D-022 word lists match the synthetic claim wording only.

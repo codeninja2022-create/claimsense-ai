@@ -47,7 +47,7 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [x] Live Module 8 record with Entra (Decide on-behalf-of, two users, live model): `evidence/module8/decision_live.json` via `scripts/live_m8.py`: alice 202 then run succeeded and draft saved (FLAG, by the model), bob 403 on alice's run and on her decision with nothing changed, alice confirm 200 (status Approved→Under Investigation, version 1→2), same key replayed (same decision id, one row), second decision 409; audit rows at both ends
 
 ## Milestone 5: Evaluation, observability, reliability, handover
-- [ ] 150-case eval suite incl. prompt injection, cross-record leakage, forced auto-decision; gate passes with the model required (suite and CI gate built; mock gate passes; live gate on gpt-4o-mini FAILS, evidence `evidence/module9/golden_live_final.md`)
+- [ ] 150-case eval suite incl. prompt injection, cross-record leakage, forced auto-decision; gate passes with the model required (suite and CI gate built; mock gate passes; live gate on gpt-4o-mini FAILS (critical 59/59, unsafe 13, accuracy 72.5%, fallback 11.7%), evidence `evidence/module9/golden_live_final2.md`)
 - [ ] Dashboard: error rate, call volume, p95 latency; one alarm
 - [ ] Incident drill + one-page report with time to verified recovery
 - [ ] Runbook: add user, roll back, escalate a flagged claim, update policy corpus
