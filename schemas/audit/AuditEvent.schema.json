@@ -107,7 +107,8 @@
         {
           "enum": [
             "model",
-            "deterministic_fallback"
+            "deterministic_fallback",
+            "code"
           ],
           "type": "string"
         },
