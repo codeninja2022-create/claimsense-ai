@@ -91,6 +91,7 @@ resource "aws_ecs_task_definition" "this" {
   memory                   = local.sizes[each.key][1]
   execution_role_arn       = aws_iam_role.execution[each.key].arn
   task_role_arn            = each.key == "mcp" ? aws_iam_role.mcp_task.arn : null
+  skip_destroy             = true # older revisions stay usable: rollback needs them
   container_definitions = jsonencode([merge(each.value, {
     name             = each.key
     essential        = true
@@ -129,6 +130,10 @@ resource "aws_ecs_service" "mcp" {
   }
 
   depends_on = [aws_route_table_association.public, aws_iam_role_policy.execution]
+
+  lifecycle {
+    ignore_changes = [task_definition] # the CI deploy owns it; after a settings change, run the deploy again
+  }
 }
 
 resource "aws_ecs_service" "web_facing" {
@@ -166,4 +171,8 @@ resource "aws_ecs_service" "web_facing" {
   }
 
   depends_on = [aws_lb_listener.http, aws_ecs_service.mcp, aws_route_table_association.public, aws_iam_role_policy.execution]
+
+  lifecycle {
+    ignore_changes = [task_definition] # the CI deploy owns it; after a settings change, run the deploy again
+  }
 }

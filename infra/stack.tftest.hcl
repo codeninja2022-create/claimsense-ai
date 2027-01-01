@@ -1,7 +1,8 @@
 # Rules the stack must keep, checked against a mocked provider: no AWS calls, no cost.
 
 variables {
-  entra_env = { ENTRA_TENANT_ID = "t", ENTRA_API_CLIENT_ID = "a", ENTRA_MCP_CLIENT_ID = "m", ENTRA_WEB_CLIENT_ID = "w" }
+  services_enabled = false # do not inherit the local run.auto.tfvars
+  entra_env        = { ENTRA_TENANT_ID = "t", ENTRA_API_CLIENT_ID = "a", ENTRA_MCP_CLIENT_ID = "m", ENTRA_WEB_CLIENT_ID = "w" }
 }
 
 mock_provider "aws" {
@@ -23,6 +24,9 @@ mock_provider "aws" {
   }
   mock_resource "aws_iam_role" {
     defaults = { arn = "arn:aws:iam::111111111111:role/claimsense" }
+  }
+  mock_resource "aws_iam_openid_connect_provider" {
+    defaults = { arn = "arn:aws:iam::111111111111:oidc-provider/token.actions.githubusercontent.com" }
   }
   mock_resource "aws_lb" {
     defaults = { arn = "arn:aws:elasticloadbalancing:us-east-2:111111111111:loadbalancer/app/claimsense/1" }
@@ -148,4 +152,21 @@ run "the_client_secret_cannot_be_passed_as_a_variable" {
     entra_env = { ENTRA_TENANT_ID = "t", ENTRA_API_CLIENT_ID = "a", ENTRA_MCP_CLIENT_ID = "m", ENTRA_WEB_CLIENT_ID = "w", ENTRA_API_CLIENT_SECRET = "x" }
   }
   expect_failures = [var.entra_env]
+}
+
+run "github_can_only_deploy_and_only_from_main" {
+  command = apply
+
+  assert {
+    condition     = jsondecode(aws_iam_role.deploy.assume_role_policy).Statement[0].Condition.StringEquals["token.actions.githubusercontent.com:sub"] == "repo:codeninja2022-create@275188180/claimsense-ai@1505580676:ref:refs/heads/main"
+    error_message = "the trust rule must name this repository's main branch exactly"
+  }
+  assert {
+    condition     = length([for a in flatten([for s in jsondecode(aws_iam_role_policy.deploy.policy).Statement : s.Action]) : a if can(regex("^(s3|secretsmanager|rds|sts):", a))]) == 0
+    error_message = "the deploy role reads no secrets, documents or database"
+  }
+  assert {
+    condition     = length([for s in jsondecode(aws_iam_role_policy.deploy.policy).Statement : s if contains(s.Action, "iam:PassRole") && !contains(s.Resource, "*")]) == 1
+    error_message = "PassRole is limited to the task roles"
+  }
 }

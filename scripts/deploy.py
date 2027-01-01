@@ -4,6 +4,7 @@
     python -m scripts.deploy images       # build and push api, setup and web
     python -m scripts.deploy documents    # upload the synthetic document text to S3
     python -m scripts.deploy setup load   # run the one-off task: load | migrate | oids
+    python -m scripts.deploy github       # set the GitHub repository secrets the CI deploy job reads
 """
 from __future__ import annotations
 
@@ -45,24 +46,47 @@ def aws(args, *command: str) -> str:
     return run("aws", *command, "--profile", args.profile, "--region", args.region)
 
 
-def images(args, out: dict) -> None:
-    repos, tag = out["repositories"], args.tag
-    registry = repos["api"].split("/")[0]
-    run("docker", "login", "--username", "AWS", "--password-stdin", registry,
-        input=aws(args, "ecr", "get-login-password"))
-    web_args = {"VITE_ENTRA_TENANT_ID": os.environ["ENTRA_TENANT_ID"],
-                "VITE_ENTRA_WEB_CLIENT_ID": os.environ["ENTRA_WEB_CLIENT_ID"],
-                "VITE_ENTRA_API_CLIENT_ID": os.environ["ENTRA_API_CLIENT_ID"],
-                "VITE_ENTRA_API_SCOPE": os.getenv("ENTRA_API_SCOPE", ""),
-                "VITE_REDIRECT_URI": out["url"], "VITE_API_URL": "/"}
+def build_and_push(repos: dict, tags: list[str], url: str) -> None:
+    """Used from a laptop (`images`) and from CI (scripts/ci_deploy.py). Docker must already be logged in."""
+    web_args = {f"VITE_{n}": os.environ.get(n) or os.environ[f"VITE_{n}"]          # CI sets the VITE_ names
+                   for n in ("ENTRA_TENANT_ID", "ENTRA_WEB_CLIENT_ID", "ENTRA_API_CLIENT_ID")}
+    web_args |= {
+                "VITE_ENTRA_API_SCOPE": os.getenv("ENTRA_API_SCOPE") or os.getenv("VITE_ENTRA_API_SCOPE", ""),
+                "VITE_REDIRECT_URI": url, "VITE_API_URL": "/"}
     builds = {"api": ["."],
-              "setup": ["-f", "Dockerfile.setup", "--build-arg", f"API_IMAGE={repos['api']}:{tag}", "."],
+              "setup": ["-f", "Dockerfile.setup", "--build-arg", f"API_IMAGE={repos['api']}:{tags[0]}", "."],
               "web": [*(a for k, v in web_args.items() for a in ("--build-arg", f"{k}={v}")), "./frontend"]}
     for name, extra in builds.items():
-        image = f"{repos[name]}:{tag}"
-        run("docker", "build", "-q", "-t", image, *extra, cwd=ROOT)
-        run("docker", "push", "-q", image)
-        print("pushed", name, tag)
+        named = [f"{repos[name]}:{tag}" for tag in tags]
+        run("docker", "build", "-q", *(a for image in named for a in ("-t", image)), *extra, cwd=ROOT)
+        for image in named:
+            run("docker", "push", "-q", image)
+        print("pushed", name)
+
+
+def images(args, out: dict) -> None:
+    repos = out["repositories"]
+    run("docker", "login", "--username", "AWS", "--password-stdin", repos["api"].split("/")[0],
+        input=aws(args, "ecr", "get-login-password"))
+    build_and_push(repos, [args.tag], out["url"])
+
+
+def github_secrets(out: dict, env=os.environ) -> dict[str, str]:
+    """What the CI deploy job needs. Identifiers and addresses, kept as secrets so public logs mask them."""
+    found = {"AWS_DEPLOY_ROLE_ARN": out["deploy_role_arn"], "APP_URL": out["url"], "ALB_DNS": out["alb_dns"],
+             "DEPLOY_NETWORK": json.dumps({"subnets": out["public_subnets"],
+                                           "securityGroups": [out["security_groups"]["setup"]]})}
+    for name in ("ENTRA_TENANT_ID", "ENTRA_WEB_CLIENT_ID", "ENTRA_API_CLIENT_ID"):
+        found["VITE_" + name] = env[name]
+    if env.get("ENTRA_API_SCOPE"):
+        found["VITE_ENTRA_API_SCOPE"] = env["ENTRA_API_SCOPE"]
+    return found
+
+
+def github(args, out: dict) -> None:
+    for name, value in github_secrets(out).items():
+        run("gh", "secret", "set", name, input=value, cwd=ROOT)          # on stdin, never on the command line
+        print("set", name)
 
 
 def documents(args, out: dict) -> None:
@@ -90,7 +114,7 @@ def setup(args, out: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("tfvars", "images", "documents", "setup"))
+    parser.add_argument("step", choices=("tfvars", "images", "documents", "setup", "github"))
     parser.add_argument("task", nargs="?", default="migrate", choices=("load", "migrate", "oids"))
     parser.add_argument("--tag", default="latest")
     parser.add_argument("--profile", default="personal")
@@ -101,7 +125,7 @@ def main() -> int:
         (INFRA / "entra.auto.tfvars").write_text(entra_tfvars(), encoding="utf-8")
         print("wrote infra/entra.auto.tfvars")
         return 0
-    {"images": images, "documents": documents, "setup": setup}[args.step](args, outputs())
+    {"images": images, "documents": documents, "setup": setup, "github": github}[args.step](args, outputs())
     return 0
 
 

@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:        # redeploy by hand: runs both gates first
 
 jobs:
   backend:
@@ -68,3 +69,32 @@ jobs:
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: docker/build-push-action@v6
         with: { context: ., push: true, tags: "ghcr.io/${{ github.repository }}/api:${{ github.sha }}" }
+
+  # Module 12.4. Only after the backend job (tests + mock golden gate) and the frontend job, only from main, and only
+  # while the stack is up (repository variable DEPLOY_ENABLED). The live gate stays a manual run (release-eval, D-023).
+  deploy:
+    needs: [backend, frontend]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    concurrency: { group: deploy, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install boto3 httpx python-dotenv
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-2
+          mask-aws-account-id: true
+      - name: Build, migrate, roll out, smoke test
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          ALB_DNS: ${{ secrets.ALB_DNS }}
+          DEPLOY_NETWORK: ${{ secrets.DEPLOY_NETWORK }}
+          VITE_ENTRA_TENANT_ID: ${{ secrets.VITE_ENTRA_TENANT_ID }}
+          VITE_ENTRA_WEB_CLIENT_ID: ${{ secrets.VITE_ENTRA_WEB_CLIENT_ID }}
+          VITE_ENTRA_API_CLIENT_ID: ${{ secrets.VITE_ENTRA_API_CLIENT_ID }}
+          VITE_ENTRA_API_SCOPE: ${{ secrets.VITE_ENTRA_API_SCOPE }}
+        run: python -m scripts.ci_deploy

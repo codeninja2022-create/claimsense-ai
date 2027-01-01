@@ -3,6 +3,15 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2027-01-01 · D-027 · Module 12: CI deploys from main; whoever can push to main can reach the database admin password
+- **Decision:** GitHub Actions deploys through OIDC (no stored AWS keys) with a role trusted only for this repository's `main` branch, after the backend job (tests and mock golden gate) and frontend job pass, while `DEPLOY_ENABLED` is `true`. The live gate stays manual (D-023). Terraform ignores the services' task definition; the deploy owns it.
+- **Accepted risk:** the deploy role can register and run a `setup` task, and that task's role reads the RDS admin password, both database role passwords and the Entra user ids. So anyone who can push to `main` can reach them, even though the deploy role itself cannot read any secret. `main` has no branch protection.
+- **Why accepted:** one owner with write access, synthetic data only, a short-lived pilot stack; migrations need the admin role.
+- **Mitigations in place:** no deploy from pull requests or forks; the one third-party action with AWS access is pinned to a commit; account id and addresses are masked in public logs.
+- **Alternatives considered:** run migrations by hand from the laptop (removes the path, loses automated deploys); a separate migration role without the admin password (needs a migration owner role in the database); branch protection with required review (no second reviewer yet).
+- **Owner:** Dhanya
+- **Revisit when:** a second person gets write access, real data is in scope, or before handover to the client.
+
 ## 2027-01-01 · D-026 · Module 12: where deployed data lives and how it is loaded
 - **Decision:** (1) MCP reads document text from S3 when `DOCUMENT_BUCKET` is set, otherwise from the local folder. Only "no such key" means no text; any other S3 error fails the call. (2) Fixtures and the policy corpus ship only in a separate `setup` image; the API and MCP images hold no client data. (3) `scripts/cloud_setup.py` loads fixtures only into a database with no claims; deploys run migrations and role passwords only. The Entra object ids come from a secret, never an image.
 - **Why:** an unreadable document treated as empty would hide evidence (including injected instructions) from the agents. Ingest overwrites `claim_status`, so a second load would undo adjuster decisions.
