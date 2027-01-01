@@ -34,6 +34,15 @@ CloudFront (`*.cloudfront.net`, WAF rate limit toggle) → VPC origin → intern
 - Images: `claimsense-api` (API and MCP), `claimsense-setup` (`Dockerfile.setup`), `claimsense-web` (frontend build args, `VITE_API_URL=/`).
 - Setup task: `python -m scripts.cloud_setup load` once, `migrate` on each deploy, `oids` to remap users.
 
+## 12.3 order (services start with 0 tasks)
+1. `python -m scripts.deploy tfvars`, then apply with `services_enabled=false` (load balancer, CloudFront, WAF, task definitions).
+2. `deploy images` (the web image needs the CloudFront address), `deploy documents`, `deploy setup load`.
+3. Apply with `-var services_enabled=true`, add the redirect URI in Entra, run `scripts.smoke_deploy`, sign in and check one claim.
+`services_enabled=false` later stops the Fargate and task IP charges; load balancer, database and WAF keep billing.
+
+## For 12.5
+- MCP writes a harmless `ClosedResourceError` traceback per closed session: alarm on load balancer and task metrics, not on log text.
+
 ## SLOs (load test, 12.5)
 Recommendation median under 20 s and 95% under 40 s (about 20 live runs; a rough p95, say so in the report). Reads p95 under 500 ms (assumed p95). The 429 cap holds at 4 (burst of 6+ different claims). Errors under 1%, expected 429s counted separately. Reads do a token exchange each time: measure first, cache only if the target is missed.
 

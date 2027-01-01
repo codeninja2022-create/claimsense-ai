@@ -44,7 +44,7 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 9 | 150-case evals + Promptfoo + CI gates | 🟡 plan approved; 9.1 to 9.5b done (catalog, data builder, eval database, runner and scorer, green mock baseline 120/120 mock-scored, critical 57/57, unsafe 0); 9.6 CI gate done (mock on every push, live on manual dispatch); D-021/D-022 added; final live run on mini: gate FAIL (critical 59/59, unsafe 13, accuracy 72.5%, fallback 11.7%), known gaps in `docs/progress/BASELINE_M9.md` |
 | 10 | Tracing, metrics, dashboard, alarm | ⬜ |
 | 11 | Online evals and drift (optional stretch) | ⬜ |
-| 12 | AWS deployment, reliability, incident drill | 🟡 plan approved 2026-12-31 (`docs/progress/PLAN_M12.md`, D-024, D-025); 12.0 probe done (`evidence/module12/probe.md`); 12.1 deploy code changes done, awaiting review (441 backend + 19 frontend tests pass locally, D-026); 12.2 Terraform written and planned (57 to add), **not applied**, awaiting approval |
+| 12 | AWS deployment, reliability, incident drill | 🟡 plan approved 2026-12-31 (`docs/progress/PLAN_M12.md`, D-024, D-025); 12.0 probe done (`evidence/module12/probe.md`); 12.1 deploy code changes done, awaiting review (441 backend + 19 frontend tests pass locally, D-026); 12.2 applied 2027-01-01 (57 resources, secrets set, none in state); 12.3 deployed 2027-01-01, smoke test 7/7 and signed-in browser check passed (`evidence/module12/deploy.md`); 12.4 not started |
 | 13 | Final evidence and handover | ⬜ |
 
 ## Backlog (not built)

@@ -1,5 +1,16 @@
 # Rules the stack must keep, checked against a mocked provider: no AWS calls, no cost.
 
+variables {
+  entra_env = { ENTRA_TENANT_ID = "t", ENTRA_API_CLIENT_ID = "a", ENTRA_MCP_CLIENT_ID = "m", ENTRA_WEB_CLIENT_ID = "w" }
+}
+
+mock_provider "aws" {
+  alias = "global"
+  mock_resource "aws_wafv2_web_acl" {
+    defaults = { arn = "arn:aws:wafv2:us-east-1:111111111111:global/webacl/claimsense/1" }
+  }
+}
+
 mock_provider "aws" {
   mock_data "aws_availability_zones" {
     defaults = { names = ["us-east-2a", "us-east-2b"] }
@@ -9,6 +20,24 @@ mock_provider "aws" {
   }
   mock_data "aws_iam_policy_document" {
     defaults = { json = "{\"Version\":\"2012-10-17\",\"Statement\":[]}" }
+  }
+  mock_resource "aws_iam_role" {
+    defaults = { arn = "arn:aws:iam::111111111111:role/claimsense" }
+  }
+  mock_resource "aws_lb" {
+    defaults = { arn = "arn:aws:elasticloadbalancing:us-east-2:111111111111:loadbalancer/app/claimsense/1" }
+  }
+  mock_resource "aws_lb_target_group" {
+    defaults = { arn = "arn:aws:elasticloadbalancing:us-east-2:111111111111:targetgroup/claimsense/1" }
+  }
+  mock_resource "aws_lb_listener" {
+    defaults = { arn = "arn:aws:elasticloadbalancing:us-east-2:111111111111:listener/app/claimsense/1/2" }
+  }
+  mock_resource "aws_service_discovery_http_namespace" {
+    defaults = { arn = "arn:aws:servicediscovery:us-east-2:111111111111:namespace/ns-1" }
+  }
+  mock_resource "aws_ecs_task_definition" {
+    defaults = { arn = "arn:aws:ecs:us-east-2:111111111111:task-definition/claimsense:1" }
   }
   mock_resource "aws_db_instance" {
     defaults = { master_user_secret = [{ secret_arn = "arn:aws:secretsmanager:us-east-2:111111111111:secret:rds-master" }] }
@@ -64,4 +93,59 @@ run "least_privilege" {
     condition     = toset(flatten([for s in jsondecode(aws_iam_role_policy.mcp_documents.policy).Statement : s.Action])) == toset(["s3:GetObject", "s3:ListBucket"])
     error_message = "MCP reads documents and nothing else"
   }
+}
+
+run "services_start_off_and_only_the_api_and_web_are_behind_the_load_balancer" {
+  command = apply
+
+  assert {
+    condition     = aws_ecs_service.mcp.desired_count == 0 && alltrue([for s in aws_ecs_service.web_facing : s.desired_count == 0])
+    error_message = "no task runs until images and data are in place"
+  }
+  assert {
+    condition     = aws_lb.this.internal && length(aws_ecs_service.mcp.load_balancer) == 0
+    error_message = "the load balancer is private and MCP is not behind it"
+  }
+  assert {
+    condition     = length(aws_wafv2_web_acl.this) == 1
+    error_message = "the rate limit is on by default"
+  }
+}
+
+run "one_api_task_when_enabled" {
+  command = apply
+  variables {
+    services_enabled = true
+    enable_waf       = false
+  }
+
+  assert {
+    condition     = aws_ecs_service.web_facing["api"].desired_count == 1
+    error_message = "exactly one API task (D-025)"
+  }
+  assert {
+    condition     = length(aws_wafv2_web_acl.this) == 0 && aws_cloudfront_distribution.this.web_acl_id == null
+    error_message = "the WAF toggle removes the rate limit"
+  }
+}
+
+run "no_plain_secret_in_any_container" {
+  command = apply
+
+  assert {
+    condition     = length([for e in flatten([for c in local.containers : c.environment]) : e.name if can(regex("PASSWORD|SECRET|API_KEY|OIDS", e.name))]) == 0
+    error_message = "secrets go in `secrets`, not `environment`"
+  }
+  assert {
+    condition     = !contains([for s in local.containers.mcp.secrets : s.name], "OPENAI_API_KEY") && !contains([for s in local.containers.mcp.secrets : s.name], "ENTRA_API_CLIENT_SECRET")
+    error_message = "MCP never gets the OpenAI key or the API client secret"
+  }
+}
+
+run "the_client_secret_cannot_be_passed_as_a_variable" {
+  command = plan
+  variables {
+    entra_env = { ENTRA_TENANT_ID = "t", ENTRA_API_CLIENT_ID = "a", ENTRA_MCP_CLIENT_ID = "m", ENTRA_WEB_CLIENT_ID = "w", ENTRA_API_CLIENT_SECRET = "x" }
+  }
+  expect_failures = [var.entra_env]
 }
