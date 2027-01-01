@@ -1,0 +1,6 @@
+# Only the data this image adds. The Entra object ids are tenant data: they come from Secrets Manager, never an image.
+*
+!data/fixtures
+!data/supplementary
+!data/policy_corpus
+data/supplementary/entra_oids.local.csv

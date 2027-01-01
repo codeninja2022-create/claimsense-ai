@@ -1,0 +1,9 @@
+# The one-off database task image: the API image plus the synthetic fixtures and policy corpus. The API and MCP
+# images hold no client data. Build the API image first:
+#   docker build -t claimsense-api . && docker build -f Dockerfile.setup -t claimsense-setup .
+ARG API_IMAGE=claimsense-api
+FROM ${API_IMAGE}
+COPY data/fixtures /app/data/fixtures
+COPY data/supplementary /app/data/supplementary
+COPY data/policy_corpus /app/data/policy_corpus
+CMD ["python", "-m", "scripts.cloud_setup", "migrate"]

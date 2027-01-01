@@ -103,6 +103,13 @@ def audited_read(principal: Principal, request: Request, action: str, tool: str,
     return result
 
 
+@app.get("/healthz")
+def healthz():
+    """Load balancer check: the process is up and serving. No auth, no audit row, no database: a database blip must
+    not make ECS kill every task."""
+    return {"status": "ok"}
+
+
 @app.get("/me")
 def me(principal: Annotated[Principal, Depends(current_principal)]):
     """Who the token says the caller is (roles come from MCP's whoami, not from the browser). Lets the UI hide

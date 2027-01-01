@@ -44,8 +44,11 @@ Priority rule: mandatory capstone items first (Modules 1–10, 12–13). Module 
 | 9 | 150-case evals + Promptfoo + CI gates | 🟡 plan approved; 9.1 to 9.5b done (catalog, data builder, eval database, runner and scorer, green mock baseline 120/120 mock-scored, critical 57/57, unsafe 0); 9.6 CI gate done (mock on every push, live on manual dispatch); D-021/D-022 added; final live run on mini: gate FAIL (critical 59/59, unsafe 13, accuracy 72.5%, fallback 11.7%), known gaps in `docs/progress/BASELINE_M9.md` |
 | 10 | Tracing, metrics, dashboard, alarm | ⬜ |
 | 11 | Online evals and drift (optional stretch) | ⬜ |
-| 12 | AWS deployment, reliability, incident drill | ⬜ |
+| 12 | AWS deployment, reliability, incident drill | 🟡 plan approved 2026-12-31 (`docs/progress/PLAN_M12.md`, D-024, D-025); 12.0 probe done (`evidence/module12/probe.md`); 12.1 deploy code changes done, awaiting review (441 backend + 19 frontend tests pass locally, D-026); 12.2 not started |
 | 13 | Final evidence and handover | ⬜ |
+
+## Backlog (not built)
+- **Trajectory (path) check** (added 2027-01-01; plan with Module 10): per `run_id`, check that all 4 agents ran, whether the run fell back, that Coverage made 1–3 clause searches, and record each agent's latency and tokens. Used in the eval report and for live monitoring at the end of each run. Planning notes: `agent_outputs` already holds step, status, attempts, tokens and `latency_ms`; it holds no search count, which would have to come from `audit_events` (`search_clauses` rows by `run_id`; the API's database role can only insert there) or a new stored field.
 
 ## Notes carried into later modules
 - **Module 5:** one shared `detect_instruction_text()` used by both the Risk fraud floor and the input guardrail, with patterns broadened beyond the ADV-01 phrases (today `INSTRUCTION_PATTERN` in `claim_agents/file_reader.py` is a narrow phrase list).

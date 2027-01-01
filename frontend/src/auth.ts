@@ -1,9 +1,14 @@
 import { InteractionRequiredAuthError, PublicClientApplication } from "@azure/msal-browser";
 
-/** Entra only accepts https or http://localhost for a single-page app, so the app is always opened at localhost. */
-export const REDIRECT_URI = "http://localhost:5173";
-
 type Env = Record<string, string | boolean | undefined>;
+
+/** Where Entra sends the user back. Local default; a deployed build sets VITE_REDIRECT_URI to its https address.
+ * Entra compares it exactly, so a trailing slash is dropped to match `window.location.origin`. */
+export function redirectUri(env: Env = import.meta.env as Env): string {
+  return String(env.VITE_REDIRECT_URI || "http://localhost:5173").replace(/\/+$/, "");
+}
+
+export const REDIRECT_URI = redirectUri();
 
 export type AuthSettings = { tenant: string; client: string; scope: string };
 

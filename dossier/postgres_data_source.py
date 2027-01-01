@@ -24,9 +24,31 @@ DOCUMENT_ROOT = Path(__file__).resolve().parents[1] / "data" / "documents" / "cl
 
 
 class PostgresDataSource(ClaimDataSource):
-    def __init__(self, dsn: str | None = None, document_roots: tuple[Path, ...] | None = None):
+    def __init__(self, dsn: str | None = None, document_roots: tuple[Path, ...] | None = None,
+                 bucket: str | None = None, s3=None):
         self.dsn = dsn or os.getenv("DATABASE_URL", database_dsn())
+        # Document text comes from S3 when DOCUMENT_BUCKET is set (deployed), else from local folders (dev, tests,
+        # evals). Explicit document_roots always mean local.
+        self.bucket = None if document_roots else (bucket or os.getenv("DOCUMENT_BUCKET") or None)
         self.document_roots = document_roots or (DOCUMENT_ROOT,)   # the eval database adds the golden documents
+        self._s3 = s3
+
+    def _document_json(self, claim_id: str, document_id: str) -> str | None:
+        """The stored JSON, or None when there is no such file. Any other failure (access denied, network) raises:
+        treating an unreadable document as "no text" would hide evidence from the agents."""
+        if self.bucket is None:
+            path = next((root / claim_id / f"{document_id}.json" for root in self.document_roots
+                         if (root / claim_id / f"{document_id}.json").exists()), None)
+            return None if path is None else path.read_text(encoding="utf-8")
+        if self._s3 is None:
+            import boto3
+
+            self._s3 = boto3.client("s3")
+        try:
+            response = self._s3.get_object(Bucket=self.bucket, Key=f"documents/claims/{claim_id}/{document_id}.json")
+        except self._s3.exceptions.NoSuchKey:
+            return None
+        return response["Body"].read().decode("utf-8")
 
     def get_claim(self, claim_id: str) -> ClaimRecord:
         with psycopg.connect(self.dsn) as conn:
@@ -148,12 +170,11 @@ class PostgresDataSource(ClaimDataSource):
         record = next((item for item in records.documents if item.document_id == document_id), None)
         if record is None:
             raise LookupError((claim_id, document_id))
-        # Synthetic document text from the local store (S3 in Module 6/12). Missing file -> no text.
-        path = next((root / claim_id / f"{document_id}.json" for root in self.document_roots
-                     if (root / claim_id / f"{document_id}.json").exists()), None)
-        if path is None:
+        # Synthetic document text. Missing file -> no text.
+        stored = self._document_json(claim_id, document_id)
+        if stored is None:
             return GetDocumentTextResponse(document_id=document_id, ocr_status=record.ocr_status, text=None)
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = json.loads(stored)
         text = DocumentText(
             document_id=document_id,
             claim_id=claim_id,

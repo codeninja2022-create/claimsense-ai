@@ -54,6 +54,8 @@ Source: official brief, section 5 (milestones) and section 6 (acceptance criteri
 - [ ] Client presentation with live demo
 - [ ] Handover pack
 
+Module 12 evidence so far: account probe, `evidence/module12/probe.md` (2026-12-31). Step 12.1 (2027-01-01): 441 backend tests pass, 4 skipped; 19 frontend tests pass; three images build; setup task and API health check smoke-tested locally (`tests/test_deploy_code.py`). The application is not deployed yet.
+
 ## Final submission assets
 - [ ] Final codebase at a tagged commit
 - [ ] Observation document

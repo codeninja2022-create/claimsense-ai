@@ -78,7 +78,12 @@ export type DecisionInput = {
 /** How the next request proves who is calling: an Entra token, or (npm run dev only) the development header. */
 export type Credentials = { kind: "token"; token: () => Promise<string> } | { kind: "dev"; user: string };
 
-export const API_URL: string = import.meta.env.VITE_API_URL || "http://localhost:8000";
+/** Unset: the local API. "/": the same address the page came from (deployed, behind one load balancer). */
+export function apiUrl(value: string | undefined = import.meta.env.VITE_API_URL): string {
+  return (value || "http://localhost:8000").replace(/\/+$/, "");
+}
+
+export const API_URL: string = apiUrl();
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {

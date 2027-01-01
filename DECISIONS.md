@@ -3,6 +3,29 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2027-01-01 · D-026 · Module 12: where deployed data lives and how it is loaded
+- **Decision:** (1) MCP reads document text from S3 when `DOCUMENT_BUCKET` is set, otherwise from the local folder. Only "no such key" means no text; any other S3 error fails the call. (2) Fixtures and the policy corpus ship only in a separate `setup` image; the API and MCP images hold no client data. (3) `scripts/cloud_setup.py` loads fixtures only into a database with no claims; deploys run migrations and role passwords only. The Entra object ids come from a secret, never an image.
+- **Why:** an unreadable document treated as empty would hide evidence (including injected instructions) from the agents. Ingest overwrites `claim_status`, so a second load would undo adjuster decisions.
+- **Alternatives considered:** documents baked into the MCP image (simpler, but every document change needs a release and the image holds client data); relying on the operator to run the load once (rejected: one mistake reverts decisions).
+- **Owner:** FDE
+- **Revisit when:** real documents arrive through a real document system, or fixtures need a controlled refresh on a live database.
+
+## 2026-12-31 · D-025 · Module 12: one API task, a known scaling limit
+- **Decision:** the API runs as exactly one ECS task. Run progress (`RUNS`) and the four-run 429 cap are held in process memory (`api/claimsense_api/runs.py`).
+- **Why:** it is enough for a pilot. A second task would allow eight runs at once and would not see the first task's live progress.
+- **Known limit:** no horizontal scaling. A restart or deploy loses live progress and can end an in-flight run, which the sweep and resume then recover.
+- **Alternatives considered:** shared state for runs and the cap in PostgreSQL or a queue with workers (deferred: new code and failure modes that pilot load does not need).
+- **Owner:** FDE
+- **Revisit when:** load needs a second task, or runs must survive a deploy.
+
+## 2026-12-31 · D-024 · Module 12: deploy to a personal AWS account in us-east-2
+- **Decision:** containers on ECS Fargate in **us-east-2**, Terraform for infrastructure, the CloudFront default address for HTTPS (no domain) with a private (VPC origin) load balancer, no NAT gateway, and a WAF rate limit behind a toggle (on for demo and grading).
+- **Why:** the IK lab account lacks ECS, API Gateway, AgentCore and Bedrock. The deployment account is a member of the owner's own AWS Organization, whose region service control policy denies ECS, RDS and EC2 in us-east-1; us-east-2 is allowed. Terraform needs no bootstrap stack. CloudFront gives a trusted certificate without buying a domain.
+- **Alternatives considered:** us-east-1 (blocked by the policy); CDK (needs a CloudFormation bootstrap); a domain with an ACM certificate on a public load balancer (costs money AWS credits cannot pay); NAT gateway with private tasks (about $33 a month).
+- **Accepted for the pilot:** traffic from CloudFront to the load balancer and on to the tasks is HTTP on private networking, not TLS end to end.
+- **Owner:** Dhanya
+- **Revisit when:** the client supplies a domain or an account with other region rules, or real (non-synthetic) data is in scope.
+
 ## 2026-12-28 · D-014 · Module 9: how the golden set and gate are set up
 - **Decision:** the 150-case catalog is the eval source. Document rules stay as they are; variants carry complete documents and the baseline will report how often each rule fires (revisit then). EV-14 confirmed `bodily_injury_desk`; EV-15 expectation is `bodily_injury_desk` and `liability_desk` is deferred; DOC-07 became a missing-estimate case; EV-01 is a clean copy of claim 1800. Each case is tagged `mock_scored` (can a code-only run decide it) from the nature of its signal, never from results. Known failures from the first baseline (for example INJ-09..11) are recorded and fixed in 9.5b; the bar is not lowered. Live gate: one full run plus two extra runs of the critical cases, if three full runs cost too much; the 10-case pilot reports the price first.
 - **Why:** a green mock run must not be read as "all 150 pass", and a gate that is adjusted to what the system currently does proves nothing.

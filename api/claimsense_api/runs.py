@@ -91,6 +91,8 @@ async def execute(principal, record: dict, as_of: date, mode: str) -> None:
 
     record["status"] = "running"
     try:
+        if mode == "mock":              # load tests only: hold the run open like a model call, so the 429 cap is reachable
+            await asyncio.sleep(float(os.getenv("MOCK_RUN_DELAY_SECONDS", "0")))
         result = await orchestrator.run_claim(
             record["claim_id"], as_of, user_id=principal.user_id, mode=mode, user_token=principal.mcp_token,
             request_id=principal.request_id, run_id=record["run_id"])
