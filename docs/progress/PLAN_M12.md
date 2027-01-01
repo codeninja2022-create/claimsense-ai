@@ -28,7 +28,7 @@ CloudFront (`*.cloudfront.net`, WAF rate limit toggle) → VPC origin → intern
 - The WAF rule blocks by source IP, so a load test from one laptop would trip a low limit. 12.3 sets the real limit (default 2000 per 5 minutes, configurable); 12.5 sizes the test under it or turns the rule off for the load run, and records which.
 
 ## From 12.1, for 12.2 and 12.3
-- MCP task role: `s3:GetObject` on `documents/claims/*` **and** `s3:ListBucket` on that prefix. Without ListBucket, S3 answers a missing object with AccessDenied, which the reader treats as a failure, not as "no text". Check both cases on the deployed stack.
+- MCP task role: `s3:GetObject` on `documents/claims/*` **and** `s3:ListBucket` on the bucket, with no prefix condition (a GetObject carries no prefix, so a condition would never match); the bucket holds documents only. Without ListBucket, S3 answers a missing object with AccessDenied, which the reader treats as a failure, not as "no text". Check both cases on the deployed stack.
 - MCP env `DOCUMENT_BUCKET`; upload `data/documents/claims/` to the same key layout.
 - Database URLs carry no password; each task gets `PGPASSWORD` from Secrets Manager (checked locally with the API image as `claimsense_app`).
 - Images: `claimsense-api` (API and MCP), `claimsense-setup` (`Dockerfile.setup`), `claimsense-web` (frontend build args, `VITE_API_URL=/`).
