@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated
@@ -15,7 +16,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.claimsense_api import runs as runs_mod
-from api.claimsense_api.auth import Principal, audit, current_principal, resource_for
+from api.claimsense_api.auth import Principal, audit, current_principal, resource_for, step
 
 
 
@@ -65,10 +66,16 @@ app.add_middleware(
 @app.middleware("http")
 async def request_id_header(request: Request, call_next):
     """One id per request: the audit rows at the API and at MCP carry it, and every response (200, 401, 403,
-    503) returns it in X-Request-Id so a caller can quote it."""
+    503) returns it in X-Request-Id so a caller can quote it. A successful read also says where its time went
+    (Server-Timing); refusals do not, so their timing details stay inside."""
     request.state.request_id = str(uuid.uuid4())
+    request.state.timings = []
+    started = time.perf_counter()
     response = await call_next(request)
     response.headers["X-Request-Id"] = request.state.request_id
+    if request.state.timings and response.status_code < 400:
+        steps = [*request.state.timings, ("total", (time.perf_counter() - started) * 1000)]
+        response.headers["Server-Timing"] = ", ".join(f"{name};dur={ms:.1f}" for name, ms in steps)
     return response
 
 
@@ -96,10 +103,12 @@ def governed(principal: Principal, tool: str, **args):
 
 def audited_read(principal: Principal, request: Request, action: str, tool: str, **args):
     """Read through MCP, then write the API's own audit row (granted or denied)."""
-    result = governed(principal, tool, **args)
+    with step(request, "tool"):
+        result = governed(principal, tool, **args)
     decision = "denied" if isinstance(result, JSONResponse) else "granted"
-    audit(principal.request_id, principal.user_id, principal.roles, action, resource_for(request), decision,
-          "MCP refused" if decision == "denied" else "MCP allowed")
+    with step(request, "audit"):
+        audit(principal.request_id, principal.user_id, principal.roles, action, resource_for(request), decision,
+              "MCP refused" if decision == "denied" else "MCP allowed")
     return result
 
 

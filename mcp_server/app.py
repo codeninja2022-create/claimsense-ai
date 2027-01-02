@@ -12,6 +12,7 @@ from mcp.server.fastmcp import Context, FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
 from contracts.common import ErrorCode
+from db import pool
 from mcp_server.errors import McpError
 from mcp_server.gateway import Gateway
 
@@ -142,6 +143,7 @@ def main() -> None:
     from env_config import load_env
 
     load_env()
+    pool.enable()              # reuse database connections (db/pool.py)
     build_server(host=os.getenv("MCP_HOST", "127.0.0.1"), port=int(os.getenv("MCP_PORT", "8100"))).run(
         transport="streamable-http")
 

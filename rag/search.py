@@ -2,8 +2,7 @@ from __future__ import annotations
 
 import os
 
-import psycopg
-
+from db import pool
 from db.migrate import database_dsn
 from rag.embeddings import EmbeddingProvider, vector_literal
 
@@ -16,7 +15,7 @@ def hybrid_search(
     dsn: str | None = None,
 ) -> list[dict[str, object]]:
     provider = EmbeddingProvider()
-    with psycopg.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as meta_conn:
+    with pool.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as meta_conn:
         with meta_conn.cursor() as cur:
             cur.execute(
                 "SELECT provider, model FROM embedding_meta WHERE singleton = true"
@@ -28,7 +27,7 @@ def hybrid_search(
             f"Embedding provider/model mismatch: corpus={meta}, current=({provider.provider}, {current_model})"
         )
     query_vector = vector_literal(provider.embed(query))
-    with psycopg.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as conn:
+    with pool.connect(dsn or os.getenv("DATABASE_URL", database_dsn())) as conn:
         with conn.cursor() as cur:
             cur.execute(
                 """
@@ -82,7 +81,7 @@ def search_clauses(
     dsn: str | None = None,
 ) -> dict[str, object]:
     connection_dsn = dsn or os.getenv("DATABASE_URL", database_dsn())
-    with psycopg.connect(connection_dsn) as conn:
+    with pool.connect(connection_dsn) as conn:
         with conn.cursor() as cur:
             cur.execute(
                 """

@@ -1,0 +1,357 @@
+{
+ "when": "2027-01-01 23:30 UTC",
+ "two_user": [
+  {
+   "check": "API health",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "check": "web page served",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "check": "no token refused",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "check": "dev header refused",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "check": "bad token refused",
+   "pass": true,
+   "detail": "401"
+  },
+  {
+   "check": "http redirects to https",
+   "pass": true,
+   "detail": "301"
+  },
+  {
+   "check": "load balancer not public",
+   "pass": true,
+   "detail": "ConnectTimeout"
+  },
+  {
+   "check": "signed in as alice",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "check": "signed in as bob",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "check": "alice reads her claim",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "check": "unknown claim is 403",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "check": "bob: read her claim",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "check": "bob: read her draft",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "check": "bob: read her history",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "check": "bob: start a run on it",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "check": "alice starts a run",
+   "pass": true,
+   "detail": "202"
+  },
+  {
+   "check": "bob: poll her run",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "check": "alice has a draft",
+   "pass": true,
+   "detail": "succeeded"
+  },
+  {
+   "check": "bob: decide on her draft",
+   "pass": true,
+   "detail": "403"
+  },
+  {
+   "check": "nothing was decided",
+   "pass": true,
+   "detail": "Approved"
+  },
+  {
+   "check": "her claim is not in bob's list",
+   "pass": true,
+   "detail": "3"
+  },
+  {
+   "check": "bob reads his own claim",
+   "pass": true,
+   "detail": "200"
+  }
+ ],
+ "latency": {
+  "runs": [
+   {
+    "claim": "CLM-2024-1800",
+    "status": "fallback",
+    "seconds": 35.7,
+    "error": null,
+    "outcome": "FLAG",
+    "generated_by": "code",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-1946",
+    "status": "succeeded",
+    "seconds": 44.5,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-1873",
+    "status": "succeeded",
+    "seconds": 48.2,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2019",
+    "status": "fallback",
+    "seconds": 49.2,
+    "error": null,
+    "outcome": "DENY",
+    "generated_by": "code",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2092",
+    "status": "succeeded",
+    "seconds": 34.9,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2165",
+    "status": "fallback",
+    "seconds": 40.3,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "code",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2238",
+    "status": "succeeded",
+    "seconds": 33.5,
+    "error": null,
+    "outcome": "DENY",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2311",
+    "status": "succeeded",
+    "seconds": 33.9,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2384",
+    "status": "succeeded",
+    "seconds": 31.0,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2457",
+    "status": "succeeded",
+    "seconds": 30.5,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2603",
+    "status": "succeeded",
+    "seconds": 28.4,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2530",
+    "status": "succeeded",
+    "seconds": 39.3,
+    "error": null,
+    "outcome": "DENY",
+    "generated_by": "model",
+    "quotes_a_document": false
+   },
+   {
+    "claim": "CLM-2024-2676",
+    "status": "succeeded",
+    "seconds": 27.8,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2749",
+    "status": "succeeded",
+    "seconds": 32.3,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2822",
+    "status": "succeeded",
+    "seconds": 33.6,
+    "error": null,
+    "outcome": "DENY",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2968",
+    "status": "succeeded",
+    "seconds": 31.2,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-2895",
+    "status": "succeeded",
+    "seconds": 41.5,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-3114",
+    "status": "fallback",
+    "seconds": 33.1,
+    "error": null,
+    "outcome": "DENY",
+    "generated_by": "code",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-3187",
+    "status": "succeeded",
+    "seconds": 30.6,
+    "error": null,
+    "outcome": "ROUTE",
+    "generated_by": "model",
+    "quotes_a_document": true
+   },
+   {
+    "claim": "CLM-2024-1800",
+    "status": "succeeded",
+    "seconds": 22.7,
+    "error": null,
+    "outcome": "FLAG",
+    "generated_by": "model",
+    "quotes_a_document": true
+   }
+  ],
+  "summary": {
+   "runs": 20,
+   "failed": 0,
+   "fallback": 4,
+   "median_s": 33.5,
+   "p95_s": 48.2,
+   "pass": false
+  },
+  "reads": {
+   "requests": 38,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 4.015388400061056,
+   "p95_s": 11.903746699914336
+  }
+ },
+ "reads": {
+  "2_users": {
+   "requests": 238,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.9652297000866383,
+   "p95_s": 1.4305453000124544,
+   "per_second": 2.0,
+   "pass": false
+  },
+  "5_users": {
+   "requests": 232,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 2.572593400022015,
+   "p95_s": 3.177732100011781,
+   "per_second": 1.9,
+   "pass": false
+  },
+  "10_users": {
+   "requests": 239,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 5.0692100001033396,
+   "p95_s": 6.050578099908307,
+   "per_second": 2.0,
+   "pass": false
+  }
+ },
+ "cap": {
+  "burst": {
+   "202": 4,
+   "429": 6,
+   "other": 0
+  },
+  "repeat_returns_same_run": true,
+  "accepted_after_drain": true,
+  "pass": true
+ }
+}

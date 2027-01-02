@@ -19,6 +19,7 @@ from contracts.claims_system import SubmitRecommendationRequest
 from contracts.common import ErrorCode
 from contracts.decision import Recommendation
 from contracts.idempotency import IdempotencyError
+from db import pool
 from mcp_server.errors import McpError
 from mcp_server.idempotency import PostgresIdempotencyStore
 
@@ -43,7 +44,7 @@ class WriteTools:
     # ---- access ----
     def is_flagged(self, claim_id: str) -> bool:
         """A FLAG claim: the latest human decision is FLAG, or (no decision yet) the current recommendation is."""
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             row = conn.execute(
                 "SELECT COALESCE((SELECT d.final_outcome FROM adjuster_decisions d WHERE d.claim_id = %s "
                 "ORDER BY d.decided_at DESC LIMIT 1), "
@@ -164,7 +165,7 @@ class WriteTools:
     # ---- reads for the review screen ----
     def get_recommendation(self, headers, claim_id):
         def fetch(i):
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 claim = conn.execute("SELECT row_version, claim_status FROM claims WHERE claim_id = %s",
                                      (claim_id,)).fetchone()
                 rec = conn.execute(
@@ -188,7 +189,7 @@ class WriteTools:
     def list_review_queue(self, headers):
         def fetch(i):
             everyone = "senior_adjuster" in i.roles
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 rows = conn.execute(
                     "SELECT r.claim_id, r.recommendation_id, r.outcome, r.route_target, r.generated_by, r.created_at, "
                     "c.claim_status, c.row_version FROM recommendations r JOIN claims c USING (claim_id) "
@@ -204,7 +205,7 @@ class WriteTools:
     def list_flagged_claims(self, headers):
         """SIU's queue (AZ-04): FLAG claims only."""
         def fetch(i):
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 rows = conn.execute("SELECT claim_id, incident_date, incident_type, claim_status FROM claims "
                                     "ORDER BY incident_date DESC, claim_id").fetchall()
             return [{"claim_id": r[0], "incident_date": r[1].isoformat(), "incident_type": r[2], "claim_status": r[3]}
@@ -299,7 +300,7 @@ class DecisionTools:
 
     def get_decision_history(self, headers, claim_id):
         def fetch(i):
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 rows = conn.execute(
                     "SELECT decision_id, recommendation_id, adjuster_id, action, final_outcome, route_target, note, "
                     "override_category, agent_at_fault, below_floor, new_claim_status, decided_at "
@@ -351,7 +352,7 @@ class DocumentTools:
 
     def list_document_requests(self, headers, claim_id):
         def fetch(i):
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 rows = conn.execute("SELECT request_id, document_type, state, requested_by, created_at "
                                     "FROM document_requests WHERE claim_id = %s ORDER BY created_at, document_type",
                                     (claim_id,)).fetchall()

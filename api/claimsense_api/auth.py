@@ -9,7 +9,9 @@ from __future__ import annotations
 import logging
 import os
 import re
+import time
 import uuid
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Annotated, Callable
 
@@ -96,6 +98,18 @@ def deny_unauthenticated(request: Request, request_id: str, reason: str):
     raise HTTPException(status_code=401, detail="Authentication required")
 
 
+@contextmanager
+def step(request: Request, name: str):
+    """Record how long one step of this request took; the middleware reports them in the Server-Timing header."""
+    started = time.perf_counter()
+    try:
+        yield
+    finally:
+        timings = getattr(request.state, "timings", None)
+        if timings is not None:
+            timings.append((name, (time.perf_counter() - started) * 1000))
+
+
 def current_principal(
     request: Request,
     entra: Annotated[ApiAuth | None, Depends(api_auth)],
@@ -108,19 +122,22 @@ def current_principal(
         try:
             # only our UI app (claimsense-web) may call the API: azp must be its client id. If it is not
             # configured, nobody passes (fail closed).
-            entra.verifier.verify(bearer, required_scope=entra.config.api_scope_name,
-                                  required_azp=entra.config.web_client_id or "web-client-not-configured")
+            with step(request, "verify"):
+                entra.verifier.verify(bearer, required_scope=entra.config.api_scope_name,
+                                      required_azp=entra.config.web_client_id or "web-client-not-configured")
         except TokenError as exc:
             deny_unauthenticated(request, request_id, f"AZ-01 {exc.reason}")
         try:
-            mcp_token = entra.exchange(bearer, "read")
+            with step(request, "obo"):
+                mcp_token = entra.exchange(bearer, "read")
         except OboError as exc:
             logger.error("on-behalf-of exchange failed: %s", exc.reason)
             audit(request_id, "anonymous", [], "api.authenticate", resource_for(request), "denied",
                   f"obo failed {exc.reason}")
             raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
         try:
-            who = McpClient(None, user_token=mcp_token, request_id=request_id).call("whoami")
+            with step(request, "whoami"):
+                who = McpClient(None, user_token=mcp_token, request_id=request_id).call("whoami")
         except McpError as exc:
             if exc.code is ErrorCode.UPSTREAM_UNAVAILABLE:
                 raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc

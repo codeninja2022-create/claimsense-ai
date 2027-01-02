@@ -5,8 +5,6 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-import psycopg
-
 from contracts.claims_system import GetClaimHistoryResponse
 from contracts.document_store import GetDocumentTextResponse, ListDocumentsResponse
 from contracts.policy_system import GetPolicyForClaimResponse
@@ -17,6 +15,7 @@ from contracts.records import (
     DocumentRecord,
     OcrStatus,
 )
+from db import pool
 from db.migrate import database_dsn
 from dossier.data_source import ClaimDataSource
 
@@ -51,7 +50,7 @@ class PostgresDataSource(ClaimDataSource):
         return response["Body"].read().decode("utf-8")
 
     def get_claim(self, claim_id: str) -> ClaimRecord:
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     """
@@ -79,7 +78,7 @@ class PostgresDataSource(ClaimDataSource):
 
     def get_claim_history(self, claim_id: str) -> GetClaimHistoryResponse:
         claim = self.get_claim(claim_id)
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     """
@@ -113,7 +112,7 @@ class PostgresDataSource(ClaimDataSource):
 
     def get_policy_for_claim(self, claim_id: str) -> GetPolicyForClaimResponse:
         claim = self.get_claim(claim_id)
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     """
@@ -146,7 +145,7 @@ class PostgresDataSource(ClaimDataSource):
         return GetPolicyForClaimResponse(policy=policy, policy_form="TXA-PAP-01")
 
     def list_documents(self, claim_id: str) -> ListDocumentsResponse:
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             with conn.cursor() as cur:
                 cur.execute(
                     """

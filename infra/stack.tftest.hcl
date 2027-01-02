@@ -1,6 +1,7 @@
 # Rules the stack must keep, checked against a mocked provider: no AWS calls, no cost.
 
 variables {
+  alarm_email      = "a@example.test"
   services_enabled = false # do not inherit the local run.auto.tfvars
   entra_env        = { ENTRA_TENANT_ID = "t", ENTRA_API_CLIENT_ID = "a", ENTRA_MCP_CLIENT_ID = "m", ENTRA_WEB_CLIENT_ID = "w" }
 }
@@ -27,6 +28,9 @@ mock_provider "aws" {
   }
   mock_resource "aws_iam_openid_connect_provider" {
     defaults = { arn = "arn:aws:iam::111111111111:oidc-provider/token.actions.githubusercontent.com" }
+  }
+  mock_resource "aws_sns_topic" {
+    defaults = { arn = "arn:aws:sns:us-east-2:111111111111:claimsense-alarms" }
   }
   mock_resource "aws_lb" {
     defaults = { arn = "arn:aws:elasticloadbalancing:us-east-2:111111111111:loadbalancer/app/claimsense/1" }
@@ -168,5 +172,18 @@ run "github_can_only_deploy_and_only_from_main" {
   assert {
     condition     = length([for s in jsondecode(aws_iam_role_policy.deploy.policy).Statement : s if contains(s.Action, "iam:PassRole") && !contains(s.Resource, "*")]) == 1
     error_message = "PassRole is limited to the task roles"
+  }
+}
+
+run "every_alarm_emails_someone" {
+  command = apply
+
+  assert {
+    condition     = length(aws_cloudwatch_metric_alarm.this) == 6 && alltrue([for a in aws_cloudwatch_metric_alarm.this : length(a.alarm_actions) == 1])
+    error_message = "six single-metric alarms, each with an action (plus the 5xx one)"
+  }
+  assert {
+    condition     = length(aws_cloudwatch_metric_alarm.errors.alarm_actions) == 1
+    error_message = "the 5xx alarm notifies"
   }
 }

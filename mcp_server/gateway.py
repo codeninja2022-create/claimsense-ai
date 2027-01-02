@@ -16,6 +16,7 @@ import psycopg
 
 from auth.entra import EntraConfig, EntraVerifier, TokenError
 from contracts.common import ErrorCode, ErrorEnvelope
+from db import pool
 from db.roles import role_dsn
 from dossier.postgres_data_source import DOCUMENT_ROOT, PostgresDataSource
 from mcp_server.errors import MESSAGES, McpError
@@ -87,7 +88,7 @@ class Gateway(WriteTools, DecisionTools, DocumentTools):
             elif self.write_token and hmac.compare_digest(presented, self.write_token):
                 local_scopes = frozenset({"decide"})
         if local_scopes is not None:
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 row = conn.execute("SELECT roles, licensed FROM users WHERE user_id = %s", (user_id,)).fetchone()
             if row is None:
                 raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 unknown user")
@@ -105,7 +106,7 @@ class Gateway(WriteTools, DecisionTools, DocumentTools):
         scopes = frozenset(named[s] for s in claims.scopes if s in named)
         if not scopes:
             raise McpError(ErrorCode.UNAUTHENTICATED, reason="AZ-01 missing scope")
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             row = conn.execute("SELECT user_id, roles, licensed FROM users WHERE idp_oid = %s",
                                (claims.oid,)).fetchone()
         if row is None:
@@ -119,7 +120,7 @@ class Gateway(WriteTools, DecisionTools, DocumentTools):
     # ---- authorisation (code, before any read) ----
     def authorize_claim(self, identity: Identity, claim_id: str, purpose: str = "read") -> tuple[bool, str]:
         """purpose: "read" | "run" (start the pipeline) | "write". SIU may only read FLAG claims (AZ-04)."""
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             row = conn.execute("SELECT assigned_adjuster FROM claims WHERE claim_id = %s", (claim_id,)).fetchone()
         if row is None:
             return False, "NOT_FOUND"
@@ -137,7 +138,7 @@ class Gateway(WriteTools, DecisionTools, DocumentTools):
     def audit(self, identity_or_none, request_id, action, resource, decision, reason) -> None:
         identity = identity_or_none
         try:
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 conn.execute(
                     "INSERT INTO audit_events (event_id, request_id, run_id, user_id, roles, action, resource, "
                     "decision, reason, source, actor) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,'mcp',%s)",
@@ -257,7 +258,7 @@ class Gateway(WriteTools, DecisionTools, DocumentTools):
 
     def list_assigned_claims(self, headers):
         def fetch(i):
-            with psycopg.connect(self.dsn) as conn:
+            with pool.connect(self.dsn) as conn:
                 rows = conn.execute(
                     "SELECT claim_id, policy_id, incident_date, incident_type, claim_status, assigned_adjuster "
                     "FROM claims WHERE assigned_adjuster = %s ORDER BY incident_date DESC, claim_id", (i.user_id,)
@@ -271,7 +272,7 @@ class Gateway(WriteTools, DecisionTools, DocumentTools):
 
     def _claim_view(self, claim_id: str) -> dict:
         """The dashboard's composite (claim, policy, vehicle, document metadata)."""
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             row = conn.execute(
                 """SELECT claim_id, policy_id, vehicle_vin, vehicle_year, vehicle_make, vehicle_model,
                           vehicle_acv_usd, incident_date, incident_type, incident_description, damage_description,

@@ -3,6 +3,13 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2027-01-01 · D-028 · The MCP server pools database connections; size the CPU after measuring
+- **Decision:** `db/pool.py` (psycopg_pool, 1 to 5 connections per role, checked before lending, 3 s wait) is switched on only by the MCP server. The API reports per-step times of successful reads in the `Server-Timing` header. The vCPU size is decided after the next load test.
+- **Why:** one API read opened about five TLS connections; in a laptop profile that was about half of MCP's CPU (`evidence/module12/mcp_profile.md`). A 3 s wait is under the MCP client's 5 s, so a full pool or a dead database gives an error, not a hang.
+- **Alternatives considered:** more vCPU first (rejected: pays for waste); reuse one MCP session per API request (later: changes the API's client for a smaller gain); RDS Proxy (rejected: monthly cost, and TLS set-up from MCP would remain); an OBO token cache (not yet: its cost is unmeasured).
+- **Owner:** FDE
+- **Revisit when:** more than one MCP task runs (db.t4g.micro allows about 80 connections), or the API gets its own pool.
+
 ## 2027-01-01 · D-027 · Module 12: CI deploys from main; whoever can push to main can reach the database admin password
 - **Decision:** GitHub Actions deploys through OIDC (no stored AWS keys) with a role trusted only for this repository's `main` branch, after the backend job (tests and mock golden gate) and frontend job pass, while `DEPLOY_ENABLED` is `true`. The live gate stays manual (D-023). Terraform ignores the services' task definition; the deploy owns it.
 - **Accepted risk:** the deploy role can register and run a `setup` task, and that task's role reads the RDS admin password, both database role passwords and the Entra user ids. So anyone who can push to `main` can reach them, even though the deploy role itself cannot read any secret. `main` has no branch protection.

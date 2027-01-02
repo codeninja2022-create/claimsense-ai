@@ -20,6 +20,7 @@ import psycopg
 
 from contracts.common import ErrorCode
 from contracts.idempotency import IdempotencyError, body_hash
+from db import pool
 
 TTL = timedelta(days=30)
 
@@ -34,7 +35,7 @@ class PostgresIdempotencyStore:
 
     def _begin(self, user_id: str, operation: str, key: str, digest: str) -> dict | None:
         """Claim the key. Returns None (caller must run the handler) or the stored response (replay)."""
-        with psycopg.connect(self.dsn) as conn, conn.transaction():
+        with pool.connect(self.dsn) as conn, conn.transaction():
             conn.execute(
                 "DELETE FROM idempotency_keys WHERE user_id = %s AND operation = %s AND key = %s "
                 "AND first_seen_at < now() - %s::interval", (user_id, operation, key, TTL))      # expired: forget it
@@ -62,7 +63,7 @@ class PostgresIdempotencyStore:
             raise IdempotencyError(ErrorCode.IDEMPOTENCY_IN_FLIGHT)                               # W5
 
     def _release(self, user_id: str, operation: str, key: str) -> None:
-        with psycopg.connect(self.dsn) as conn:
+        with pool.connect(self.dsn) as conn:
             conn.execute("DELETE FROM idempotency_keys WHERE user_id = %s AND operation = %s AND key = %s "
                          "AND state = 'in_flight'", (user_id, operation, key))
 
@@ -77,7 +78,7 @@ class PostgresIdempotencyStore:
         if stored is not None:
             return stored, True
         try:
-            with psycopg.connect(self.dsn) as conn, conn.transaction():
+            with pool.connect(self.dsn) as conn, conn.transaction():
                 response = handler(conn)
                 conn.execute(
                     "UPDATE idempotency_keys SET state = 'done', response = %s WHERE user_id = %s AND operation = %s "

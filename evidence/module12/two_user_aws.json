@@ -1,0 +1,112 @@
+[
+ {
+  "check": "API health",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "check": "web page served",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "check": "no token refused",
+  "pass": true,
+  "detail": "401"
+ },
+ {
+  "check": "dev header refused",
+  "pass": true,
+  "detail": "401"
+ },
+ {
+  "check": "bad token refused",
+  "pass": true,
+  "detail": "401"
+ },
+ {
+  "check": "http redirects to https",
+  "pass": true,
+  "detail": "301"
+ },
+ {
+  "check": "load balancer not public",
+  "pass": true,
+  "detail": "ConnectTimeout"
+ },
+ {
+  "check": "signed in as alice",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "check": "signed in as bob",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "check": "alice reads her claim",
+  "pass": true,
+  "detail": "200"
+ },
+ {
+  "check": "unknown claim is 403",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "bob: read her claim",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "bob: read her draft",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "bob: read her history",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "bob: start a run on it",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "alice starts a run",
+  "pass": true,
+  "detail": "202"
+ },
+ {
+  "check": "bob: poll her run",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "alice has a draft",
+  "pass": true,
+  "detail": "succeeded"
+ },
+ {
+  "check": "bob: decide on her draft",
+  "pass": true,
+  "detail": "403"
+ },
+ {
+  "check": "nothing was decided",
+  "pass": true,
+  "detail": "Approved"
+ },
+ {
+  "check": "her claim is not in bob's list",
+  "pass": true,
+  "detail": "3"
+ },
+ {
+  "check": "bob reads his own claim",
+  "pass": true,
+  "detail": "200"
+ }
+]
