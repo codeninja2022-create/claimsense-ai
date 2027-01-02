@@ -3,6 +3,14 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2027-01-01 · D-029 · Cache read tokens from the on-behalf-of exchange; MCP gets 0.5 vCPU
+- **Decision:** (1) the API keeps the read-scoped MCP token in memory, keyed by a hash of the caller's own API token, until 60 s before it expires (at most 500 entries). Write (Decide) tokens are never cached; nothing logs a token. (2) The MCP task goes from 0.25 vCPU / 512 MB to 0.5 vCPU / 1 GB; the API stays at 0.5 vCPU.
+- **Why:** with the pool in place the exchange was the largest step of a read (about 150 ms of 370 ms), and reads missed 500 ms p95 because of it. MCP averaged 50-61% CPU at 10 users and its calls slowed (`evidence/module12/loadtest_pool.md`).
+- **Risk accepted:** a role or access change in Entra reaches a signed-in user when their cached token expires (about an hour), not on their next request. Claim assignment is still checked in the database on every call.
+- **Alternatives considered:** key by user id (rejected: a different or newer sign-in would get an older token); cache write tokens too (rejected: writes are rare and higher risk); MSAL's long-running on-behalf-of (more moving parts); a bigger API (not yet: about half used at 10 users).
+- **Owner:** Dhanya
+- **Revisit when:** more than one API task runs (each has its own cache), or a role change must apply at once.
+
 ## 2027-01-01 · D-028 · The MCP server pools database connections; size the CPU after measuring
 - **Decision:** `db/pool.py` (psycopg_pool, 1 to 5 connections per role, checked before lending, 3 s wait) is switched on only by the MCP server. The API reports per-step times of successful reads in the `Server-Timing` header. The vCPU size is decided after the next load test.
 - **Why:** one API read opened about five TLS connections; in a laptop profile that was about half of MCP's CPU (`evidence/module12/mcp_profile.md`). A 3 s wait is under the MCP client's 5 s, so a full pool or a dead database gives an error, not a hang.

@@ -1,0 +1,255 @@
+{
+ "when": "2027-01-02 02:29 UTC",
+ "reads": {
+  "1_users": {
+   "requests": 44,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.42303729988634586,
+   "p95_s": 0.554530099965632,
+   "per_second": 0.2,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": false,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 150,
+     "p95_ms": 186
+    },
+    "whoami": {
+     "p50_ms": 51,
+     "p95_ms": 120
+    },
+    "tool": {
+     "p50_ms": 107,
+     "p95_ms": 179
+    },
+    "audit": {
+     "p50_ms": 48,
+     "p95_ms": 60
+    },
+    "total": {
+     "p50_ms": 369,
+     "p95_ms": 483
+    },
+    "outside_api": {
+     "p50_ms": 46,
+     "p95_ms": 117
+    }
+   }
+  },
+  "2_users": {
+   "requests": 92,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.42630990012548864,
+   "p95_s": 0.633473000023514,
+   "per_second": 0.5,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": false,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 149,
+     "p95_ms": 203
+    },
+    "whoami": {
+     "p50_ms": 52,
+     "p95_ms": 145
+    },
+    "tool": {
+     "p50_ms": 105,
+     "p95_ms": 195
+    },
+    "audit": {
+     "p50_ms": 48,
+     "p95_ms": 55
+    },
+    "total": {
+     "p50_ms": 367,
+     "p95_ms": 544
+    },
+    "outside_api": {
+     "p50_ms": 46,
+     "p95_ms": 108
+    }
+   }
+  },
+  "5_users": {
+   "requests": 221,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.45211299997754395,
+   "p95_s": 0.7179000999312848,
+   "per_second": 1.2,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": false,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 147,
+     "p95_ms": 188
+    },
+    "whoami": {
+     "p50_ms": 53,
+     "p95_ms": 210
+    },
+    "tool": {
+     "p50_ms": 111,
+     "p95_ms": 262
+    },
+    "audit": {
+     "p50_ms": 48,
+     "p95_ms": 61
+    },
+    "total": {
+     "p50_ms": 393,
+     "p95_ms": 649
+    },
+    "outside_api": {
+     "p50_ms": 48,
+     "p95_ms": 105
+    }
+   }
+  },
+  "10_users": {
+   "requests": 440,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.5525464999955148,
+   "p95_s": 1.2792026000097394,
+   "per_second": 2.4,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": false,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 148,
+     "p95_ms": 195
+    },
+    "whoami": {
+     "p50_ms": 124,
+     "p95_ms": 505
+    },
+    "tool": {
+     "p50_ms": 151,
+     "p95_ms": 565
+    },
+    "audit": {
+     "p50_ms": 49,
+     "p95_ms": 83
+    },
+    "total": {
+     "p50_ms": 490,
+     "p95_ms": 1202
+    },
+    "outside_api": {
+     "p50_ms": 46,
+     "p95_ms": 103
+    }
+   }
+  },
+  "max_5_users": {
+   "requests": 506,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 1.1213283999823034,
+   "p95_s": 1.613106699893251,
+   "per_second": 4.2,
+   "stopped_early": false,
+   "error_statuses": {},
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 3
+    },
+    "obo": {
+     "p50_ms": 147,
+     "p95_ms": 197
+    },
+    "whoami": {
+     "p50_ms": 388,
+     "p95_ms": 752
+    },
+    "tool": {
+     "p50_ms": 451,
+     "p95_ms": 797
+    },
+    "audit": {
+     "p50_ms": 56,
+     "p95_ms": 114
+    },
+    "total": {
+     "p50_ms": 1073,
+     "p95_ms": 1562
+    },
+    "outside_api": {
+     "p50_ms": 46,
+     "p95_ms": 92
+    }
+   }
+  },
+  "max_10_users": {
+   "requests": 528,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 2.2384333999361843,
+   "p95_s": 3.0089853999670595,
+   "per_second": 4.3,
+   "stopped_early": false,
+   "error_statuses": {},
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 4
+    },
+    "obo": {
+     "p50_ms": 170,
+     "p95_ms": 223
+    },
+    "whoami": {
+     "p50_ms": 872,
+     "p95_ms": 1353
+    },
+    "tool": {
+     "p50_ms": 960,
+     "p95_ms": 1458
+    },
+    "audit": {
+     "p50_ms": 70,
+     "p95_ms": 202
+    },
+    "total": {
+     "p50_ms": 2171,
+     "p95_ms": 2944
+    },
+    "outside_api": {
+     "p50_ms": 67,
+     "p95_ms": 102
+    }
+   }
+  }
+ }
+}

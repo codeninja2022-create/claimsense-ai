@@ -79,7 +79,7 @@ locals {
     }
   }
 
-  sizes = { api = [512, 1024], mcp = [256, 512], web = [256, 512], setup = [256, 512] }
+  sizes = { api = [512, 1024], mcp = [512, 1024], web = [256, 512], setup = [256, 512] }
 }
 
 resource "aws_ecs_task_definition" "this" {

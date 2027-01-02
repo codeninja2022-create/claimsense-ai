@@ -148,3 +148,54 @@ def test_read_phase_judges_think_time_levels_only_and_reports_steps():
     assert found["1_users"]["pass"] and "pass" not in found["max_2_users"]
     assert found["1_users"]["steps"]["tool"]["p50_ms"] == 5 and "outside_api" in found["max_2_users"]["steps"]
     assert "| max_2_users |" in lt.markdown({"when": "now", "reads": found})
+
+
+def test_the_wrong_signed_in_user_stops_the_run():
+    with httpx.Client(base_url="http://x", transport=httpx.MockTransport(FakeApi())) as http:
+        lt.require_user(http, lambda: {"Authorization": "sam"}, "sam")
+        with pytest.raises(SystemExit, match="signed in as 'alice', not 'sam'"):
+            lt.require_user(http, lambda: {"Authorization": "alice"}, "sam")
+    refused = httpx.MockTransport(lambda request: httpx.Response(401, json={}))
+    with httpx.Client(base_url="http://x", transport=refused) as http, pytest.raises(SystemExit):
+        lt.require_user(http, lambda: {"Authorization": "sam"}, "sam")
+
+
+def test_a_level_cut_short_by_errors_says_so_and_cannot_pass():
+    def api(request):
+        return httpx.Response(403, json={}) if request.url.path == "/review-queue" else httpx.Response(200, json=[])
+
+    found = with_api(api, lambda h, a: lt.phase_reads(h, a, claims(3), levels=(2,), seconds=30,
+                                                      think=(0.001, 0.002), max_levels=(), max_seconds=0))["2_users"]
+    assert found["stopped_early"] and not found["pass"] and set(found["error_statuses"]) == {"403"}
+    assert found["per_second"] > 3                      # over the time actually run, not the 30 s planned
+    assert "403" in lt.markdown({"when": "now", "reads": {"2_users": found}})
+
+
+def test_the_mixed_level_runs_first_and_keeps_each_persons_first_read():
+    seen = []
+
+    def api(request):
+        user, path = request.headers["Authorization"], request.url.path
+        seen.append((user, path))
+        obo = 150 if [u for u, _ in seen].count(user) == 1 else 0
+        return httpx.Response(200, json=[], headers={"Server-Timing": f"obo;dur={obo}, total;dur={obo + 200}"})
+
+    people = [(name, lambda name=name: {"Authorization": name}, [claim])
+              for name, claim in (("sam", "CLM-1"), ("alice", "CLM-2"), ("bob", "CLM-3"))]
+    found = with_api(api, lambda h, a: lt.phase_reads(h, a, claims(3), levels=(1,), seconds=0.1,
+                                                      think=(0.001, 0.002), max_levels=(), people=people))
+    assert list(found) == ["mixed_3_users", "1_users"]
+    assert {n: r["obo_ms"] for n, r in found["mixed_3_users"]["first_reads"].items()} == \
+        {"sam": 150, "alice": 150, "bob": 150}
+    assert all("CLM-2" in p for u, p in seen if u == "alice" and "CLM" in p)      # only her own claims
+    assert "first_reads" not in found["1_users"]
+    assert "| bob | 200 | 150.0 |" in lt.markdown({"when": "now", "reads": found})
+
+
+def test_a_wrong_account_is_asked_again_then_gives_up(monkeypatch):
+    got = iter(["alice", "sam"])
+    monkeypatch.setattr(lt, "require_user", lambda http, headers, user: None if headers == user else
+                        (_ for _ in ()).throw(SystemExit("wrong")))
+    assert lt.signed_in("http://x", "sam", lambda user: next(got)) == "sam"
+    with pytest.raises(SystemExit):
+        lt.signed_in("http://x", "sam", lambda user: "bob", attempts=2)

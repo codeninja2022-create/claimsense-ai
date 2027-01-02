@@ -5,7 +5,8 @@
 A: recommendation and read latency with the real model, 20 runs, 4 at a time.
 B: read load, 1/2/5/10 users who think 2-5 s between reads (the target applies to these), then 5/10 users with no
    think time to find the maximum. Per-step times come from the API's Server-Timing header. The WAF limit is raised
-   for this phase only.
+   for this phase only. With --mixed, sam, alice and bob (three sign-ins) first read together, each their own
+   claims, right after the API restarts, so each person's first read misses the token cache.
 C: the 429 cap, with mock runs held open.
 Whatever happens, the stack is left in live mode with the normal WAF limit. Results: evidence/module12/loadtest.*
 (no tokens, addresses or account ids: the repository is public)."""
@@ -20,6 +21,7 @@ import os
 import random
 import subprocess
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -90,6 +92,27 @@ def steps_summary(rows: list[dict[str, float]]) -> dict:
     names = dict.fromkeys(name for row in rows for name in row)
     return {name: {"p50_ms": round(percentile(values, 50)), "p95_ms": round(percentile(values, 95))}
             for name in names for values in [[row[name] for row in rows if name in row]]}
+
+
+def require_user(http, headers, expected: str) -> None:
+    """A browser can silently reuse another account's session. Stop before anything is changed or measured."""
+    got = http.get("/me", headers=headers()).json().get("user_id")
+    if got != expected:
+        raise SystemExit(f"signed in as {got!r}, not {expected!r}: sign out or use a new private window, then rerun")
+
+
+def signed_in(url: str, user: str, sign_in, attempts: int = 3):
+    """Sign in as `user`, asking again if the browser handed over another account."""
+    for attempt in range(1, attempts + 1):
+        headers = sign_in(user)
+        try:
+            with httpx.Client(base_url=url, timeout=30) as http:
+                require_user(http, headers, user)
+            return headers
+        except SystemExit as exc:
+            if attempt == attempts:
+                raise
+            print(exc, flush=True)
 
 
 # ---------------- requests ----------------
@@ -173,33 +196,53 @@ async def phase_latency(http, headers, claims: list[str], total: int = 20, poll_
     return {"runs": runs, "summary": runs_summary(runs), "reads": reads_summary(reads)}
 
 
-async def read_level(http, headers, claims: list[str], users: int, seconds: float, think) -> dict:
-    """`users` people reading for `seconds`. think = (min, max) pause between reads, or None for back to back."""
-    samples, steps = [], []
-    until = time.perf_counter() + seconds
+async def read_level(http, headers, claims: list[str], users: int, seconds: float, think, people=None) -> dict:
+    """`users` readers for `seconds`. think = (min, max) pause between reads, or None for back to back.
+    people = [(name, headers, own claims)]: readers take turns being them, and each person's first read is kept."""
+    samples, steps, first = [], [], {}
+    who = people or [(None, headers, claims)]
+    started = time.perf_counter()
+    until = started + seconds
 
-    async def user():
+    async def user(number: int):
+        name, mine, own = who[number % len(who)]
         if think:
             await asyncio.sleep(random.uniform(0, think[1]))    # do not all start on the same tick
         while time.perf_counter() < until:
-            await timed(http, samples, "GET", random.choice(read_paths(random.choice(claims))), headers, steps)
+            claimed = name is not None and name not in first
+            if claimed:
+                first[name] = {}                                # claimed now: only this request is their first
+            response = await timed(http, samples, "GET", random.choice(read_paths(random.choice(own))), mine, steps)
+            if claimed and response is not None:
+                timing = server_timing(response.headers.get("Server-Timing", ""))
+                first[name] = {"status": response.status_code, "obo_ms": timing.get("obo"),
+                               "total_ms": timing.get("total")}
             if len(samples) > 50 and reads_summary(samples)["error_rate"] > 0.05:
                 return                                          # stop hammering a failing stack
             if think:
                 await asyncio.sleep(random.uniform(*think))
 
-    await asyncio.gather(*(user() for _ in range(users)))
+    await asyncio.gather(*(user(n) for n in range(users)))
     summary = reads_summary(samples)
-    summary["per_second"] = round(len(samples) / seconds, 1)
+    elapsed = time.perf_counter() - started
+    summary["per_second"] = round(len(samples) / elapsed, 1)
+    summary["stopped_early"] = time.perf_counter() < until      # the error stop: such a level proves nothing
+    summary["error_statuses"] = dict(Counter(str(code) for _, code in samples if code != 429 and not 0 < code < 400))
     if think:                                                   # the target is for people, not for a flood
-        summary["pass"] = reads_pass(summary)
+        summary["pass"] = reads_pass(summary) and not summary["stopped_early"]
     summary["steps"] = steps_summary(steps)
+    if people:
+        summary["first_reads"] = first
     return summary
 
 
 async def phase_reads(http, headers, claims: list[str], levels=(1, 2, 5, 10), seconds: float = 180,
-                      think=THINK_S, max_levels=(5, 10), max_seconds: float = 120) -> dict:
+                      think=THINK_S, max_levels=(5, 10), max_seconds: float = 120, people=None) -> dict:
     results = {}
+    if people:                                                  # first, while nobody's token is cached
+        name = f"mixed_{len(people)}_users"
+        results[name] = await read_level(http, headers, claims, len(people), seconds, think, people)
+        print(f"  {name}: {results[name]}", flush=True)
     plan = [(f"{n}_users", n, seconds, think) for n in levels] + [(f"max_{n}_users", n, max_seconds, None)
                                                                  for n in max_levels]
     for name, users, duration, pause in plan:
@@ -268,17 +311,25 @@ def markdown(found: dict) -> str:
         lines += ["", "## B. Reads (mock)", f"`N_users`: {THINK_S[0]:g}-{THINK_S[1]:g} s think time. `max_N_users`: "
                   "none, to find the maximum.", "", "| level | reads | errors | p50 s | p95 s | per s | pass |",
                   "|---|---|---|---|---|---|---|"]
+        lines[-2:-2] = [f"Errors by status: {k}: {v['error_statuses']}{' (stopped early)' if v['stopped_early'] else ''}"
+                        for k, v in found["reads"].items() if v.get("error_statuses")]
         lines += [f"| {k} | {v['requests']} | {v['errors']} | {v['p50_s']} | {v['p95_s']} | {v['per_second']} | "
                   f"{v.get('pass', 'n/a')} |" for k, v in found["reads"].items()]
         lines += ["", "Milliseconds per step, p50 / p95:", "", "| level | step | p50 | p95 |", "|---|---|---|---|"]
         lines += [f"| {k} | {name} | {ms['p50_ms']} | {ms['p95_ms']} |" for k, v in found["reads"].items()
                   for name, ms in v.get("steps", {}).items()]
+        for level, v in found["reads"].items():
+            if "first_reads" in v:
+                lines += ["", f"First read per person in `{level}` (token not cached yet):", "",
+                          "| person | status | token exchange ms | whole read in the API ms |", "|---|---|---|---|"]
+                lines += [f"| {name} | {r.get('status')} | {r.get('obo_ms')} | {r.get('total_ms')} |"
+                          for name, r in v["first_reads"].items()]
     if "cap" in found:
         lines += ["", "## C. 429 cap (mock, runs held 15 s)", f"{found['cap']}"]
     return "\n".join(lines) + "\n"
 
 
-async def run_phases(url: str, headers, found: dict, phases: str, mode_switch=switch) -> None:
+async def run_phases(url: str, headers, found: dict, phases: str, mode_switch=switch, people=None) -> None:
     claims = [r["claim_id"] for r in csv.DictReader(
         (ROOT / "data" / "fixtures" / "claimsense_claims.csv").open(encoding="utf-8"))]
     async with httpx.AsyncClient(base_url=url, timeout=30, limits=httpx.Limits(max_connections=20)) as http:
@@ -288,7 +339,7 @@ async def run_phases(url: str, headers, found: dict, phases: str, mode_switch=sw
             print("A:", found["latency"]["summary"], found["latency"]["reads"], flush=True)
         if "b" in phases:
             mode_switch("mock", 0, WAF_LOAD)
-            found["reads"] = await phase_reads(http, headers, claims)
+            found["reads"] = await phase_reads(http, headers, claims, people=people)
         if "c" in phases:
             mode_switch("mock", 15)
             found["cap"] = await phase_cap(http, headers, await undecided(http, headers, claims))
@@ -303,21 +354,30 @@ def main() -> int:
     parser.add_argument("--phases", default="abc", help="which of a, b, c to run")
     parser.add_argument("--skip-two-user", action="store_true")
     parser.add_argument("--name", default="loadtest", help="result file name")
+    parser.add_argument("--mixed", action="store_true", help="phase B also runs sam, alice and bob together")
     args = parser.parse_args()
     load_env()
     out = outputs()
     url = out["url"]
-    sam = SignIn("sam")
+    sam = signed_in(url, "sam", SignIn)
+    people = None
+    if args.mixed:
+        rows = list(csv.DictReader((ROOT / "data" / "fixtures" / "claimsense_claims.csv").open(encoding="utf-8")))
+        people = [("sam", sam, [r["claim_id"] for r in rows])] + [
+            (user, signed_in(url, user, SignIn), [r["claim_id"] for r in rows if r["assigned_adjuster"] == user])
+            for user in ("alice", "bob")]
     found: dict = {"when": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     try:
         if not args.skip_two_user:
             alice, bob = SignIn("alice"), SignIn("bob")
             with httpx.Client(base_url=url, timeout=30) as http:
+                require_user(http, alice, "alice")
+                require_user(http, bob, "bob")
                 results = checks(url, out["alb_dns"]) + two_user(http, alice, bob)
             report(results)
             found["two_user"] = [{"check": n, "pass": ok, "detail": d} for n, ok, d in results]
             (OUT / "two_user_aws.json").write_text(json.dumps(found["two_user"], indent=1) + "\n", encoding="utf-8")
-        asyncio.run(run_phases(url, sam, found, args.phases))
+        asyncio.run(run_phases(url, sam, found, args.phases, people=people))
     finally:
         switch("live")                              # the agreed end state, also after a failure
         (OUT / f"{args.name}.json").write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
