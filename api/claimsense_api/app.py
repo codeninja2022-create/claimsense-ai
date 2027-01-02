@@ -16,6 +16,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.claimsense_api import runs as runs_mod
+from db import pool
 from api.claimsense_api.auth import Principal, audit, current_principal, resource_for, step
 
 
@@ -42,10 +43,14 @@ async def run_startup_sweep() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    pool.enable()              # audit rows reuse database connections (db/pool.py)
     task = asyncio.create_task(run_startup_sweep()) if os.getenv("SWEEP_STUCK_ON_STARTUP", "1") == "1" else None
-    yield
-    if task is not None and not task.done():
-        task.cancel()
+    try:
+        yield
+        if task is not None and not task.done():
+            task.cancel()
+    finally:
+        pool.disable()
 
 
 app = FastAPI(title="ClaimSense", lifespan=lifespan)

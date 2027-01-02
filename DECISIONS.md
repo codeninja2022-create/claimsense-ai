@@ -3,6 +3,14 @@
 Engagement decision log. Newest first. Format: Decision · Why · Alternatives considered · Owner · Revisit when.
 Entries marked *(draft: rewrite in my words)* were drafted with Claude and still need Dhanya's own wording.
 
+## 2027-01-01 · D-030 · Pilot read SLO: p95 under 500 ms up to 5 concurrent users
+- **Decision:** reads must answer within 500 ms (p95) with up to 5 users reading at once, 2-5 s apart. 10 concurrent users is a known limit (measured p95 0.60 s, no errors). The API also pools its audit connection.
+- **Why:** measured on AWS with the MCP pool, the token cache and MCP at 0.5 vCPU: p95 0.30-0.39 s at 1 to 5 users (`evidence/module12/loadtest_cache.md`). The target was scoped to a number of users after seeing these results. The audit pool was added afterwards and is not yet measured on AWS.
+- **Next fixes if more users are needed:** cache `whoami` per session in the API, or a bigger API task (it reaches 100% CPU first, at about 5.6 reads a second).
+- **Alternatives considered:** buy a bigger API now (about $18 a month for a pilot without a stated need); keep failing the 10-user level with no stated capacity.
+- **Owner:** Dhanya
+- **Revisit when:** the client states how many adjusters work at once, or the slow-responses alarm fires.
+
 ## 2027-01-01 · D-029 · Cache read tokens from the on-behalf-of exchange; MCP gets 0.5 vCPU
 - **Decision:** (1) the API keeps the read-scoped MCP token in memory, keyed by a hash of the caller's own API token, until 60 s before it expires (at most 500 entries). Write (Decide) tokens are never cached; nothing logs a token. (2) The MCP task goes from 0.25 vCPU / 512 MB to 0.5 vCPU / 1 GB; the API stays at 0.5 vCPU.
 - **Why:** with the pool in place the exchange was the largest step of a read (about 150 ms of 370 ms), and reads missed 500 ms p95 because of it. MCP averaged 50-61% CPU at 10 users and its calls slowed (`evidence/module12/loadtest_pool.md`).

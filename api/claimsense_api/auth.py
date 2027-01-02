@@ -21,6 +21,7 @@ from fastapi import Depends, Header, HTTPException, Request
 from auth.entra import EntraConfig, EntraVerifier, TokenError
 from auth.obo import OboError, OboExchanger
 from contracts.common import ErrorCode
+from db import pool
 from db.migrate import database_dsn
 from mcp_server.client import McpClient
 from mcp_server.errors import McpError
@@ -76,7 +77,7 @@ def audit(request_id: str, user_id: str, roles, action: str, resource: str, deci
           run_id: str | None = None) -> None:
     """One append-only row per API decision, allowed or denied. Fails closed: no row, no request."""
     try:
-        with psycopg.connect(database_dsn()) as conn:
+        with pool.connect(database_dsn()) as conn:
             conn.execute(
                 "INSERT INTO audit_events (event_id, request_id, run_id, user_id, roles, action, resource, "
                 "decision, reason, source) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,'api')",

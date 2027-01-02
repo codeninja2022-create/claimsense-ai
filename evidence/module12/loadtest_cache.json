@@ -1,0 +1,314 @@
+{
+ "when": "2027-01-02 03:30 UTC",
+ "reads": {
+  "mixed_3_users": {
+   "requests": 139,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.23916409979574382,
+   "p95_s": 0.3735713998321444,
+   "per_second": 0.8,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": true,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "whoami": {
+     "p50_ms": 56,
+     "p95_ms": 113
+    },
+    "tool": {
+     "p50_ms": 67,
+     "p95_ms": 125
+    },
+    "audit": {
+     "p50_ms": 47,
+     "p95_ms": 61
+    },
+    "total": {
+     "p50_ms": 176,
+     "p95_ms": 291
+    },
+    "outside_api": {
+     "p50_ms": 49,
+     "p95_ms": 105
+    }
+   },
+   "first_reads": {
+    "bob": {
+     "status": 200,
+     "obo_ms": 220.8,
+     "total_ms": 1156.0
+    },
+    "sam": {
+     "status": 200,
+     "obo_ms": 344.3,
+     "total_ms": 661.0
+    },
+    "alice": {
+     "status": 200,
+     "obo_ms": 210.8,
+     "total_ms": 521.5
+    }
+   }
+  },
+  "1_users": {
+   "requests": 44,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.23599900002591312,
+   "p95_s": 0.3240120999980718,
+   "per_second": 0.2,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": true,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "whoami": {
+     "p50_ms": 57,
+     "p95_ms": 80
+    },
+    "tool": {
+     "p50_ms": 70,
+     "p95_ms": 103
+    },
+    "audit": {
+     "p50_ms": 47,
+     "p95_ms": 59
+    },
+    "total": {
+     "p50_ms": 182,
+     "p95_ms": 255
+    },
+    "outside_api": {
+     "p50_ms": 45,
+     "p95_ms": 95
+    }
+   }
+  },
+  "2_users": {
+   "requests": 92,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.24005159991793334,
+   "p95_s": 0.30118230008520186,
+   "per_second": 0.5,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": true,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "whoami": {
+     "p50_ms": 58,
+     "p95_ms": 66
+    },
+    "tool": {
+     "p50_ms": 70,
+     "p95_ms": 100
+    },
+    "audit": {
+     "p50_ms": 47,
+     "p95_ms": 54
+    },
+    "total": {
+     "p50_ms": 180,
+     "p95_ms": 223
+    },
+    "outside_api": {
+     "p50_ms": 47,
+     "p95_ms": 114
+    }
+   }
+  },
+  "5_users": {
+   "requests": 235,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.24169230018742383,
+   "p95_s": 0.39364799996837974,
+   "per_second": 1.3,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": true,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "whoami": {
+     "p50_ms": 57,
+     "p95_ms": 134
+    },
+    "tool": {
+     "p50_ms": 71,
+     "p95_ms": 156
+    },
+    "audit": {
+     "p50_ms": 47,
+     "p95_ms": 84
+    },
+    "total": {
+     "p50_ms": 182,
+     "p95_ms": 322
+    },
+    "outside_api": {
+     "p50_ms": 46,
+     "p95_ms": 105
+    }
+   }
+  },
+  "10_users": {
+   "requests": 472,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.29525880003347993,
+   "p95_s": 0.5985310000833124,
+   "per_second": 2.6,
+   "stopped_early": false,
+   "error_statuses": {},
+   "pass": false,
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 1
+    },
+    "obo": {
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "whoami": {
+     "p50_ms": 66,
+     "p95_ms": 216
+    },
+    "tool": {
+     "p50_ms": 98,
+     "p95_ms": 263
+    },
+    "audit": {
+     "p50_ms": 48,
+     "p95_ms": 99
+    },
+    "total": {
+     "p50_ms": 241,
+     "p95_ms": 517
+    },
+    "outside_api": {
+     "p50_ms": 46,
+     "p95_ms": 108
+    }
+   }
+  },
+  "max_5_users": {
+   "requests": 661,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 0.8985961000435054,
+   "p95_s": 1.1272760999854654,
+   "per_second": 5.5,
+   "stopped_early": false,
+   "error_statuses": {},
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 3
+    },
+    "obo": {
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "whoami": {
+     "p50_ms": 321,
+     "p95_ms": 474
+    },
+    "tool": {
+     "p50_ms": 328,
+     "p95_ms": 506
+    },
+    "audit": {
+     "p50_ms": 111,
+     "p95_ms": 200
+    },
+    "total": {
+     "p50_ms": 821,
+     "p95_ms": 1070
+    },
+    "outside_api": {
+     "p50_ms": 76,
+     "p95_ms": 98
+    }
+   }
+  },
+  "max_10_users": {
+   "requests": 678,
+   "errors": 0,
+   "rate_limited": 0,
+   "error_rate": 0.0,
+   "p50_s": 1.7866338000167161,
+   "p95_s": 2.191700599854812,
+   "per_second": 5.6,
+   "stopped_early": false,
+   "error_statuses": {},
+   "steps": {
+    "verify": {
+     "p50_ms": 1,
+     "p95_ms": 4
+    },
+    "obo": {
+     "p50_ms": 0,
+     "p95_ms": 0
+    },
+    "whoami": {
+     "p50_ms": 711,
+     "p95_ms": 1016
+    },
+    "tool": {
+     "p50_ms": 708,
+     "p95_ms": 1072
+    },
+    "audit": {
+     "p50_ms": 193,
+     "p95_ms": 366
+    },
+    "total": {
+     "p50_ms": 1700,
+     "p95_ms": 2105
+    },
+    "outside_api": {
+     "p50_ms": 86,
+     "p95_ms": 126
+    }
+   }
+  }
+ }
+}

@@ -1,7 +1,8 @@
-"""Database connections for the MCP server: `with connect(dsn) as conn:` everywhere it used psycopg.connect.
+"""Database connections for the MCP server and the API's audit rows: `with connect(dsn) as conn:` everywhere it used psycopg.connect.
 
 Off by default (a new connection each time, as before), so tests, evals and one-off scripts are unchanged. The MCP
-server switches it on at start-up: one API read opened about five TLS connections, half of MCP's CPU.
+server and the API switch it on at start-up: one API read opened about five TLS connections in MCP, half of its CPU,
+and one more in the API for its audit row (about 47 ms).
 
 Same behaviour either way: leaving the block commits, an exception rolls back. A pooled connection is checked before
 it is lent (the database may have dropped it). A full pool or an unreachable database raises PoolTimeout, a
